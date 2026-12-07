@@ -1,24 +1,288 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lydia — The CRM that works while you sleep</title>
-    <meta name="description" content="Lydia brings your customer messages, bookings, payments and follow-ups into one place, and keeps working after you close. Built for small businesses. Try it free for 14 days." />
-    <meta property="og:title" content="Lydia — The CRM that works while you sleep" />
-    <meta property="og:description" content="Messages, bookings, payments and follow-ups in one place. Built for small businesses." />
-    <meta property="og:image" content="./media/demo-poster.jpg" />
-    <meta name="theme-color" content="#05070d" />
-    <link rel="icon" href="./brand/favicon-64.png" type="image/png" />
-    <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/home-origin-20261127.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/shared-origin-20261127.js">
-    <link rel="modulepreload" crossorigin href="./assets/cta-origin-20261127.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-C4OSYHHc.css">
-    <link rel="stylesheet" href="./assets/help-links-20261207.css" />
-    <script type="module" src="./assets/help-links-20261207.js"></script>
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LydiaCRM | Run service work from request to invoice</title>
+  <meta name="description" content="Manage requests, quotes, scheduled visits, service reports and invoices in LydiaCRM. See how office, field and customer workflows fit together." />
+  <meta property="og:title" content="LydiaCRM | Run service work from request to invoice" />
+  <meta property="og:description" content="From the customer's request to the technician's visit and the office's invoice draft. Keep every step connected." />
+  <meta property="og:image" content="https://w0l1-stack.github.io/LydiaCRM-website/media/field-workflow/job-planning.webp" />
+  <meta name="theme-color" content="#101a21" />
+  <link rel="canonical" href="https://w0l1-stack.github.io/LydiaCRM-website/" />
+  <link rel="icon" href="./brand/favicon-64.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./assets/field-workflow-20261207.css" />
+  <script type="module" src="./assets/field-workflow-20261207.js"></script>
+</head>
+<body class="lydia-home">
+<a class="lv-skip" href="#main-content">Skip to content</a>
+<header class="lv-header">
+  <nav class="lv-container lv-nav" aria-label="Main navigation">
+    <a class="lv-logo" href="./index.html" aria-label="LydiaCRM home"><img src="./brand/lydia-wordmark-white.png" alt="" width="138" height="34" /></a>
+    <div class="lv-nav-desktop">
+      <a href="#field-workflow">How it works</a>
+      <a href="./product.html">Product tour</a>
+      <a href="#pricing">Pricing</a>
+      <a href="./docs.html">Help Centre</a>
+    </div>
+    <div class="lv-nav-actions"><a href="https://lydiacrm.duckdns.org/login">Log in</a><a class="lv-button lv-button-small" href="https://lydiacrm.duckdns.org/register">Start free trial</a></div>
+    <details class="lv-mobile-menu">
+      <summary>Menu <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg></span></summary>
+      <div class="lv-container">
+        <a href="#field-workflow">How it works</a>
+        <a href="./product.html">Product tour</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="./docs.html">Help Centre</a>
+        <a href="https://lydiacrm.duckdns.org/login">Log in</a>
+        <a class="lv-button" href="https://lydiacrm.duckdns.org/register">Start free trial</a>
+      </div>
+    </details>
+  </nav>
+</header>
+<main id="main-content">
+<section id="top" class="lv-hero" aria-labelledby="top-title">
+  <div class="lv-container lv-hero-inner">
+    <div class="lv-hero-copy">
+      <p class="lv-kicker"><span aria-hidden="true"></span> CRM for service businesses</p>
+      <h1 id="top-title">Run the work.<br/>See what comes next.</h1>
+      <p class="lv-lede">Keep customer requests, quotes, scheduled visits, service reports and invoices in one place. The office and the crew can see what happened and what’s next.</p>
+      <div class="lv-actions"><a class="lv-button" href="https://lydiacrm.duckdns.org/register">Start your 14-day free trial <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a><a class="lv-button lv-button-quiet" href="./product.html">Watch the product tour <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m6 4 6 4-6 4z"/></svg></span></a></div>
+      <p class="lv-hero-note">No credit card needed to start. <a href="./terms.html">Terms</a> · <a href="./privacy.html">Privacy</a></p>
+      <a class="lfw-hero-link" href="#field-workflow">See the full service workflow <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v9m-4-4 4 4 4-4"/></svg></span></a>
+    </div>
+    <figure class="lv-hero-media">
+      <div class="lv-hero-frame">
+        <div class="lv-frame-note"><span>Job detail</span><span>Office view</span></div>
+        <a class="lv-image-link" data-proof-image href="./media/field-workflow/job-planning.webp" aria-label="Enlarge job detail screenshot"><img src="./media/field-workflow/job-planning.webp" alt="LydiaCRM job detail showing a planned job and the Schedule a visit button." width="1122" height="268" fetchpriority="high" decoding="async" /><span aria-hidden="true" class="lv-zoom-indicator">+</span></a>
+      </div>
+      <div class="lv-hero-timeline" aria-hidden="true"><span>Quote approved</span><span><i></i>Ready to schedule</span></div>
+      <figcaption>Actual LydiaCRM screen with fictional business data.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="field-workflow" class="lfw" aria-labelledby="lfw-title">
+<div class="lfw-wrap">
+<div class="lfw-lead"><div>
+<p class="lfw-eyebrow"><span aria-hidden="true"></span>A LydiaCRM walkthrough</p><h2 id="lfw-title">From a customer request to one draft invoice.</h2></div>
+<p class="lfw-intro">Follow a commercial clean at the Alder Commons west lobby. See what the customer, the office and the field technician each do in LydiaCRM.</p></div>
+<nav class="lfw-tabs" aria-label="Jump to a workflow chapter">
+<a href="#field-submit" class="lfw-tab" data-chapter="submit"><span class="lfw-count" aria-hidden="true">01</span><span>Request</span></a>
+<a href="#field-book" class="lfw-tab" data-chapter="book"><span class="lfw-count" aria-hidden="true">02</span><span>Schedule</span></a>
+<a href="#field-visit" class="lfw-tab" data-chapter="visit"><span class="lfw-count" aria-hidden="true">03</span><span>Visit</span></a>
+<a href="#field-report" class="lfw-tab" data-chapter="report"><span class="lfw-count" aria-hidden="true">04</span><span>Report</span></a>
+<a href="#field-bill" class="lfw-tab" data-chapter="bill"><span class="lfw-count" aria-hidden="true">05</span><span>Invoice</span></a></nav>
+<div class="lfw-grid"><ol class="lfw-cards" aria-label="Workflow chapters">
+<li>
+<article class="lfw-chapter" id="field-submit" aria-labelledby="lfw-heading-submit" tabindex="-1">
+<p class="lfw-stage">01 / Request</p>
+<h3 id="lfw-heading-submit">A lobby-cleaning request comes in.</h3>
+<p class="lfw-copy">Riley Chen opens <strong>Request work</strong>, chooses the Alder Commons west lobby in <strong>Where</strong>, and uses <strong>Send request</strong> to ask for a clean after the painters leave.</p>
+<div class="lfw-figure lfw-mobile-figure" data-scene="submit">
+<div class="lfw-diagram-top"><span>Alder Commons · West lobby</span><span class="lfw-diagram-index">01 / 05</span></div>
+<div class="lfw-illustration"><span class="lfw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"></rect><path d="M9 8h6m-6 4h6m-6 4h3"></path></svg></span>
+<div class="lfw-detail"><span class="lfw-token">Customer to office</span><strong class="lfw-page">Customer portal</strong><ol class="lfw-path" aria-label="App controls">
+<li>Request work</li>
+<li>Where</li>
+<li>Send request</li></ol></div></div>
+<p class="lfw-proof"><span aria-hidden="true">✓</span><span>The office sees the request in Requests, with the correct site attached.</span></p></div>
+<a href="./docs.html#use-the-customer-portal" class="lfw-guide">Open the customer portal guide<span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></article></li>
+<li>
+<article class="lfw-chapter" id="field-book" aria-labelledby="lfw-heading-book" tabindex="-1">
+<p class="lfw-stage">02 / Plan</p>
+<h3 id="lfw-heading-book">Turn the request into scheduled work.</h3>
+<p class="lfw-copy">The office chooses <strong>Write a quote</strong>, then <strong>Save draft</strong> and <strong>Issue quote</strong>. Riley uses <strong>Review and approve</strong> in the portal. The office uses <strong>Open job</strong> and then <strong>Schedule a visit</strong>.</p>
+<div class="lfw-figure lfw-mobile-figure" data-scene="book">
+<div class="lfw-diagram-top"><span>Alder Commons · West lobby</span><span class="lfw-diagram-index">02 / 05</span></div>
+<div class="lfw-illustration"><span class="lfw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4m8-4v4m-8 9 2 2 5-5"></path></svg></span>
+<div class="lfw-detail"><span class="lfw-token">Office to field</span><strong class="lfw-page">Requests / Job detail</strong><ol class="lfw-path" aria-label="App controls">
+<li>Write a quote</li>
+<li>Issue quote</li>
+<li>Review and approve</li>
+<li>Schedule a visit</li></ol></div></div>
+<p class="lfw-proof"><span aria-hidden="true">✓</span><span>The scheduled visit carries the job’s service site.</span></p></div>
+<a href="./docs.html#take-a-request-and-plan-the-work" class="lfw-guide">Open the Requests guide<span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></article></li>
+<li>
+<article class="lfw-chapter" id="field-visit" aria-labelledby="lfw-heading-visit" tabindex="-1">
+<p class="lfw-stage">03 / Complete</p>
+<h3 id="lfw-heading-visit">Mark the visit complete on the phone.</h3>
+<p class="lfw-copy">The technician opens My day, finds the visit for the west lobby, adds an internal note and chooses Confirm &amp; complete. The field note stays private.</p>
+<div class="lfw-figure lfw-mobile-figure" data-scene="visit">
+<div class="lfw-diagram-top"><span>Alder Commons · West lobby</span><span class="lfw-diagram-index">03 / 05</span></div>
+<div class="lfw-illustration lfw-phone-shot"><span class="lfw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.3"></rect><path d="m9 12 2 2 4-4m-4 8h2"></path></svg></span>
+<div class="lfw-detail"><span class="lfw-token">On the technician’s phone</span><strong class="lfw-page">My day</strong><ol class="lfw-path" aria-label="App controls">
+<li>Complete visit</li>
+<li>Add note</li>
+<li>Confirm &amp; complete</li></ol></div></div>
+<p class="lfw-proof"><span aria-hidden="true">✓</span><span>The office sees the completed visit for that job.</span></p></div>
+<a href="./docs.html#schedule-and-complete-a-visit" class="lfw-guide">Open the visit completion guide<span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></article></li>
+<li>
+<article class="lfw-chapter" id="field-report" aria-labelledby="lfw-heading-report" tabindex="-1">
+<p class="lfw-stage">04 / Review</p>
+<h3 id="lfw-heading-report">Review the report before the customer sees it.</h3>
+<p class="lfw-copy">The office checks the exact PDF and the site’s recipient. Issue reviewed PDF makes the reviewed version available in that customer’s portal. This step does not send a message.</p>
+<div class="lfw-figure lfw-mobile-figure" data-scene="report">
+<div class="lfw-diagram-top"><span>Alder Commons · West lobby</span><span class="lfw-diagram-index">04 / 05</span></div>
+<div class="lfw-illustration"><span class="lfw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 8 2 2 4-4"></path></svg></span>
+<div class="lfw-detail"><span class="lfw-token">Office to customer portal</span><strong class="lfw-page">Service report</strong><ol class="lfw-path" aria-label="App controls">
+<li>Recipient for this site</li>
+<li>Open exact preview PDF</li>
+<li>Issue reviewed PDF</li></ol></div></div>
+<p class="lfw-proof"><span aria-hidden="true">✓</span><span>The authorized recipient sees the report for that site.</span></p></div>
+<a href="./docs.html#issue-a-service-report" class="lfw-guide">Open the service report guide<span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></article></li>
+<li>
+<article class="lfw-chapter" id="field-bill" aria-labelledby="lfw-heading-bill" tabindex="-1">
+<p class="lfw-stage">05 / Draft</p>
+<h3 id="lfw-heading-bill">Create one private draft invoice.</h3>
+<p class="lfw-copy">The office checks the completed work, the payer and the billable lines in Ready to invoice. Generate drafts creates an invoice the team can review before deciding whether to send.</p>
+<div class="lfw-figure lfw-mobile-figure" data-scene="bill">
+<div class="lfw-diagram-top"><span>Alder Commons · West lobby</span><span class="lfw-diagram-index">05 / 05</span></div>
+<div class="lfw-illustration"><span class="lfw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h3"></path></svg></span>
+<div class="lfw-detail"><span class="lfw-token">Office only</span><strong class="lfw-page">Ready to invoice</strong><ol class="lfw-path" aria-label="App controls">
+<li>Review selection</li>
+<li>Generate drafts</li></ol></div></div>
+<p class="lfw-proof"><span aria-hidden="true">✓</span><span>1 drafted · 0 skipped · 0 failed. Nothing was sent.</span></p></div>
+<a href="./docs.html#review-and-send-an-invoice" class="lfw-guide">Open the invoicing guide<span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></article></li></ol>
+<div class="lfw-sticky" aria-hidden="true">
+<div class="lfw-figure" data-scene="submit">
+<div class="lfw-diagram-top"><span>Alder Commons · West lobby</span><span class="lfw-diagram-index">01 / 05</span></div>
+<div class="lfw-illustration"><span class="lfw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"></rect><path d="M9 8h6m-6 4h6m-6 4h3"></path></svg></span>
+<div class="lfw-detail"><span class="lfw-token">Customer to office</span><strong class="lfw-page">Customer portal</strong><ol class="lfw-path" aria-label="App controls">
+<li>Request work</li>
+<li>Where</li>
+<li>Send request</li></ol></div></div>
+<p class="lfw-proof"><span aria-hidden="true">✓</span><span>The office sees the request in Requests, with the correct site attached.</span></p></div>
+<div class="lfw-figure" data-scene="book">
+<div class="lfw-diagram-top"><span>Alder Commons · West lobby</span><span class="lfw-diagram-index">02 / 05</span></div>
+<div class="lfw-illustration"><span class="lfw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4m8-4v4m-8 9 2 2 5-5"></path></svg></span>
+<div class="lfw-detail"><span class="lfw-token">Office to field</span><strong class="lfw-page">Requests / Job detail</strong><ol class="lfw-path" aria-label="App controls">
+<li>Write a quote</li>
+<li>Issue quote</li>
+<li>Review and approve</li>
+<li>Schedule a visit</li></ol></div></div>
+<p class="lfw-proof"><span aria-hidden="true">✓</span><span>The scheduled visit carries the job’s service site.</span></p></div>
+<div class="lfw-figure" data-scene="visit">
+<div class="lfw-diagram-top"><span>Alder Commons · West lobby</span><span class="lfw-diagram-index">03 / 05</span></div>
+<div class="lfw-illustration lfw-phone-shot"><span class="lfw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.3"></rect><path d="m9 12 2 2 4-4m-4 8h2"></path></svg></span>
+<div class="lfw-detail"><span class="lfw-token">On the technician’s phone</span><strong class="lfw-page">My day</strong><ol class="lfw-path" aria-label="App controls">
+<li>Complete visit</li>
+<li>Add note</li>
+<li>Confirm &amp; complete</li></ol></div></div>
+<p class="lfw-proof"><span aria-hidden="true">✓</span><span>The office sees the completed visit for that job.</span></p></div>
+<div class="lfw-figure" data-scene="report">
+<div class="lfw-diagram-top"><span>Alder Commons · West lobby</span><span class="lfw-diagram-index">04 / 05</span></div>
+<div class="lfw-illustration"><span class="lfw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 8 2 2 4-4"></path></svg></span>
+<div class="lfw-detail"><span class="lfw-token">Office to customer portal</span><strong class="lfw-page">Service report</strong><ol class="lfw-path" aria-label="App controls">
+<li>Recipient for this site</li>
+<li>Open exact preview PDF</li>
+<li>Issue reviewed PDF</li></ol></div></div>
+<p class="lfw-proof"><span aria-hidden="true">✓</span><span>The authorized recipient sees the report for that site.</span></p></div>
+<div class="lfw-figure" data-scene="bill">
+<div class="lfw-diagram-top"><span>Alder Commons · West lobby</span><span class="lfw-diagram-index">05 / 05</span></div>
+<div class="lfw-illustration"><span class="lfw-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h3"></path></svg></span>
+<div class="lfw-detail"><span class="lfw-token">Office only</span><strong class="lfw-page">Ready to invoice</strong><ol class="lfw-path" aria-label="App controls">
+<li>Review selection</li>
+<li>Generate drafts</li></ol></div></div>
+<p class="lfw-proof"><span aria-hidden="true">✓</span><span>1 drafted · 0 skipped · 0 failed. Nothing was sent.</span></p></div></div></div>
+<div class="lfw-footer"><p>Fictional example. Controls and outcomes follow LydiaCRM’s tested workflow.</p>
+<a class="lfw-guide" href="./docs.html">Browse all Help Centre guides<span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></div></div></section>
+<section id="how" class="lv-section lv-field" aria-labelledby="team-title">
+  <div class="lv-container lv-field-layout">
+    <figure class="lv-field-photo">
+      <span class="lv-section-mark">Field view / 01</span>
+      <a class="lv-image-link" data-proof-image href="./media/field-workflow/job-phone.webp" aria-label="Enlarge phone job detail screenshot"><img loading="lazy" decoding="async" src="./media/field-workflow/job-phone.webp" alt="The same LydiaCRM job presentation on a phone, with the Schedule a visit button and the job's progress." width="390" height="391" /><span aria-hidden="true" class="lv-zoom-indicator">+</span></a>
+      <figcaption>LydiaCRM job detail on mobile · test data</figcaption>
+    </figure>
+    <div class="lv-field-copy">
+      <p class="lv-kicker"><span aria-hidden="true"></span> Office and crew</p>
+      <h2 id="team-title">The crew doesn’t need the whole office screen.</h2>
+      <p>Office staff can review the job and plan a visit. On their phone, technicians work from <strong>My day</strong>, open their assigned visit and record what happened.</p>
+      <p>On a visit that’s already open, <strong>Save offline</strong> keeps the confirmation on the phone if the connection drops. When it’s back, use <strong>Sync saved visit</strong>.</p>
+      <a class="lv-arrow-link" href="./docs.html#schedule-and-complete-a-visit">See how the offline visit works <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a>
+    </div>
+  </div>
+</section>
+<section id="product" class="lv-section lv-products" aria-labelledby="features-title">
+  <div class="lv-container">
+    <div class="lv-section-head">
+      <div><p class="lv-kicker"><span aria-hidden="true"></span> What’s inside</p><h2 id="features-title">Find the screen you need.</h2></div>
+      <a class="lv-arrow-link" href="./product.html">Watch the full product tour <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a>
+    </div>
+    <div class="lv-proof-grid">
+      <article id="payments" class="lv-screenshot">
+        <div class="lv-screenshot-text"><p class="lv-kicker">Payments / Ready to invoice</p><h3>Check who’s billed before you draft.</h3><p>Review the payer, service site and completed lines. Creating a draft doesn’t send an invoice.</p></div>
+        <a class="lv-image-link" data-proof-image href="./media/field-workflow/invoice-review.webp" aria-label="Enlarge invoice review screenshot"><img loading="lazy" decoding="async" src="./media/field-workflow/invoice-review.webp" alt="On Ready to invoice, the Review selected draft lines panel shows the payer, site, and Generate drafts button." width="1028" height="394" /><span aria-hidden="true" class="lv-zoom-indicator">+</span></a>
+        <a class="lv-arrow-link" href="./docs.html#review-and-send-an-invoice">Read the invoice guide <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a>
+      </article>
+      <article id="automation" class="lv-screenshot">
+        <div class="lv-screenshot-text"><p class="lv-kicker">Automations / Executions</p><h3>See what one step actually did.</h3><p>Open a run, select a step and inspect its inputs, outputs or configured mappings instead of guessing from a status badge.</p></div>
+        <a class="lv-image-link" data-proof-image href="./media/field-workflow/automation-step.webp" aria-label="Enlarge execution inspector screenshot"><img loading="lazy" decoding="async" src="./media/field-workflow/automation-step.webp" alt="The execution inspector shows the selected Normalize patient name step and its configured mapping." width="1167" height="373" /><span aria-hidden="true" class="lv-zoom-indicator">+</span></a>
+        <a class="lv-arrow-link" href="./docs.html#understand-an-automation-run">Read the execution guide <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a>
+      </article>
+    </div>
+    <p class="lv-caption">Screenshots from separate synthetic LydiaCRM examples. No customer data.</p>
+    <div class="lv-directory" aria-label="More LydiaCRM features">
+      <article id="inbox"><p>01 / Conversations</p><h3>Inbox</h3><p>Find a customer thread, check its channel and keep an internal note separate from a reply.</p><a class="lv-arrow-link" href="./docs.html#find-a-customer-or-conversation">Inbox guide <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></article>
+      <article id="pipeline"><p>02 / Sales</p><h3>Pipeline and quotes</h3><p>Find the right deal, prepare a quote and review it before issuance.</p><a class="lv-arrow-link" href="./docs.html#manage-deals-and-quotes">Pipeline guide <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></article>
+      <article id="calendar"><p>03 / Operations</p><h3>Calendar and bookings</h3><p>Find a visit in the diary, open its job or share the right booking page.</p><a class="lv-arrow-link" href="./docs.html#calendar-booking-and-rebooking">Calendar guide <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></article>
+      <article id="analytics"><p>04 / Insights</p><h3>Analytics and notifications</h3><p>Check the business overview, then open the record a notification points you to.</p><a class="lv-arrow-link" href="./docs.html#dashboard-insights-and-notifications">Insights guide <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></article>
+      <article id="business-brain"><p>05 / Lydia AI</p><h3>Business Brain and AI Work</h3><p>Add business knowledge, review what Lydia proposes and approve only what should be used.</p><a class="lv-arrow-link" href="./docs.html#business-brain-and-ai-work">AI review guide <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></article>
+      <article id="portal"><p>06 / Customer access</p><h3>Customer portal</h3><p>Customers can request work and access the quotes, visits and reports available to them.</p><a class="lv-arrow-link" href="./docs.html#use-the-customer-portal">Portal guide <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></article>
+    </div>
+  </div>
+</section>
+<section class="lv-help-band" aria-labelledby="home-help-title">
+  <div class="lv-container">
+    <div><p class="lv-kicker"><span aria-hidden="true"></span> LydiaCRM Help Centre</p><h2 id="home-help-title">Find the step you’re stuck on.</h2><p>Browse 21 guides with the screen names, the steps and what you should see next.</p></div>
+    <a class="lv-button lv-button-quiet" href="./docs.html">Browse all guides <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a>
+  </div>
+</section>
+<section id="pricing" class="lv-section lv-pricing" aria-labelledby="pricing-title">
+  <div class="lv-container">
+    <div class="lv-section-head"><div><p class="lv-kicker"><span aria-hidden="true"></span> Pricing</p><h2 id="pricing-title">Pick a plan for your team.</h2></div><p>Both plans start with a 14-day free trial.</p></div>
+    <div class="lv-price-layout">
+      <article class="lv-price">
+        <h3>Starter</h3><p>For smaller teams.</p><p class="lv-price-number"><strong>$49</strong> / month</p>
+        <ul><li>3 team members</li><li>2,000 contacts</li><li>3 pipelines</li><li>5 automations</li><li>Unified inbox and campaigns</li><li>500 AI requests a month</li></ul>
+        <a class="lv-button lv-button-quiet" href="https://lydiacrm.duckdns.org/register">Start free trial <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a>
+      </article>
+      <article class="lv-price">
+        <h3>Pro</h3><p>For teams that need more room.</p><p class="lv-price-number"><strong>$99</strong> / month</p>
+        <ul><li>Unlimited team members and contacts</li><li>Unlimited pipelines and automations</li><li>3,000 AI requests a month</li><li>Remove Lydia branding</li><li>Priority support</li></ul>
+        <a class="lv-button" href="https://lydiacrm.duckdns.org/register">Start free trial <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a>
+      </article>
+    </div>
+    <p class="lv-caption">Prices in USD, billed monthly. Cancel anytime. See our <a href="./terms.html">Terms</a>.</p>
+  </div>
+</section>
+<section id="faq" class="lv-section lv-faq" aria-labelledby="faq-title">
+  <div class="lv-container lv-faq-layout">
+    <div><p class="lv-kicker"><span aria-hidden="true"></span> Questions</p><h2 id="faq-title">Before you get started.</h2><a class="lv-arrow-link" href="./docs.html">Open Help Centre <span class="lv-inline-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12l8-8m-7 0h7v7"/></svg></span></a></div>
+    <div class="lv-faq-list">
+      <details><summary>Do I need to be good with tech?</summary><p>No. Pick one workflow and follow its guide. For example, start by publishing a form, then review a submission before creating a request.</p></details>
+      <details><summary>What happens after the free trial?</summary><p>After 14 days, choose Starter or Pro to keep going. You don’t need a credit card to start.</p></details>
+      <details><summary>Can I use my own email or messaging provider?</summary><p>Channel availability depends on your workspace and provider setup. Open Channels in Settings to check what’s connected before planning a live workflow.</p></details>
+      <details><summary>Is my customer data safe?</summary><p>Workspaces separate customer records. Role and customer access are controlled separately. Read the <a href="./security.html">Security page</a> for more details.</p></details>
+      <details><summary>How does the AI work?</summary><p>Business Brain uses knowledge you review, and AI Work shows proposals for you to accept or dismiss. Follow the <a href="./docs.html#business-brain-and-ai-work">AI Work guide</a> to see the review step.</p></details>
+      <details><summary>Can my team use it too?</summary><p>Yes. Invite staff and field technicians with the appropriate role. Starter includes three team members; Pro supports unlimited team members.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="lv-footer">
+  <div class="lv-container">
+    <div class="lv-footer-top">
+      <a class="lv-logo" href="./index.html" aria-label="LydiaCRM home"><img src="./brand/lydia-wordmark-white.png" alt="" width="138" height="34" loading="lazy" /></a>
+      <nav aria-label="Product and support"><a href="./product.html">Product tour</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="./docs.html">Help Centre</a><a href="https://lydiacrm.duckdns.org/login">Log in</a><a href="https://lydiacrm.duckdns.org/register">Sign up</a></nav>
+    </div>
+    <div class="lv-footer-bottom"><p>LydiaCRM</p><nav aria-label="Legal"><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./security.html">Security</a><a href="./cookies.html">Cookies</a><a href="./dpa.html">Data Processing Agreement</a></nav></div>
+  </div>
+</footer>
+<dialog class="lv-image-dialog" id="lv-image-detail" aria-labelledby="lv-image-title">
+  <div class="lv-image-dialog-bar"><h2 id="lv-image-title">LydiaCRM screenshot</h2><form method="dialog"><button type="submit">Close <span aria-hidden="true">×</span></button></form></div>
+  <img alt="" />
+  <p>Actual LydiaCRM screen using fictional test data.</p>
+</dialog>
+</body>
 </html>
