@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.500
+Open the workflow and select Executions.
+
+00:00:02.500 --> 00:00:05.728
+This run shows the real form submission that started it.
+
+00:00:05.728 --> 00:00:09.511
+Select a step to see what it received and what it produced.
+
+00:00:09.511 --> 00:00:12.656
+Timeline lists the path this execution actually took.

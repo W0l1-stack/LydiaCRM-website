@@ -1,0 +1,15 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.672
+Under Past invoices, choose Preview a migration ZIP.
+
+00:00:02.672 --> 00:00:05.622
+Check ZIP shows which invoice-history rows can be applied.
+
+00:00:05.622 --> 00:00:09.406
+Confirm only the selected rows. The import creates a read-only
+history copy.
+
+00:00:09.406 --> 00:00:13.467
+The receipt confirms one history copy and no invoice, reminder
+or payment action.
