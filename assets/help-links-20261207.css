@@ -1,0 +1,7 @@
+/* The existing mobile menu remains the navigation at widths where an
+   additional Help link would crowd the current header. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  [data-lydia-help-desktop-links] { display: none !important; }
+  [data-lydia-help-mobile-toggle],
+  [data-lydia-help-mobile-links] { display: block !important; }
+}
