@@ -127,11 +127,11 @@ if (filmSource && heroCopy && typeof HTMLDialogElement !== 'undefined' && typeof
     const cta = document.createElement('button');
     cta.type = 'button';
     cta.className = 'lv-film-cta';
-    cta.textContent = 'Watch the real request-to-invoice workflow';
+    cta.textContent = 'Watch the real portal-to-invoice journey';
     const dialog = document.createElement('dialog');
     dialog.className = 'lv-image-dialog lv-film-dialog';
     dialog.setAttribute('aria-labelledby','lv-workflow-film-title');
-    dialog.innerHTML = '<div class="lv-image-dialog-bar"><h2 id="lv-workflow-film-title">Request to draft invoice</h2><form method="dialog"><button>Close <span aria-hidden="true">×</span></button></form></div><video controls playsinline preload="none" aria-labelledby="lv-workflow-film-title"></video><p>Recorded in LydiaCRM with fictional test data. <a href="#field-workflow">Read the written workflow.</a></p>';
+    dialog.innerHTML = '<div class="lv-image-dialog-bar"><h2 id="lv-workflow-film-title">Request to draft invoice</h2><form method="dialog"><button>Close <span aria-hidden="true">×</span></button></form></div><video controls playsinline preload="metadata" aria-labelledby="lv-workflow-film-title"></video><p>Recorded in LydiaCRM with fictional test data. <a href="#field-workflow">Read the written workflow.</a></p>';
     const video = dialog.querySelector('video');
     const transcript = dialog.querySelector('a');
     let ready = false;
@@ -158,7 +158,8 @@ if (filmSource && heroCopy && typeof HTMLDialogElement !== 'undefined' && typeof
       if (dialog.returnValue !== 'transcript') cta.focus({preventScroll:true});
       dialog.returnValue = '';
     });
-    heroCopy.append(cta);
+    const storyLink = heroCopy.querySelector('.lfw-hero-link');
+    if (storyLink) storyLink.before(cta); else heroCopy.append(cta);
     document.body.append(dialog);
   }
 }

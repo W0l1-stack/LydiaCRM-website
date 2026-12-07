@@ -333,3 +333,6 @@
 .lv-film-cta {display:flex;align-items:center;min-height:44px;border:none;background:none;color:var(--lv-mint);font:inherit;font-weight:730;text-align:left;text-decoration:underline;text-underline-offset:.25em;padding:0;cursor:pointer;}
 .lv-film-cta:is(:hover,:focus-visible) {color:#e0fff0;}
 .lv-film-dialog video {display:block;width:min(90vw,900px);max-height:70dvh;background:#050a0d;aspect-ratio:16/9;object-fit:contain;}
+.lv-film-dialog video { width:min(90vw,25rem,34dvh); max-height:none; aspect-ratio:416/844; object-fit:contain; margin-inline:auto; }
+.lv-film-dialog { max-width:min(95vw,33rem); }
+@media (max-width: 480px) { .lv-film-dialog { width:calc(100% - 1.25rem); } }
