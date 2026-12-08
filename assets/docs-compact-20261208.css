@@ -1,0 +1,86 @@
+/* The desktop recording stays at its original 16:10 aspect, with no side rail. */
+.workflow-clean .workflow-film-player,
+.workflow-clean .workflow-film-poster {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  margin-block-start: 1rem;
+  scroll-margin-block-start: 8rem;
+}
+.workflow-clean .workflow-film-poster img { object-fit: contain; }
+.workflow-clean-footer { margin-block-start: .45rem; }
+.workflow-clean-guide {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--help-blue);
+  font-size: .82rem;
+  text-underline-offset: .17em;
+  text-decoration: underline;
+}
+.docs-main .workflow-clean-close,
+.docs-main .caption-rail-toggle {
+  background: transparent;
+  color: var(--help-ink);
+  font: inherit;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+.docs-main .workflow-clean-close {
+  padding-inline: .25rem;
+  border: 0;
+  color: var(--help-muted);
+  font-size: .82rem;
+}
+.docs-main .workflow-clean-close:hover { color: var(--help-ink); }
+.docs-main .caption-rail { margin-block-start: .22rem; min-inline-size: 0; }
+.docs-main .caption-rail-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .5rem;
+}
+.docs-main .caption-rail-toggle {
+  min-inline-size: 44px;
+  padding-inline: 0;
+  border: 0;
+  border-radius: .3rem;
+  color: var(--help-muted);
+  font-size: .75rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.docs-main .caption-rail-toggle:hover,
+.docs-main .caption-rail-toggle[aria-pressed="true"] {
+  color: var(--help-ink);
+  background: var(--help-surface);
+}
+.docs-main .caption-rail-toggle[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.docs-main .caption-rail-toggle:focus-visible,
+.docs-main .workflow-clean-close:focus-visible,
+.workflow-clean-guide:focus-visible {
+  outline: 2px solid var(--help-blue);
+  outline-offset: 2px;
+}
+.docs-main .caption-rail-actions {
+  min-inline-size: 0;
+  margin-inline-start: auto;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .85rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+.docs-main .caption-rail-text {
+  max-inline-size: 74ch;
+  margin: 0 auto .55rem;
+  color: var(--help-ink);
+  font-size: .875rem;
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.docs-main .caption-rail-text[hidden] { display: none; }
