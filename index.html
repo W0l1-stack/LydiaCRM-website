@@ -11,11 +11,35 @@
     <meta name="theme-color" content="#05070d" />
     <link rel="icon" href="./brand/favicon-64.png" type="image/png" />
     <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/home-origin-20261127.js"></script>
+    <script type="module" crossorigin src="./assets/home-wheel-20261208.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/shared-origin-20261127.js">
     <link rel="modulepreload" crossorigin href="./assets/cta-origin-20261127.js">
     <link rel="stylesheet" crossorigin href="./assets/index-C4OSYHHc.css">
     <link rel="stylesheet" href="./assets/help-links-20261207.css" />
+    <style>/* The flywheel is decorative. The live, full stage heading and description remain below it. */
+#how .ly-flywheel-current,#how .ly-flywheel-dot{display:none}
+@media(max-width:767px){
+  #how .ly-flywheel-sticky{height:100svh}
+  #how .ly-flywheel{max-width:min(78vw,43svh,24rem)}
+  #how .ly-flywheel-label{display:none}
+  #how .ly-flywheel-dot{display:block;width:.45rem;height:.45rem;border-radius:50%;background:#5973a6}
+  #how .ly-flywheel-node[data-active] .ly-flywheel-dot{background:#a6c6ff;box-shadow:0 0 0 2px #2563eb}
+  #how .ly-flywheel-current{
+    position:absolute;top:11.54%;left:50%;transform:translate(-50%,-50%);
+    display:block;max-width:94%;padding:.28rem .65rem;border:1px solid #5890ff;border-radius:999px;
+    background:#2254d3;color:#fff;font-size:clamp(.67rem,2.7vw,.84rem);font-weight:650;
+    line-height:1.25;text-align:center;white-space:nowrap
+  }
+  #how .ly-flywheel-hub img{height:clamp(3rem,16vw,4rem);filter:none}
+  #how .ly-flywheel-glow{width:min(36rem,100%);height:min(36rem,100%);background:radial-gradient(ellipse,rgba(37,99,235,.22),transparent 68%);filter:none}
+  #how .ly-flywheel-copy-motion{filter:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #how .ly-flywheel-orbit,#how .ly-flywheel-upright,#how .ly-flywheel-label,#how .ly-flywheel-copy-motion{transform:none!important;transition:none!important}
+  #how .ly-flywheel-copy-motion,#how .ly-flywheel-label{opacity:1!important;filter:none!important}
+  #how .ly-flywheel-glow,#how .ly-flywheel-hub img{filter:none}
+}
+</style>
     <script type="module" src="./assets/help-links-20261207.js"></script>
   </head>
   <body>

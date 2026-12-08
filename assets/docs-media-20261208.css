@@ -1,0 +1,61 @@
+/* Help Centre only. Match the surface to the existing dark guide tokens,
+   independently of the device’s light/dark preference. */
+.docs-main { --help-surface: #151f32; }
+.docs-main .docs-recording { background: var(--help-surface); }
+.docs-main .docs-recording-bar h3 { color: var(--help-ink); }
+.docs-main .docs-recording-bar p,
+.docs-main .docs-recording .docs-recording-note { color: var(--help-muted); }
+
+.workflow-film-layout { display: grid; align-items: start; gap: 1.25rem; margin-block-start: 1.25rem; }
+.workflow-film-view, .workflow-film-chapters { min-inline-size: 0; }
+.workflow-film-view { text-align: center; }
+.workflow-film-player, .workflow-film-poster {
+  inline-size: min(100%, 16rem, 33svh);
+  aspect-ratio: 416 / 844;
+  display: block;
+  box-sizing: border-box;
+  margin-inline: auto;
+  border: 1px solid var(--help-line);
+  border-radius: .7rem;
+  background: #0a0f1a;
+  color: var(--help-ink);
+  scroll-margin-block-start: 5.5rem;
+}
+.workflow-film-player { object-fit: contain; }
+.workflow-film-poster { position: relative; padding: 0; overflow: hidden; cursor: pointer; }
+.workflow-film-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.workflow-film-play {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: .9rem;
+  transform: translateX(-50%);
+  inline-size: max-content;
+  max-inline-size: calc(100% - 1rem);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem .62rem;
+  min-block-size: 44px;
+  border-radius: .55rem;
+  color: #fff;
+  background: #17409a;
+  font-size: .82rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.workflow-film-poster:hover .workflow-film-play { background: #214baa; }
+.workflow-film-note,
+.workflow-film-error { color: var(--help-muted); margin-block: .55rem 0; font-size: .8rem; }
+.workflow-film-close { margin-block-start: .45rem; }
+.workflow-film-chapters h3 { font-size: .94rem; font-weight: 650; color: var(--help-ink); }
+.workflow-film-chapters .docs-step-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; margin-block: .65rem; }
+.workflow-film-chapters .docs-step-list button { display: flex; width: 100%; text-align: start; min-block-size: 44px; }
+.workflow-film-time { min-inline-size: 2.05rem; font-variant-numeric: tabular-nums; }
+.workflow-film-detail { padding: .75rem; border-inline-start: 2px solid var(--help-blue); background: var(--help-surface); border-radius: .3rem; }
+.workflow-film-detail p { color: var(--help-muted); margin-block-end: .4rem; font-size: .88rem; }
+.workflow-film-detail a { color: var(--help-blue); font-size: .88rem; text-decoration: underline; text-underline-offset: .18em; }
+@media (min-width: 52rem) {
+  .workflow-film-layout { grid-template-columns: minmax(12rem, .73fr) minmax(0, 1.27fr); gap: clamp(1.25rem, 5vw, 4rem); }
+  .workflow-film-chapters { padding-block-start: .5rem; }
+}
