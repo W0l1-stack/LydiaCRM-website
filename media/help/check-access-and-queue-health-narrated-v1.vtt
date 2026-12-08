@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:02.726
+Lydia Admin is for authorized platform
+operators.
+
+00:00:02.792 --> 00:00:05.939
+Open Queues. Workspace ownership alone
+doesn’t grant access.
+
+00:00:06.020 --> 00:00:09.018
+Check when the queue was read. Empty
+doesn’t mean delivered.
+
+00:00:11.220 --> 00:00:15.597
+Refresh for a new check. An unavailable
+queue isn’t the same as zero.
