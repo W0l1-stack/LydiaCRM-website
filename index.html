@@ -11,33 +11,59 @@
     <meta name="theme-color" content="#05070d" />
     <link rel="icon" href="./brand/favicon-64.png" type="image/png" />
     <link rel="apple-touch-icon" href="./brand/apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/home-wheel-20261208.js"></script>
+    <script type="module" crossorigin src="./assets/home-wheel-sharp-20261208.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/shared-origin-20261127.js">
     <link rel="modulepreload" crossorigin href="./assets/cta-origin-20261127.js">
     <link rel="stylesheet" crossorigin href="./assets/index-C4OSYHHc.css">
     <link rel="stylesheet" href="./assets/help-links-20261207.css" />
-    <style>/* The flywheel is decorative. The live, full stage heading and description remain below it. */
+    <style>/* Keep text and the progress ticks in reserved slots as the flywheel turns. */
+#how .ly-flywheel-copy{display:grid}
+#how .ly-flywheel-stage,#how .ly-flywheel-current span{grid-area:1/1;visibility:hidden}
+#how .ly-flywheel-stage[data-active],#how .ly-flywheel-current span[data-active]{visibility:visible;animation:ly-wheel-copy-in 180ms ease-out}
+@keyframes ly-wheel-copy-in{from{opacity:.62}to{opacity:1}}
+#how .ly-flywheel-steps{gap:5px}
+#how .ly-flywheel-step{width:16px;height:6px;border-radius:999px;background:rgba(255,255,255,.15);transition:background-color 160ms ease-out}
+#how .ly-flywheel-step[data-step="past"]{background:#2c51a0}
+#how .ly-flywheel-step[data-step="current"]{background:#427bfe}
 #how .ly-flywheel-current,#how .ly-flywheel-dot{display:none}
+#how .ly-flywheel-upright{rotate:var(--ly-wheel-upright,0deg)}
+#how .ly-flywheel-track{stroke-width:1.35;vector-effect:non-scaling-stroke}
+#how .ly-flywheel-arc{stroke-width:4.25}
+#how .ly-flywheel-label{
+  border-color:rgba(255,255,255,.15);background:#101a2c;color:#a4b1ce;opacity:.72;
+  transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out,opacity 150ms ease-out
+}
+#how .ly-flywheel-node[data-past] .ly-flywheel-label{opacity:.88}
+#how .ly-flywheel-node[data-active] .ly-flywheel-label{background:#2559de;border-color:#6188ed;color:#fff;opacity:1}
 @media(max-width:767px){
   #how .ly-flywheel-sticky{height:100svh}
   #how .ly-flywheel{max-width:min(78vw,43svh,24rem)}
+  #how .ly-flywheel-upright{rotate:none}
   #how .ly-flywheel-label{display:none}
-  #how .ly-flywheel-dot{display:block;width:.45rem;height:.45rem;border-radius:50%;background:#5973a6}
+  #how .ly-flywheel-dot{display:block;width:.42rem;height:.42rem;border-radius:50%;background:#6b85b6;transition:background-color 150ms ease-out}
   #how .ly-flywheel-node[data-active] .ly-flywheel-dot{background:#a6c6ff;box-shadow:0 0 0 2px #2563eb}
   #how .ly-flywheel-current{
     position:absolute;top:11.54%;left:50%;transform:translate(-50%,-50%);
-    display:block;max-width:94%;padding:.28rem .65rem;border:1px solid #5890ff;border-radius:999px;
-    background:#2254d3;color:#fff;font-size:clamp(.67rem,2.7vw,.84rem);font-weight:650;
-    line-height:1.25;text-align:center;white-space:nowrap
+    display:grid;align-items:center;justify-items:center;width:9.35rem;max-width:94%;padding:.3rem .65rem;
+    border:1px solid #5890ff;border-radius:999px;background:#2254d3;color:#fff;
+    font-size:clamp(.72rem,2.85vw,.84rem);font-weight:650;line-height:1.25;text-align:center;white-space:nowrap
   }
-  #how .ly-flywheel-hub img{height:clamp(3rem,16vw,4rem);filter:none}
+  #how .ly-flywheel-hub img{height:clamp(3rem,16vw,4rem)}
   #how .ly-flywheel-glow{width:min(36rem,100%);height:min(36rem,100%);background:radial-gradient(ellipse,rgba(37,99,235,.22),transparent 68%);filter:none}
-  #how .ly-flywheel-copy-motion{filter:none!important}
+}
+@media(max-width:959px) and (max-height:480px) and (orientation:landscape){
+  #how .ly-flywheel-sticky>.container-x{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;padding-top:2.75rem}
+  #how .ly-flywheel{max-width:min(64svh,80%);order:2}
+  #how .ly-flywheel-copy{min-height:0}
+  #how .ly-flywheel-steps{margin-top:.75rem}
+  #how .ly-flywheel-copy h3{font-size:1.45rem}
+  #how .ly-flywheel-copy p:last-child{font-size:.86rem;margin-top:.5rem}
 }
 @media(prefers-reduced-motion:reduce){
-  #how .ly-flywheel-orbit,#how .ly-flywheel-upright,#how .ly-flywheel-label,#how .ly-flywheel-copy-motion{transform:none!important;transition:none!important}
-  #how .ly-flywheel-copy-motion,#how .ly-flywheel-label{opacity:1!important;filter:none!important}
-  #how .ly-flywheel-glow,#how .ly-flywheel-hub img{filter:none}
+  #how .ly-flywheel-orbit{transform:none!important}
+  #how .ly-flywheel-upright{rotate:none!important}
+  #how .ly-flywheel-stage,#how .ly-flywheel-current span,#how .ly-flywheel-label,#how .ly-flywheel-dot,#how .ly-flywheel-step{animation:none!important;transition:none!important}
+  #how .ly-flywheel-glow{filter:none}
 }
 </style>
     <script type="module" src="./assets/help-links-20261207.js"></script>

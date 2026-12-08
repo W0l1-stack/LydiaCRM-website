@@ -1,0 +1,71 @@
+/* Keep the desktop recording landscape at every viewport, with the actual
+   screen frame intact. Native fullscreen remains available on phones. */
+.workflow-desktop .workflow-film-player,
+.workflow-desktop .workflow-film-poster {
+  inline-size: 100%;
+  aspect-ratio: var(--workflow-frame-ratio, 16 / 10);
+  scroll-margin-block-start: 7rem;
+}
+.workflow-desktop .workflow-film-poster img { object-fit: contain; }
+.workflow-desktop .workflow-film-note { margin-block-start: .7rem; }
+.workflow-desktop .workflow-film-layout { gap: clamp(1rem, 3vw, 2rem); }
+.workflow-desktop .workflow-film-chapters { display: grid; gap: .7rem; padding-block-start: 0; }
+.workflow-desktop .workflow-chapter-label { color: var(--help-ink); font-size: .92rem; font-weight: 650; }
+.workflow-desktop .workflow-chapter-select {
+  appearance: none;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: .55rem 2.3rem .55rem .7rem;
+  border: 1px solid var(--help-line);
+  border-radius: .55rem;
+  background: var(--help-surface, #151f32)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23b8c3d9' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    right .7rem center / 1rem no-repeat;
+  color: var(--help-ink);
+  color-scheme: dark;
+  font: inherit;
+  font-size: max(16px, 1rem);
+  cursor: pointer;
+}
+.workflow-desktop .workflow-chapter-select option { background: #151f32; color: var(--help-ink); }
+.workflow-desktop .workflow-chapter-select:focus-visible { outline: 3px solid var(--help-blue); outline-offset: 3px; }
+.workflow-desktop .workflow-film-detail { min-inline-size: 0; }
+@media (min-width: 52rem) {
+  .workflow-desktop .workflow-film-layout { grid-template-columns: minmax(0, 2.4fr) minmax(14rem, 1fr); }
+}
+@media (forced-colors: active) {
+  .workflow-desktop .workflow-chapter-select { appearance: auto; background-image: none; padding-inline-end: .7rem; }
+}
+
+/* The caption rail is ordinary text in flow. It never floats over the
+   recording and does not resize the player as text arrives or clears. */
+.docs-main .caption-rail {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  gap: .4rem;
+  margin-block-start: .65rem;
+  min-inline-size: 0;
+}
+.docs-main .caption-rail-toggle {
+  min-block-size: 44px;
+  font-weight: 650;
+}
+.docs-main .caption-rail-text {
+  box-sizing: border-box;
+  inline-size: min(100%, 62ch);
+  min-block-size: 3.8rem;
+  margin: 0;
+  padding: .48rem .68rem;
+  border: 1px solid var(--help-line);
+  border-radius: .5rem;
+  background: var(--help-surface, #151f32);
+  color: var(--help-ink);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.docs-main .caption-rail-text[hidden] { display: none; }
