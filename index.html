@@ -107,6 +107,112 @@
 .hero-mark img{width:100%;height:auto;object-fit:contain;aspect-ratio:478/512}
 .hero-v3 h1{font-size:clamp(3.15rem,7.9vw,7.5rem);letter-spacing:-.068em}
 @media(max-width:760px){.hero-v3 h1{font-size:clamp(2.55rem,10.5vw,4.5rem);letter-spacing:-.066em}}
+/* Open stage direction: the page itself is the frame. */
+:root{--bg:#070b13;--brand:#2d63eb;--line:#273b59;--muted:#aec0dc}
+.hero-v3{position:relative;background:#0a1220;overflow:clip;padding-top:clamp(42px,7.2vw,104px);padding-bottom:0}
+.hero-v3:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 53% 72%,#182c51 0%,transparent 66%);z-index:0}
+.hero-v3>.wrap{position:relative}.hero-top{grid-template-columns:1.25fr .75fr;align-items:end;max-width:1190px;margin:0 auto;position:relative;z-index:6;pointer-events:none}
+.hero-top :is(a,button){pointer-events:auto}.hero-v3 h1{font-size:clamp(3.5rem,10vw,9rem);line-height:.82;letter-spacing:-.077em}
+.hero-intro{max-width:350px;justify-self:end;padding-bottom:.4rem}.hero-intro p{font-size:clamp(1rem,1.58vw,1.28rem);line-height:1.5}
+.hero-theatre{width:100vw;margin-left:calc((100% - 100vw)/2);height:clamp(460px,56vw,690px);min-height:0;border:0;border-radius:0;background:none;overflow:clip;perspective:1300px;isolation:auto}
+.hero-tracks{inset:8% -2% 0;width:104%;height:92%;z-index:0;opacity:.59}
+.theatre-top,.theatre-bottom{width:min(1280px,calc(100% - 96px));left:50%;right:auto;transform:translateX(-50%);padding:0;background:none;border:0}
+.theatre-top{top:18px}.theatre-bottom{bottom:17px}.hero-scene{inset:46px 0 0;transition:transform 180ms ease-out}
+.hero-plinth{border:0;outline:0;background:#132446;box-shadow:0 0 140px #2b508c78;bottom:-12%;height:42%}
+.hero-mark{width:clamp(68px,10.3vw,153px);left:50%;top:2%;transform:translateX(-50%) translateZ(100px) rotateY(16deg)}
+.surface{border:0;border-radius:7px;box-shadow:0 22px 38px #030812b0,5px 7px 0 #2d4d80;will-change:transform}
+.surface-label{background:#0d1a32;font-size:.67rem;height:24px;padding:0 9px;letter-spacing:.075em}
+.surface-quote{width:42%;left:0;top:26%;transform:translate3d(calc(-3vw - 7vw * var(--scene-p,0)),calc(6vh * var(--scene-p,0)),5px) rotateY(32deg) rotateX(8deg) rotateZ(-9deg)}
+.surface-job{width:55%;left:23%;top:22%;transform:translate3d(0,calc(-4vh * var(--scene-p,0)),calc(110px + 80px * var(--scene-p,0))) rotateY(calc(-14deg + 14deg * var(--scene-p,0))) rotateX(calc(11deg - 11deg * var(--scene-p,0))) rotateZ(calc(-4deg + 4deg * var(--scene-p,0)))}
+.surface-bill{width:39%;right:0;top:26%;transform:translate3d(calc(3vw + 7vw * var(--scene-p,0)),calc(5vh * var(--scene-p,0)),8px) rotateY(-32deg) rotateX(11deg) rotateZ(8deg)}
+.surface-phone{width:11%;right:9%;top:36%;transform:translate3d(calc(8vw * var(--scene-p,0)),0,154px) rotateY(-13deg) rotateZ(8deg)}
+.hero-theatre[data-flat] .surface-job{top:14%;transform:translateZ(0) scale(1.04)}
+.hero-theatre[data-flat] .hero-mark{transform:translateX(-50%) translateZ(-85px);opacity:.4}
+.hero-theatre[data-flat] .surface:not(.surface-job){transition:opacity 180ms,transform 340ms}
+.hero-theatre[data-flat] .hero-mark{top:-5%}
+/* The gallery pins the scene, not the scroll position. */
+.product-gallery{padding-top:clamp(46px,8vw,105px);padding-bottom:clamp(48px,8vw,90px);background:#0b1527;overflow:clip}
+.product-gallery .section-head{align-items:end;margin-bottom:22px}.product-gallery .section-head h2{font-size:clamp(2.6rem,6.1vw,5.8rem)}
+.gallery-track{position:relative;min-height:calc(var(--gallery-sticky,76svh) + 185svh)}
+.gallery-shell{padding:0;position:sticky;top:calc(var(--nav) + 12px);background:none;border:0;border-radius:0;overflow:visible;z-index:1}
+.gallery-deck{width:100vw;margin-left:calc((100% - 100vw)/2);height:clamp(240px,49svh,535px);margin-top:0;perspective:1200px;overflow:clip}
+.gallery-deck::before{inset:8% 0 0;background-image:linear-gradient(90deg,#42679c2b 1px,transparent 1px),linear-gradient(#42679c2b 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(transparent,#000 32%,#000 82%,transparent)}
+.gallery-nav{justify-content:space-between;padding:0;width:150px;margin-left:auto}
+.gallery-arrow,.gallery-tabs button,.gallery-info .btn{border-radius:0;border:0;border-bottom:1px solid #53709f}
+.gallery-arrow:hover,.gallery-tabs button:is(:hover,[aria-pressed=true]){background:#1c355c}
+.gallery-info{border-top:1px solid #3e567a;margin-top:0;padding-block:9px 3px}
+.gallery-info p{line-height:1.4}
+.gallery-tabs{padding-top:1px;gap:4px 14px}
+.gallery-tabs button{min-height:38px}
+.gallery-progress{height:1px;background:#3a537a;width:100%;margin-top:6px}
+.gallery-progress i{display:block;height:2px;background:#83afff;transform:scaleX(var(--stage-p,0));transform-origin:0 50%}
+.gallery-card{width:min(65%,880px);border:0;border-radius:5px;box-shadow:0 23px 42px #020711aa;transition:transform 420ms cubic-bezier(.18,.78,.22,1),opacity 260ms;will-change:transform}
+.gallery-card[data-pos="0"]{transform:translate3d(-50%,-50%,calc(34px + 28px * var(--gallery-lift,0))) rotateX(var(--gallery-x,4deg)) rotateY(calc(var(--gallery-y,-3deg) + var(--gallery-turn,0deg)))}
+.gallery-card[data-pos="-1"]{transform:translate3d(-116%,-49%,-175px) rotateY(46deg) rotateZ(-3deg) scale(.83)}
+.gallery-card[data-pos="1"]{transform:translate3d(15%,-49%,-175px) rotateY(-46deg) rotateZ(3deg) scale(.83)}
+.gallery-card[data-pos="-2"]{transform:translate3d(-156%,-45%,-292px) rotateY(54deg) scale(.60)}
+.gallery-card[data-pos="2"]{transform:translate3d(55%,-45%,-292px) rotateY(-54deg) scale(.60)}
+/* Follow the work: moving evidence rail, with a temporary hover preview. */
+.workflow{background:#090f1c}.jump a{border:0;border-bottom:1px solid #365073;border-radius:0}
+.story-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr);gap:clamp(28px,7vw,105px)}
+.story-screen{border:0;border-radius:0;background:none;overflow:visible;perspective:1000px}
+.story-screen .framebar,.story-screen figcaption{padding-inline:0}
+.story-screen .stage-window{position:relative;border-radius:4px;transform:rotateY(calc(-5deg + 5deg * var(--story-p,0))) rotateX(calc(5deg - 5deg * var(--story-p,0))) translateY(calc((1 - var(--story-p,0)) * 12px));box-shadow:0 24px 70px #030811;transition:transform 260ms ease-out}
+.story-screen .stage-window img{transition:transform 270ms ease-out,opacity 170ms ease}
+.story-screen[data-change] .stage-window img{animation:shot-arrive 290ms ease-out both}
+@keyframes shot-arrive{from{opacity:.48;transform:translateX(16px) scale(.985)}to{opacity:1;transform:none}}
+.story-screen[data-preview] .stage-window img{transform:scale(1.027)}
+.story-spot{position:absolute;inset:var(--spot-top,30%) var(--spot-right,12%) var(--spot-bottom,27%) var(--spot-left,29%);border:2px solid #2b63dd;box-shadow:0 0 0 650px #0a132338;opacity:0;transition:opacity 180ms;pointer-events:none}
+.story-screen[data-preview]:not([data-email]) .story-spot{opacity:1}
+.chapter{min-height:clamp(12rem,36vh,21rem);opacity:.66;transition:opacity 200ms,transform 260ms ease-out;transform:translateX(0)}
+.chapter:is([data-current],:hover,:focus-within){opacity:1}
+.chapter:is(:hover,:focus-within){transform:translateX(-7px)}
+.chapter[data-current] small{color:#c1d5ff}.chapter h3{font-size:clamp(1.22rem,2.5vw,2.25rem)}
+/* The wheel is the control: seven orbiting stops, one stationary center. */
+.engine{background:#101b2e;overflow:clip}
+.engine-stick{grid-template-columns:1.2fr .8fr;gap:clamp(26px,8vw,112px)}
+.orbit-wrap{padding:20px 18px}.orbit{width:min(100%,510px)}
+.orbit-instrument{position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none}
+.orbit-outer{stroke:#426093;stroke-width:1}.orbit-ticks{stroke:#6d88b8;stroke-width:3;stroke-dasharray:1 11}.orbit-rim{stroke:#426093;stroke-width:1}
+.orbit-arc{stroke:#83adff;stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--orbit-progress,14) 100;transform:rotate(-90deg);transform-origin:center;transition:stroke-dasharray 350ms}.orbit-pointer{fill:#9ebeff}
+.orbit-ring{position:absolute;inset:0;transform:rotate(var(--ring-angle,0deg));transition:transform 420ms cubic-bezier(.16,.75,.21,1)}
+.orbit-center img{width:clamp(50px,11vw,100px)}.orbit-center span{font-size:.69rem}
+.orbit-node{border:0;background:none;translate:-50% -50%;width:88px;height:66px;border-radius:0;display:flex;flex-direction:column;justify-content:center;gap:4px;transform:rotate(var(--node-angle,0deg));transition:transform 420ms cubic-bezier(.16,.75,.21,1)}
+.orbit-node:is(:hover,[aria-pressed=true]){background:none;border:0}
+.node-dot{display:grid;place-items:center;width:35px;height:35px;background:#172847;border:1px solid #668bc2;border-radius:50%;font:.68rem var(--mono);color:#d0dfff}
+.orbit-node:is(:hover,[aria-pressed=true]) .node-dot{background:#3470e9;border-color:#b8d2ff;color:white}
+.node-name{background:#101b2eea;color:#adbfde;font-size:.65rem;line-height:1;white-space:nowrap;padding:2px 4px}
+.orbit-node[aria-pressed=true] .node-name{color:white}
+.wheel-nav button{border:0;border-bottom:1px solid #52729b;border-radius:0}
+.plans article,.plans .plan-pro{background:none;border:0;border-radius:0;border-top:1px solid #597db8;padding-left:0}.plans .plan-pro{border-top-color:#8cb4ff}
+.trust{background:none}.end{background:#13264c;border-top:1px solid #536d9c}
+@media(max-width:760px){
+.hero-v3{padding-top:30px}.hero-top{grid-template-columns:1fr;gap:11px}.hero-v3 h1{font-size:clamp(2.95rem,12vw,5.6rem)}.hero-intro{justify-self:start}.hero-intro p{font-size:.98rem;margin-bottom:8px}
+.hero-theatre{height:clamp(270px,82vw,435px);perspective:720px}.hero-scene{inset:46px 0 3px}
+.theatre-top,.theatre-bottom{width:calc(100% - 28px);font-size:.58rem}.theatre-top{top:9px}.theatre-bottom{bottom:6px}
+.hero-mark{width:17%;top:-5%;transform:translateX(-50%) translateZ(43px) rotateY(16deg)}
+.surface-label{font-size:.49rem;height:17px;padding:0 4px}
+.surface-job{width:67%;left:16.5%;top:31%;transform:translate3d(0,calc(-1.5vh * var(--scene-p,0)),calc(35px + 15px * var(--scene-p,0))) rotateY(calc(-12deg + 12deg * var(--scene-p,0))) rotateZ(calc(-3deg + 3deg * var(--scene-p,0)))}
+.surface-quote{width:50%;left:0;top:29%;transform:translate3d(calc(-4vw - 5vw * var(--scene-p,0)),0,-20px) rotateY(26deg) rotateZ(-8deg)}
+.surface-bill{width:48%;right:0;top:29%;transform:translate3d(calc(3vw + 6vw * var(--scene-p,0)),0,-18px) rotateY(-26deg) rotateZ(8deg)}
+.surface-phone{width:17%;right:3%;top:37%;transform:translate3d(calc(4vw * var(--scene-p,0)),0,50px) rotateY(-12deg) rotateZ(6deg)}
+.hero-theatre[data-flat] .surface-job{top:26%;transform:scale(1.32)}
+.gallery-track{min-height:calc(var(--gallery-sticky,62svh) + 125svh)}
+.gallery-shell{top:calc(var(--nav) + 7px)}.gallery-deck{height:clamp(155px,46vw,265px);perspective:650px}
+.gallery-card{width:78%}
+.gallery-card[data-pos="-1"]{transform:translate3d(-103%,-49%,-96px) rotateY(34deg) scale(.77)}
+.gallery-card[data-pos="1"]{transform:translate3d(2%,-49%,-96px) rotateY(-34deg) scale(.77)}
+.gallery-info{align-items:start;flex-direction:row;gap:6px;padding-inline:0}.gallery-info .btn{font-size:.71rem;padding:4px;align-self:start}
+.gallery-info p{font-size:.83rem}.gallery-tabs{padding-inline:0;gap:3px 7px}.gallery-tabs button{font-size:.72rem;min-height:35px;padding:4px 4px}
+.story-grid{grid-template-columns:1fr;gap:0}.chapter{min-height:0;opacity:.8}.chapter[data-current]{opacity:1}
+.chapter .mobile-shot{border:0;border-radius:3px;transform:translateY(7px);transition:transform 200ms}.chapter[data-current] .mobile-shot{transform:none}
+.engine-stick{grid-template-columns:1fr;gap:16px}.orbit-wrap{padding:0 18px}.orbit{width:min(295px,100%)}.orbit-node{width:62px;height:58px}.node-dot{width:30px;height:30px}.node-name{font-size:.57rem}.orbit-center span{font-size:.55rem}
+}
+@media(max-height:620px){.gallery-track{min-height:0}.gallery-shell{position:relative;top:auto}.gallery-deck{height:clamp(155px,46vh,260px)}}
+@media(prefers-reduced-motion:reduce){.gallery-track{min-height:0}.gallery-shell{position:relative;top:auto}.orbit-ring,.orbit-node,.orbit-arc{transition:none!important}.story-screen[data-change] .stage-window img{animation:none}.chapter{opacity:1}}
+@media(min-width:761px){.gallery-card{width:min(66%,calc(49svh * 1.54),880px)}}
+/* Keep the orbital hit targets comfortably inside the viewport. */
+@media(max-width:380px){.orbit{width:min(258px,91%)}.orbit-node{width:54px}.node-name{font-size:.52rem}}
 </style></head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -119,12 +225,12 @@
 <main id="content">
 <section class="hero hero-v3" id="top"><div class="wrap">
 <div class="hero-top">
- <div><p class="eyebrow"><span></span> LYDIACRM FOR SERVICE TEAMS</p><h1>Keep every job<br>in <em>motion.</em></h1></div>
- <div class="hero-intro"><p>One place for the first customer message, the work in the field, and the invoice that follows.</p><div class="actions"><a class="btn primary" href="#gallery">Explore the product</a><a class="ghost-link" href="#workflow">Watch one real job <span aria-hidden="true">↓</span></a></div></div>
+ <div><p class="eyebrow"><span></span> LYDIACRM FOR SERVICE TEAMS</p><h1>Every job.<br><em>In motion.</em></h1></div>
+ <div class="hero-intro"><p>Put the customer conversation, the job in the field, and the invoice back together.</p><div class="actions"><a class="btn primary" href="#gallery">Explore the product</a><a class="ghost-link" href="#workflow">Watch one real job <span aria-hidden="true">↓</span></a></div></div>
 </div>
 <div class="hero-theatre" data-hero-scene>
   <svg class="hero-tracks" viewBox="0 0 1200 540" preserveAspectRatio="none" aria-hidden="true"><path d="M-50 500 360 104H1050L1390 500M-20 540 402 160h564l330 380M-100 460h1400M-100 330h1400M-100 230h1400M64 543l408-359M1190 544 891 182" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-  <div class="theatre-top"><span>THE LYDIA WORKSPACE</span><div class="view-switch" aria-label="Hero display"><button type="button" data-hero-mode="3d" aria-pressed="true">3D view</button><button type="button" data-hero-mode="flat" aria-pressed="false">Flat view</button></div></div>
+  <div class="theatre-top"><span>A SERVICE JOB, IN MOTION</span><div class="view-switch" aria-label="Hero display"><button type="button" data-hero-mode="3d" aria-pressed="true">3D view</button><button type="button" data-hero-mode="flat" aria-pressed="false">Flat view</button></div></div>
   <div class="hero-scene" data-hero-world>
     <div class="hero-plinth" aria-hidden="true"></div>
     <div class="hero-mark"><img src="./brand/lydia-wheel-hd-20261208.webp" width="478" height="512" alt="Lydia emblem"></div>
@@ -137,24 +243,24 @@
 </div>
 </div></section>
 <section class="product-gallery section" id="gallery" aria-labelledby="gallery-title"><div class="wrap">
-<header class="section-head duo"><div><p class="eyebrow">01 / PRODUCT GALLERY</p><h2 id="gallery-title">See the work<br>from every side.</h2></div><p>Turn the gallery to explore real screens. Open a flat view when you want to read the details.</p></header>
-<div class="gallery-shell" data-gallery aria-label="LydiaCRM product gallery">
+<header class="section-head duo"><div><p class="eyebrow">01 / PRODUCT GALLERY</p><h2 id="gallery-title">Inside the workspace.</h2></div><p>Scroll to bring each screen forward. Hover for depth, or open any view flat to inspect it.</p></header>
+<div class="gallery-track" data-gallery-track><div class="gallery-shell" data-gallery aria-label="LydiaCRM product gallery">
  <div class="gallery-nav"><button type="button" class="gallery-arrow" data-step="-1" aria-label="Previous product screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><p><span data-gallery-number>01</span> / 05</p><button type="button" class="gallery-arrow" data-step="1" aria-label="Next product screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
  <div class="gallery-deck" data-gallery-deck tabindex="0" aria-label="Product screens. Use left and right arrow keys, or swipe on a touch screen."><figure class="gallery-card" data-pos="0" aria-hidden="false"><img src="./media/home-walkthrough/quote.webp" alt="Issued quote for Riley Chen, showing line item and service address" width="1280" height="800" loading="lazy" decoding="async"></figure><figure class="gallery-card" data-pos="1" aria-hidden="true"><img src="./media/home-walkthrough/visit.webp" alt="Job details for Riley with a scheduled site visit" width="1280" height="800" loading="lazy" decoding="async"></figure><figure class="gallery-card" data-pos="2" aria-hidden="true"><img src="./media/home-walkthrough/report.webp" alt="Service report review dialog with recipient and PDF controls" width="1280" height="800" loading="lazy" decoding="async"></figure><figure class="gallery-card" data-pos="-2" aria-hidden="true"><img src="./media/home-walkthrough/invoice.webp" alt="Ready to invoice screen confirming a single draft and nothing sent" width="1280" height="800" loading="lazy" decoding="async"></figure><figure class="gallery-card" data-pos="-1" aria-hidden="true"><img src="./media/field-workflow/automation-step.webp" alt="LydiaCRM automation run inspector showing a step and its data" width="1280" height="800" loading="lazy" decoding="async"></figure></div>
  <div class="gallery-info"><div><h3 data-gallery-name>Quote</h3><p data-gallery-description>See the service location and the exact line item before issuing a quote.</p></div><button type="button" class="btn plain" data-gallery-open>Open flat view</button></div>
  <div class="gallery-tabs" aria-label="Select a product screen"><button type="button" data-gallery-pick="0" aria-pressed="true">Quote</button><button type="button" data-gallery-pick="1" aria-pressed="false">Job detail</button><button type="button" data-gallery-pick="2" aria-pressed="false">Service report</button><button type="button" data-gallery-pick="3" aria-pressed="false">Billing</button><button type="button" data-gallery-pick="4" aria-pressed="false">Automation</button></div>
- <p class="gallery-live" aria-live="polite" data-gallery-live></p>
-</div></div></section>
+ <div class="gallery-progress" aria-hidden="true"><i></i></div><p class="gallery-live" aria-live="polite" data-gallery-live></p>
+</div></div></div></section>
 <dialog id="gallery-detail" aria-labelledby="gallery-detail-title"><div class="film-head"><h2 id="gallery-detail-title">Product screenshot</h2><button class="btn plain" type="button" data-gallery-close>Close ×</button></div><div class="gallery-inspector"><img width="1280" height="800" alt=""></div><p data-gallery-detail-caption></p></dialog>
 <section class="workflow section" id="workflow"><div class="wrap">
-<header class="section-head duo"><div><p class="eyebrow">02 / FOLLOW THE WORK</p><h2>One customer.<br>One job.</h2></div><div><p>Riley needs a deep clean for the west lobby at Alder Commons. Follow the office, the field tech and the customer through the same demo job.</p><button class="btn primary" type="button" data-film="desktop" data-start="0">▶ Watch the 50-second walkthrough</button></div></header>
+<header class="section-head duo"><div><p class="eyebrow">02 / FOLLOW THE WORK</p><h2>One customer.<br>One job.</h2></div><div><p>Riley asks about a deep clean for the west lobby. Scroll through the same job from the inbox to an unsent invoice. Hover a step to preview its screen without losing your place.</p><button class="btn primary" type="button" data-film="desktop" data-start="0">▶ Watch the 50-second walkthrough</button></div></header>
 <nav class="jump" aria-label="Job chapters"><a href="#chapter-email">Inbox</a><a href="#chapter-request">Request</a><a href="#chapter-quote">Quote</a><a href="#chapter-visit">Visit</a><a href="#chapter-report">Report</a><a href="#chapter-invoice">Invoice</a></nav>
-<div class="story-grid"><figure class="story-screen"><div class="framebar"><span data-shot-label>01 / INBOX</span><span>ACTUAL PRODUCT CAPTURE</span></div><div class="stage-window" data-shot-wrap><img data-shot width="1280" height="800" src="./media/home-walkthrough/email.webp" alt="Riley's email in the LydiaCRM Inbox"></div><figcaption data-shot-caption>Opening email capture · mobile app</figcaption></figure><div class="chapters"><article class="chapter" id="chapter-email"><small>01 / INBOX</small><h3>Riley asks about a deep clean</h3><p>Morgan opens Riley’s email in LydiaCRM and finds the portal link. The email itself doesn’t create a request.</p><figure class="mobile-shot" data-portrait><img loading="lazy" decoding="async" src="./media/home-walkthrough/email.webp" alt="Actual LydiaCRM mobile inbox recording showing Riley’s email" width="416" height="844"></figure><button type="button" data-film="email" data-start="0">Watch the inbox capture <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-request"><small>02 / REQUEST</small><h3>Riley creates the request</h3><p>Riley chooses the west lobby in the portal and submits the details. The office can see the customer and the exact site together.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/request.webp" alt="Request work form in the LydiaCRM customer portal with the west lobby selected" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="0">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-quote"><small>03 / QUOTE</small><h3>Morgan prices the work</h3><p>The office writes a quote against the same site. Riley reviews and approves it in the customer portal.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/quote.webp" alt="Quote detail for Riley Chen with line item and service site" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="6.72">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-visit"><small>04 / VISIT</small><h3>Casey takes the visit</h3><p>The office picks a time and assigns Casey. After the clean, Casey completes the visit and keeps the field note internal.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/visit.webp" alt="Job detail with the customer, service site and scheduled visit" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="17.77">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-report"><small>05 / REPORT</small><h3>The office checks the proof</h3><p>The office checks the recipient and reviews the exact customer-facing PDF. Riley can open the issued copy in the portal.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/report.webp" alt="Service report review dialog with a recipient and reviewed PDF" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="28.64">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-invoice"><small>06 / INVOICE</small><h3>Accounts gets one draft</h3><p>Before creating it, the office checks the completed visit, site and payer. One invoice draft is created. Nothing is sent or charged.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/invoice.webp" alt="Ready to invoice screen confirming one draft was created and nothing was sent" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="39.7">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article></div></div>
+<div class="story-grid"><figure class="story-screen" data-story-figure><div class="framebar"><span data-shot-label>01 / INBOX</span><span>ACTUAL PRODUCT CAPTURE</span></div><div class="stage-window" data-shot-wrap><img data-shot width="1280" height="800" src="./media/home-walkthrough/email.webp" alt="Riley's email in the LydiaCRM Inbox"><i class="story-spot" aria-hidden="true"></i></div><figcaption data-shot-caption>Opening email capture · mobile app</figcaption></figure><div class="chapters"><article class="chapter" id="chapter-email"><small>01 / INBOX</small><h3>Riley asks about a deep clean</h3><p>Morgan opens Riley’s email in LydiaCRM and finds the portal link. The email itself doesn’t create a request.</p><figure class="mobile-shot" data-portrait><img loading="lazy" decoding="async" src="./media/home-walkthrough/email.webp" alt="Actual LydiaCRM mobile inbox recording showing Riley’s email" width="416" height="844"></figure><button type="button" data-film="email" data-start="0">Watch the inbox capture <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-request"><small>02 / REQUEST</small><h3>Riley creates the request</h3><p>Riley chooses the west lobby in the portal and submits the details. The office can see the customer and the exact site together.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/request.webp" alt="Request work form in the LydiaCRM customer portal with the west lobby selected" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="0">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-quote"><small>03 / QUOTE</small><h3>Morgan prices the work</h3><p>The office writes a quote against the same site. Riley reviews and approves it in the customer portal.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/quote.webp" alt="Quote detail for Riley Chen with line item and service site" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="6.72">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-visit"><small>04 / VISIT</small><h3>Casey takes the visit</h3><p>The office picks a time and assigns Casey. After the clean, Casey completes the visit and keeps the field note internal.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/visit.webp" alt="Job detail with the customer, service site and scheduled visit" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="17.77">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-report"><small>05 / REPORT</small><h3>The office checks the proof</h3><p>The office checks the recipient and reviews the exact customer-facing PDF. Riley can open the issued copy in the portal.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/report.webp" alt="Service report review dialog with a recipient and reviewed PDF" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="28.64">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-invoice"><small>06 / INVOICE</small><h3>Accounts gets one draft</h3><p>Before creating it, the office checks the completed visit, site and payer. One invoice draft is created. Nothing is sent or charged.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/invoice.webp" alt="Ready to invoice screen confirming one draft was created and nothing was sent" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="39.7">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article></div></div>
 </div></section>
 <section class="engine section" id="how"><div class="wrap">
-<header class="section-head duo"><div><p class="eyebrow">03 / EXPLORE THE PRODUCT</p><h2>What stays<br>connected.</h2></div><p>The job above is one example. Use the product wheel to see what Lydia can do across the rest of your operation.</p></header>
+<header class="section-head duo"><div><p class="eyebrow">03 / EXPLORE THE PRODUCT</p><h2>The workflow wheel.</h2></div><p>Turn the wheel to see what Lydia connects across your business. Each stop reveals a different part of the product.</p></header>
 <div class="engine-track" data-wheel>
-<div class="engine-stick"><div class="orbit-wrap"><div class="orbit"><div class="orbit-line"></div><div class="orbit-center"><img loading="lazy" src="./brand/lydia-wheel-hd-20261208.webp" width="84" height="90" alt=""><span>WORKFLOW</span></div><button type="button" class="orbit-node" aria-label="Customer activity" data-wheel-choice="0" aria-pressed="true" style="left:50.0000%;top:8.0000%">01</button><button type="button" class="orbit-node" aria-label="Conversations" data-wheel-choice="1" aria-pressed="false" style="left:82.8369%;top:23.8134%">02</button><button type="button" class="orbit-node" aria-label="Business data" data-wheel-choice="2" aria-pressed="false" style="left:90.9470%;top:59.3459%">03</button><button type="button" class="orbit-node" aria-label="AI understanding" data-wheel-choice="3" aria-pressed="false" style="left:68.2231%;top:87.8407%">04</button><button type="button" class="orbit-node" aria-label="Recommendations" data-wheel-choice="4" aria-pressed="false" style="left:31.7769%;top:87.8407%">05</button><button type="button" class="orbit-node" aria-label="Automations" data-wheel-choice="5" aria-pressed="false" style="left:9.0530%;top:59.3459%">06</button><button type="button" class="orbit-node" aria-label="More revenue" data-wheel-choice="6" aria-pressed="false" style="left:17.1631%;top:23.8134%">07</button></div></div>
+<div class="engine-stick"><div class="orbit-wrap"><div class="orbit"><svg class="orbit-instrument" viewBox="0 0 400 400" aria-hidden="true"><circle class="orbit-outer" cx="200" cy="200" r="184"/><circle class="orbit-ticks" cx="200" cy="200" r="167"/><circle class="orbit-rim" cx="200" cy="200" r="152"/><circle class="orbit-arc" cx="200" cy="200" r="152" pathLength="100"/><path class="orbit-pointer" d="M194 15h12l-6 10z"/></svg><div class="orbit-center"><img loading="lazy" src="./brand/lydia-wheel-hd-20261208.webp" width="84" height="90" alt=""><span>THE LYDIA WORKFLOW</span></div><div class="orbit-ring"><button type="button" class="orbit-node" aria-label="Customer activity" data-wheel-choice="0" aria-pressed="true" style="left:50.0000%;top:8.0000%"><span aria-hidden="true" class="node-dot">01</span><span class="node-name" aria-hidden="true">Activity</span></button><button type="button" class="orbit-node" aria-label="Conversations" data-wheel-choice="1" aria-pressed="false" style="left:82.8369%;top:23.8134%"><span aria-hidden="true" class="node-dot">02</span><span class="node-name" aria-hidden="true">Inbox</span></button><button type="button" class="orbit-node" aria-label="Business data" data-wheel-choice="2" aria-pressed="false" style="left:90.9470%;top:59.3459%"><span aria-hidden="true" class="node-dot">03</span><span class="node-name" aria-hidden="true">Records</span></button><button type="button" class="orbit-node" aria-label="AI understanding" data-wheel-choice="3" aria-pressed="false" style="left:68.2231%;top:87.8407%"><span aria-hidden="true" class="node-dot">04</span><span class="node-name" aria-hidden="true">AI context</span></button><button type="button" class="orbit-node" aria-label="Recommendations" data-wheel-choice="4" aria-pressed="false" style="left:31.7769%;top:87.8407%"><span aria-hidden="true" class="node-dot">05</span><span class="node-name" aria-hidden="true">Next action</span></button><button type="button" class="orbit-node" aria-label="Automations" data-wheel-choice="5" aria-pressed="false" style="left:9.0530%;top:59.3459%"><span aria-hidden="true" class="node-dot">06</span><span class="node-name" aria-hidden="true">Automations</span></button><button type="button" class="orbit-node" aria-label="More revenue" data-wheel-choice="6" aria-pressed="false" style="left:17.1631%;top:23.8134%"><span aria-hidden="true" class="node-dot">07</span><span class="node-name" aria-hidden="true">Ready to bill</span></button></div></div></div>
 <div class="engine-copy"><p class="eyebrow" data-wheel-index>01 / 07</p><h3 data-wheel-title>Customer activity</h3><p data-wheel-text>Keep the service request, site and visit history together before anyone touches the job.</p><div class="wheel-nav" aria-label="Product capabilities"><button type="button" data-wheel-choice="0" aria-pressed="true">Activity</button><button type="button" data-wheel-choice="1" aria-pressed="false">Inbox</button><button type="button" data-wheel-choice="2" aria-pressed="false">Records</button><button type="button" data-wheel-choice="3" aria-pressed="false">AI context</button><button type="button" data-wheel-choice="4" aria-pressed="false">Next action</button><button type="button" data-wheel-choice="5" aria-pressed="false">Automations</button><button type="button" data-wheel-choice="6" aria-pressed="false">Ready to bill</button></div><a class="text-link" href="./product.html">All product features <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
 <div aria-hidden="true" class="wheel-scroll"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 </div></div></section>
@@ -194,17 +300,49 @@ const figureLabel=$('[data-shot-label]'), figureCaption=$('[data-shot-caption]')
 const wheel=$('[data-wheel]'), engineTitle=$('[data-wheel-title]'), engineText=$('[data-wheel-text]'), engineIndex=$('[data-wheel-index]');
 const wheelBtns=$$('[data-wheel-choice]'), markers=$$('.wheel-scroll span'), navLinks=$$('#menu-panel a[href^="#"]');
 const navSections=navLinks.map(a=>$(a.getAttribute('href')));
-let chapter=-1, settled=0, shown=-1, frame=0, clickedAt=null;
+const storyFigure=$('[data-story-figure]');
+const spotlight=[[],[13,39,23,34],[29,12,26,24],[13,13,40,22],[8,13,24,10],[14,10,45,21]];
+let chapter=-1, shownChapter=-1, settled=0, shown=-1, frame=0, clickedAt=null, previewChapter=-1;
+function showChapter(i, preview=false) {
+ const c=data.story[i];if(!c||mobile.matches)return;
+ storyFigure.toggleAttribute('data-preview',preview);
+ if(i!==shownChapter){
+  shownChapter=i;
+  storyFigure.toggleAttribute('data-email',c.id==='email');
+  const mark=spotlight[i];
+  if(mark.length) ['top','right','bottom','left'].forEach((k,j)=>storyFigure.style.setProperty('--spot-'+k,mark[j]+'%'));
+  shot.src=c.image;shot.alt=c.alt;
+  shotWrap.toggleAttribute('data-portrait',c.id==='email');
+  figureLabel.textContent=String(i+1).padStart(2,'0')+' / '+c.label.toUpperCase();
+  figureCaption.textContent=c.id==='email'?'Opening email capture · mobile app':'Desktop walkthrough · demo data';
+  storyFigure.removeAttribute('data-change');
+  if(!reduced.matches){void storyFigure.offsetWidth;storyFigure.setAttribute('data-change','');}
+ }
+}
+function peek(i){if(mobile.matches)return;previewChapter=i;showChapter(i,true);}
+function exitPeek(){previewChapter=-1;showChapter(chapter,false);}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ [...chapters,...jumps].forEach((el,j)=>{
+  const i=j%chapters.length;
+  el.addEventListener('mouseenter',()=>peek(i));el.addEventListener('mouseleave',exitPeek);
+ });
+}
+for(const [i,jump] of jumps.entries()){
+ jump.addEventListener('focus',()=>peek(i));jump.addEventListener('blur',exitPeek);
+ jump.addEventListener('click',()=>{previewChapter=-1;setChapter(i);});
+}
 function setChapter(i){
  if(chapter===i)return;
  chapter=i;
  jumps.forEach((a,j)=>j===i?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'));
- if(mobile.matches)return;
- const c=data.story[i];
- shot.src=c.image;shot.alt=c.alt;
- shotWrap.toggleAttribute('data-portrait',c.id==='email');
- figureLabel.textContent=String(i+1).padStart(2,'0')+' / '+c.label.toUpperCase();
- figureCaption.textContent=c.id==='email'?'Opening email capture · mobile app':'Desktop walkthrough · demo data';
+ chapters.forEach((a,j)=>a.toggleAttribute('data-current',j===i));
+ if(previewChapter<0)showChapter(i);
+}
+function setRing(i){
+ const degrees=-i*360/data.wheel.length;
+ wheel.style.setProperty('--ring-angle',degrees+'deg');
+ wheel.style.setProperty('--node-angle',-degrees+'deg');
+ wheel.style.setProperty('--orbit-progress',String((i+1)*100/data.wheel.length));
 }
 function displayWheel(i){
  if(i===shown)return;
@@ -215,7 +353,7 @@ function displayWheel(i){
 }
 for (const b of wheelBtns) {
  const i=Number(b.dataset.wheelChoice);
- b.addEventListener('click',()=>{settled=i;clickedAt=scrollY;displayWheel(i)});
+ b.addEventListener('click',()=>{settled=i;clickedAt=scrollY;setRing(i);displayWheel(i)});
  if(matchMedia('(hover:hover)').matches){
   b.addEventListener('mouseenter',()=>{if(!mobile.matches)displayWheel(i)});
   b.addEventListener('mouseleave',()=>{if(!mobile.matches)displayWheel(settled)});
@@ -223,6 +361,11 @@ for (const b of wheelBtns) {
 }
 function update(){
  frame=0;
+ const r=storyFigure.getBoundingClientRect();
+ if(!mobile.matches){
+   const f=Math.min(1,Math.max(0,(innerHeight*.72-r.top)/Math.max(1,innerHeight*.57)));
+   storyFigure.style.setProperty('--story-p',String(f));
+ }
  const max=document.documentElement.scrollHeight-innerHeight;
  document.documentElement.style.setProperty('--page-progress',max>0?String(Math.min(1,Math.max(0,scrollY/max))):'0');
  document.documentElement.style.setProperty('--hero-progress',String(Math.min(1,Math.max(0,scrollY/340))));
@@ -234,12 +377,12 @@ function update(){
  if(clickedAt!==null&&Math.abs(scrollY-clickedAt)>38)clickedAt=null;
  if(!mobile.matches&&!reduced.matches&&clickedAt===null&&wheel.getBoundingClientRect().top<innerHeight*.52&&wheel.getBoundingClientRect().bottom>innerHeight*.5){
   let i=0;markers.forEach((el,j)=>{if(el.getBoundingClientRect().top<=innerHeight*.47)i=j});
-  if(i!==settled){settled=i;displayWheel(i)}
+  if(i!==settled){settled=i;setRing(i);displayWheel(i)}
  }
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(update)}
-addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{chapter=-1;schedule()},{passive:true});
-displayWheel(0);schedule();
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{chapter=-1;shownChapter=-1;schedule()},{passive:true});
+setRing(0);displayWheel(0);schedule();
 const dialog=$('#film'), player=$('[data-player]'), cc=$('[data-cc]'), captions=$('[data-captions]'), close=$('[data-close]');
 let trigger,video,track,vttObject;
 function clearPlayer(){
@@ -284,11 +427,39 @@ function tilt(host,target,x,y,maxX,maxY){
  host.addEventListener('pointerleave',()=>{target.style.removeProperty(x);target.style.removeProperty(y);});
 }
 tilt(hero,world,'--scene-x','--scene-y',9,12);
-const gallery=$('[data-gallery]'), deck=$('[data-gallery-deck]',gallery), cards=$$('.gallery-card',deck), tabs=$$('[data-gallery-pick]',gallery);
+const track=$('[data-gallery-track]'), gallery=$('[data-gallery]'), deck=$('[data-gallery-deck]',gallery), cards=$$('.gallery-card',deck), tabs=$$('[data-gallery-pick]',gallery);
 const dialog=$('#gallery-detail'), opener=$('[data-gallery-open]',gallery), closer=$('[data-gallery-close]',dialog);
 const photo=$('img',dialog), title=$('#gallery-detail-title',dialog), caption=$('[data-gallery-detail-caption]',dialog);
 const tally=$('[data-gallery-number]',gallery), name=$('[data-gallery-name]',gallery), desc=$('[data-gallery-description]',gallery), status=$('[data-gallery-live]',gallery);
-let active=-1, start=null, activeTrigger=null;
+let active=-1, start=null, activeTrigger=null, lastManual=null, scheduled=0;
+const visual=$('.hero-theatre');
+function scrollFrame(){
+ scheduled=0;
+ const h=visual.getBoundingClientRect();
+ const pHero=Math.max(0,Math.min(1,(-h.top+innerHeight*.28)/Math.max(1,h.height*.82)));
+ visual.style.setProperty('--scene-p',reduced.matches?'0':pHero.toFixed(3));
+ if(reduced.matches||innerHeight<=620)return;
+ if(lastManual!==null&&Math.abs(lastManual-scrollY)<48)return;
+ if(dialog.open)return;
+ const box=track.getBoundingClientRect();
+ const top=parseFloat(getComputedStyle(gallery).top)||72;
+ const p=Math.max(0,Math.min(1,(top-box.top)/Math.max(1,box.height-gallery.offsetHeight)));
+ gallery.style.setProperty('--stage-p',p.toFixed(3));
+ const f=p*(models.length-1);
+ const i=Math.round(f);
+ deck.style.setProperty('--gallery-turn',((f-i)*22).toFixed(2)+'deg');
+ if(box.top<=top+4&&box.bottom>top+gallery.offsetHeight-4)set(i,false);
+}
+function requestScrollFrame(){if(!scheduled)scheduled=requestAnimationFrame(scrollFrame);}
+addEventListener('scroll',requestScrollFrame,{passive:true});
+addEventListener('resize',requestScrollFrame,{passive:true});
+function manual(i){
+ lastManual=scrollY;
+ deck.style.setProperty('--gallery-turn','0deg');
+ set(i);
+}
+deck.addEventListener('pointerenter',()=>deck.style.setProperty('--gallery-lift','1'));
+deck.addEventListener('pointerleave',()=>deck.style.setProperty('--gallery-lift','0'));
 function set(i, announce=true){
  const n=models.length;
  i=((i%n)+n)%n;
@@ -304,18 +475,18 @@ function set(i, announce=true){
  tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)));
  if(announce)status.textContent=`Product screen ${i+1} of ${n}: ${m.title}`;
 }
-for(const b of $$('[data-step]',gallery))b.addEventListener('click',()=>set(active+Number(b.dataset.step)));
-tabs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));
+for(const b of $$('[data-step]',gallery))b.addEventListener('click',()=>manual(active+Number(b.dataset.step)));
+tabs.forEach((b,i)=>b.addEventListener('click',()=>manual(i)));
 deck.addEventListener('keydown',e=>{
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();set(active+(e.key==='ArrowRight'?1:-1));}
- if(e.key==='Home'||e.key==='End'){e.preventDefault();set(e.key==='Home'?0:models.length-1);}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();manual(active+(e.key==='ArrowRight'?1:-1));}
+ if(e.key==='Home'||e.key==='End'){e.preventDefault();manual(e.key==='Home'?0:models.length-1);}
 });
 deck.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')start=[e.pointerId,e.clientX,e.clientY]},{passive:true});
 deck.addEventListener('pointercancel',()=>{start=null});
 deck.addEventListener('pointerup',e=>{
  if(!start||e.pointerId!==start[0])return;
  const dx=e.clientX-start[1],dy=e.clientY-start[2];start=null;
- if(Math.abs(dx)>42&&Math.abs(dy)<Math.abs(dx)*.6)set(active+(dx<0?1:-1));
+ if(Math.abs(dx)>42&&Math.abs(dy)<Math.abs(dx)*.6)manual(active+(dx<0?1:-1));
 },{passive:true});
 tilt(deck,deck,'--gallery-x','--gallery-y',8,12);
 opener.addEventListener('click',()=>{
@@ -325,6 +496,6 @@ opener.addEventListener('click',()=>{
 });
 closer.addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{photo.removeAttribute('src');activeTrigger?.focus({preventScroll:true});});
-set(0,false);
+set(0,false);requestScrollFrame();
 })();
 </script></body></html>
