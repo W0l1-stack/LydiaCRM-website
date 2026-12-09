@@ -20,48 +20,155 @@
 @media(max-width:760px){.mobile-shot[data-desktop-shot] img{max-width:none;width:132%;height:auto;max-height:none;transform:translateX(-15%);object-fit:cover}.mobile-shot[data-desktop-shot]{max-height:320px}}
 @media(min-width:761px){.engine-copy h3{min-height:2.2em;display:flex;align-items:end}.engine-copy p:not(.eyebrow){min-height:4.7em}}
 .arrow-ne{display:inline-block;vertical-align:-.07em;flex:none}
+/* Optical console: CSS depth, with untransformed evidence on demand. */
+.hero-v3{padding:clamp(34px,6.4vw,87px) 0 clamp(22px,4vw,58px);background:#080f20;background-image:linear-gradient(#31426132 1px,transparent 1px),linear-gradient(90deg,#31426132 1px,transparent 1px);background-size:48px 48px}
+.hero-top{display:grid;grid-template-columns:1.35fr .65fr;align-items:end;gap:22px;margin-bottom:clamp(18px,2.7vw,36px)}
+.hero-v3 h1{font-size:clamp(3.5rem,8.5vw,8.15rem);line-height:.87;letter-spacing:-.086em}
+.hero-v3 h1 em{color:#a3c0ff}
+.hero-intro{padding-bottom:.24rem}.hero-intro p{font-size:clamp(.96rem,1.55vw,1.27rem);color:#bfd0f1;max-width:26rem;margin:0 0 19px}
+.ghost-link{font-size:.83rem;color:#a9c3f6;min-height:44px;display:inline-flex;align-items:center;gap:.35rem;padding:0 5px}
+.ghost-link:hover{text-decoration:underline;text-underline-offset:4px}
+.hero-theatre{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(360px,48vw,555px);border:1px solid #395786;border-radius:12px;background:#101e3a;perspective:1100px}
+.hero-tracks{position:absolute;inset:0;width:100%;height:100%;color:#365a95;opacity:.66;z-index:-2}
+.theatre-top,.theatre-bottom{position:absolute;z-index:5;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 15px;color:#c2d4f8;font:600 .69rem/1.25 var(--mono);letter-spacing:.09em}
+.theatre-top{top:0}.theatre-bottom{bottom:0}.theatre-bottom a{padding:10px 0;color:#bed4ff}
+.theatre-bottom b{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#77adff}
+.view-switch{display:flex;border:1px solid #5f7fb2;border-radius:6px;background:#0b1429;padding:2px}
+.view-switch button{font-size:.69rem;letter-spacing:0;padding:.3rem .55rem;min-height:33px;color:#b8cbea}
+.view-switch button[aria-pressed=true]{color:white;background:#284e9e;border-radius:4px}
+.hero-scene{position:absolute;inset:39px 0 33px;transform-style:preserve-3d;transform:rotateX(var(--scene-x,0deg)) rotateY(var(--scene-y,0deg));transition:transform 240ms ease-out;contain:size}
+.hero-plinth{position:absolute;left:13%;right:13%;bottom:7%;height:41%;transform:rotateX(64deg) translateZ(-75px);background:#1b3768;border:1px solid #4c77b6;outline:1px solid #254a82;outline-offset:15px;border-radius:28px;box-shadow:0 90px 130px #020716}
+.hero-mark{position:absolute;left:42%;top:0;width:16%;aspect-ratio:1;display:grid;place-items:center;transform:translateZ(-85px) rotateY(13deg) rotateX(-8deg);opacity:.94;transition:transform 300ms,opacity 300ms}
+.hero-mark img{border-radius:24%;filter:drop-shadow(3px 10px 3px #050e2b)}
+.surface{position:absolute;border:1px solid #b5cafa;border-radius:9px;background:#e7eefb;overflow:hidden;box-shadow:0 19px 26px #020718,5px 7px 0 #294b80;transform-origin:center;transition:transform 380ms cubic-bezier(.2,.8,.22,1),opacity 250ms;backface-visibility:hidden;color:#192845}
+.surface-label{height:25px;background:#152644;color:#e5eeff;display:flex;gap:.5em;align-items:center;padding:0 9px;font:600 .62rem var(--mono);letter-spacing:.07em;white-space:nowrap}
+.surface-label span{color:#a4bfff}
+.surface img{width:100%;height:auto;display:block}
+.surface-quote{width:35%;left:7%;top:24%;transform:translateZ(0) rotateY(26deg) rotateX(11deg) rotateZ(-8deg)}
+.surface-job{width:51%;left:24.5%;top:21%;transform:translateZ(83px) rotateY(-10deg) rotateX(10deg) rotateZ(-3deg)}
+.surface-bill{width:34%;right:6%;top:29%;transform:translateZ(9px) rotateY(-26deg) rotateX(13deg) rotateZ(7deg)}
+.surface-phone{width:11.5%;right:10%;top:35%;transform:translateZ(120px) rotateY(-11deg) rotateZ(8deg);border-radius:10px}
+.hero-theatre[data-flat] .hero-scene{transform:none}.hero-theatre[data-flat] .hero-plinth{opacity:.4}.hero-theatre[data-flat] .hero-mark{transform:translateZ(-85px);opacity:.38}
+.hero-theatre[data-flat] .surface-quote,.hero-theatre[data-flat] .surface-bill,.hero-theatre[data-flat] .surface-phone{opacity:0;pointer-events:none}
+.hero-theatre[data-flat] .surface-job{transform:translateZ(0) scale(1.21);top:17%}
+.product-gallery{background:#0a1325}
+.gallery-shell{padding:14px 16px 17px;border:1px solid #344e79;border-radius:12px;background:#101d36;overflow:hidden}
+.gallery-nav{display:flex;gap:13px;justify-content:end;align-items:center;padding:2px 4px 0}
+.gallery-nav p{min-width:4.6rem;text-align:center;font:.73rem var(--mono);letter-spacing:.12em}
+.gallery-nav p span{color:#e5eeff}
+.gallery-arrow{width:44px;height:44px;border:1px solid #5375aa;border-radius:6px;display:grid;place-items:center}
+.gallery-arrow:hover{background:#254477}.gallery-arrow svg{width:18px;height:18px}
+.gallery-deck{position:relative;margin:3px 0 0;height:clamp(260px,40vw,520px);perspective:1100px;transform-style:preserve-3d;touch-action:pan-y;overflow:clip}
+.gallery-deck::before{content:'';position:absolute;inset:7% 1% 4%;pointer-events:none;background-image:linear-gradient(#4f73a82b 1px,transparent 1px),linear-gradient(90deg,#4f73a82b 1px,transparent 1px);background-size:26px 26px}
+.gallery-card{position:absolute;left:50%;top:49%;width:min(67%,785px);aspect-ratio:8/5;margin:0;border-radius:8px;border:1px solid #8eaddd;overflow:hidden;background:#dbe8f7;box-shadow:0 16px 36px #020915;transform-origin:center;transition:transform 320ms cubic-bezier(.2,.8,.22,1),opacity 180ms;opacity:0;pointer-events:none;transform:translate3d(-50%,-50%,-210px) scale(.68);backface-visibility:hidden}
+.gallery-card[data-pos="0"]{z-index:4;opacity:1;transform:translate3d(-50%,-50%,28px) rotateX(var(--gallery-x,1deg)) rotateY(var(--gallery-y,-2deg));pointer-events:auto}
+.gallery-card[data-pos="-1"]{z-index:2;opacity:.64;transform:translate3d(-107%,-48%,-145px) rotateY(38deg) scale(.78)}
+.gallery-card[data-pos="1"]{z-index:2;opacity:.64;transform:translate3d(8%,-48%,-145px) rotateY(-38deg) scale(.78)}
+.gallery-card[data-pos="-2"]{z-index:1;opacity:.2;transform:translate3d(-132%,-45%,-240px) rotateY(45deg) scale(.60)}
+.gallery-card[data-pos="2"]{z-index:1;opacity:.2;transform:translate3d(34%,-45%,-240px) rotateY(-45deg) scale(.60)}
+.gallery-card img{width:100%;height:100%;object-fit:contain;background:#edf2fa;display:block}
+.gallery-info{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 5px 8px;border-top:1px solid #334e79}
+.gallery-info h3{font:600 clamp(1.3rem,2.5vw,1.9rem) Sora,sans-serif;letter-spacing:-.03em}.gallery-info p{margin-top:4px}
+.gallery-info button{flex:none}.gallery-tabs{display:flex;gap:7px;flex-wrap:wrap;padding:8px 5px 2px}
+.gallery-tabs button{border:1px solid #3f5986;border-radius:5px;color:#c5d4ef;min-height:44px;font-size:.82rem;padding:6px 11px}
+.gallery-tabs button:is(:hover,[aria-pressed=true]){background:#284e9e;border-color:#759eff;color:#fff}
+.gallery-live{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#gallery-detail{margin:auto;width:min(1130px,calc(100% - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#101d36;border:1px solid #5375aa;border-radius:9px;padding:14px;overflow:auto}#gallery-detail::backdrop{background:#02050df0}
+.gallery-inspector{margin:12px 0;overflow:auto;max-height:70dvh;border-radius:5px;background:white}
+.gallery-inspector img{width:100%;height:auto;min-width:740px}
+#gallery-detail>p{font-size:.88rem;color:var(--muted)}
+@media(max-width:1000px){.hero-v3 h1{font-size:clamp(3.5rem,8.3vw,6.4rem)}.hero-theatre{min-height:clamp(345px,50vw,500px)}}
+@media(max-width:760px){
+.hero-v3{padding-top:32px}.hero-top{grid-template-columns:1fr;align-items:start;gap:12px;margin-bottom:15px}
+.hero-v3 h1{font-size:clamp(2.65rem,10.8vw,4.65rem);line-height:.94}.hero-v3 .eyebrow{margin-bottom:12px}
+.hero-intro p{margin-bottom:10px;line-height:1.45}
+.hero-theatre{min-height:clamp(246px,68vw,390px);border-radius:9px;perspective:670px}
+.theatre-top,.theatre-bottom{font-size:.52rem;letter-spacing:.05em;padding:7px 8px}
+.view-switch button{min-height:38px;font-size:.65rem;padding:.25rem .42rem}
+.hero-mark{width:21%;left:39.5%;top:0}.hero-scene{inset:42px 0 32px}
+.surface-label{height:18px;padding:0 3px;letter-spacing:.02em;font-size:.42rem}
+.surface{border-radius:5px;box-shadow:0 8px 13px #020718,2px 4px 0 #294b80}
+.surface-job{width:60%;left:20%;top:29%;transform:translateZ(35px) rotateY(-11deg) rotateX(8deg) rotateZ(-3deg)}
+.surface-quote{width:46%;left:3%;top:28%;transform:translateZ(-22px) rotateY(22deg) rotateZ(-9deg)}
+.surface-bill{width:42%;right:2%;top:31%;transform:translateZ(-17px) rotateY(-25deg) rotateZ(8deg)}
+.surface-phone{width:15%;right:5%;top:36%;transform:translateZ(46px) rotateY(-13deg) rotateZ(7deg)}
+.hero-theatre[data-flat] .surface-job{top:21%;transform:scale(1.45)}
+.gallery-shell{padding:9px}.gallery-nav{padding-right:0}
+.gallery-deck{height:clamp(180px,49vw,350px);perspective:650px}
+.gallery-card{width:80%}.gallery-card[data-pos="-1"]{transform:translate3d(-102%,-49%,-105px) rotateY(34deg) scale(.75)}
+.gallery-card[data-pos="1"]{transform:translate3d(3%,-49%,-105px) rotateY(-34deg) scale(.75)}
+.gallery-info{align-items:start;flex-direction:column;padding-top:10px;gap:8px}
+.gallery-info p{font-size:.91rem}.gallery-tabs{gap:5px}.gallery-tabs button{font-size:.75rem;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){.hero-scene{transform:none}.gallery-card,.surface{transition:none!important}}
+.theatre-bottom{background:#101e3a;border-top:1px solid #355489;padding-block:3px}
+.hero-mark{transform:translateZ(98px) rotateY(16deg) rotateX(-8deg);top:-6%;width:11%;left:44.5%}
+@media(max-width:760px){.hero-mark{transform:translateZ(48px) rotateY(14deg);top:-8%;width:16%;left:42%}.theatre-bottom{padding-block:2px}.hero-theatre{min-height:clamp(254px,75vw,395px)}}
+.hero-mark img{width:100%;height:auto;object-fit:contain;aspect-ratio:478/512}
+.hero-v3 h1{font-size:clamp(3.15rem,7.9vw,7.5rem);letter-spacing:-.068em}
+@media(max-width:760px){.hero-v3 h1{font-size:clamp(2.55rem,10.5vw,4.5rem);letter-spacing:-.066em}}
 </style></head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header"><div class="wrap nav-inner">
 <a class="logo" href="#top" aria-label="LydiaCRM home"><img src="./brand/lydia-wordmark-white.png" width="120" height="35" alt="LydiaCRM"></a>
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="menu-panel">Menu</button>
-<nav id="menu-panel" aria-label="Main navigation"><a href="#workflow">See it work</a><a href="#how">Product</a><a href="#pricing">Pricing</a><a href="#trust">Security</a><a href="./docs.html">Help Centre <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+<nav id="menu-panel" aria-label="Main navigation"><a href="#gallery">Gallery</a><a href="#workflow">Walkthrough</a><a href="#how">Features</a><a href="#pricing">Pricing</a><a href="#trust">Security</a><a href="./docs.html">Help Centre <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
 <a class="nav-end" href="https://lydiacrm.duckdns.org/login">Sign in <span aria-hidden="true"><svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 </div><div class="read-progress" aria-hidden="true"></div></header>
 <main id="content">
-<section class="hero" id="top"><div class="wrap">
-<div class="hero-grid">
-<div><p class="eyebrow"><span></span> BUILT FOR SERVICE TEAMS</p><h1>From first message<br>to <em>final invoice.</em></h1>
-<p class="lead">Keep the conversation, quote, scheduled visit and invoice on the same job. The office and the field crew can see what happens next without chasing updates.</p>
-<div class="actions"><a class="btn primary" href="#workflow">See a real job in Lydia <span aria-hidden="true">↓</span></a><a class="btn plain" href="https://lydiacrm.duckdns.org/register">Start free trial <span aria-hidden="true"><svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div>
-<figure class="hero-view"><div class="framebar"><span><i></i> LYDIA / JOB DETAIL</span><span>DEMO WORKSPACE</span></div><img src="./media/home-walkthrough/visit.webp" alt="Actual LydiaCRM desktop app showing Riley Chen's cleaning job and a scheduled visit" width="1280" height="800" fetchpriority="high"><figcaption><span><small>ALDER COMMONS · WEST LOBBY</small><strong>Ready for the next visit</strong></span><a href="#chapter-visit">See scheduling <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figcaption></figure>
+<section class="hero hero-v3" id="top"><div class="wrap">
+<div class="hero-top">
+ <div><p class="eyebrow"><span></span> LYDIACRM FOR SERVICE TEAMS</p><h1>Keep every job<br>in <em>motion.</em></h1></div>
+ <div class="hero-intro"><p>One place for the first customer message, the work in the field, and the invoice that follows.</p><div class="actions"><a class="btn primary" href="#gallery">Explore the product</a><a class="ghost-link" href="#workflow">Watch one real job <span aria-hidden="true">↓</span></a></div></div>
 </div>
-<div class="route-strip"><span>THE JOB STAYS CONNECTED</span><ol><li>Conversation</li><li>Quote</li><li>Visit</li><li>Report</li><li>Invoice</li></ol></div>
+<div class="hero-theatre" data-hero-scene>
+  <svg class="hero-tracks" viewBox="0 0 1200 540" preserveAspectRatio="none" aria-hidden="true"><path d="M-50 500 360 104H1050L1390 500M-20 540 402 160h564l330 380M-100 460h1400M-100 330h1400M-100 230h1400M64 543l408-359M1190 544 891 182" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+  <div class="theatre-top"><span>THE LYDIA WORKSPACE</span><div class="view-switch" aria-label="Hero display"><button type="button" data-hero-mode="3d" aria-pressed="true">3D view</button><button type="button" data-hero-mode="flat" aria-pressed="false">Flat view</button></div></div>
+  <div class="hero-scene" data-hero-world>
+    <div class="hero-plinth" aria-hidden="true"></div>
+    <div class="hero-mark"><img src="./brand/lydia-wheel-hd-20261208.webp" width="478" height="512" alt="Lydia emblem"></div>
+    <figure class="surface surface-quote"><div class="surface-label"><span>01</span> QUOTE</div><img src="./media/home-walkthrough/quote.webp" width="1280" height="800" alt="LydiaCRM quote for Riley Chen" decoding="async"></figure>
+    <figure class="surface surface-job"><div class="surface-label"><span>02</span> JOB DETAIL</div><img src="./media/home-walkthrough/visit.webp" width="1280" height="800" alt="LydiaCRM job screen for the west lobby, with an assigned visit" fetchpriority="high"></figure>
+    <figure class="surface surface-bill"><div class="surface-label"><span>03</span> READY TO INVOICE</div><img src="./media/home-walkthrough/invoice.webp" width="1280" height="800" alt="LydiaCRM Ready to invoice view" decoding="async"></figure>
+    <figure class="surface surface-phone"><div class="surface-label">INBOX</div><img src="./media/home-walkthrough/email.webp" width="416" height="844" alt="Riley's email in the LydiaCRM mobile inbox" decoding="async"></figure>
+  </div>
+  <div class="theatre-bottom"><span><b></b> REAL PRODUCT CAPTURES</span><a href="#gallery">Open gallery <span aria-hidden="true">↓</span></a></div>
+</div>
 </div></section>
+<section class="product-gallery section" id="gallery" aria-labelledby="gallery-title"><div class="wrap">
+<header class="section-head duo"><div><p class="eyebrow">01 / PRODUCT GALLERY</p><h2 id="gallery-title">See the work<br>from every side.</h2></div><p>Turn the gallery to explore real screens. Open a flat view when you want to read the details.</p></header>
+<div class="gallery-shell" data-gallery aria-label="LydiaCRM product gallery">
+ <div class="gallery-nav"><button type="button" class="gallery-arrow" data-step="-1" aria-label="Previous product screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><p><span data-gallery-number>01</span> / 05</p><button type="button" class="gallery-arrow" data-step="1" aria-label="Next product screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+ <div class="gallery-deck" data-gallery-deck tabindex="0" aria-label="Product screens. Use left and right arrow keys, or swipe on a touch screen."><figure class="gallery-card" data-pos="0" aria-hidden="false"><img src="./media/home-walkthrough/quote.webp" alt="Issued quote for Riley Chen, showing line item and service address" width="1280" height="800" loading="lazy" decoding="async"></figure><figure class="gallery-card" data-pos="1" aria-hidden="true"><img src="./media/home-walkthrough/visit.webp" alt="Job details for Riley with a scheduled site visit" width="1280" height="800" loading="lazy" decoding="async"></figure><figure class="gallery-card" data-pos="2" aria-hidden="true"><img src="./media/home-walkthrough/report.webp" alt="Service report review dialog with recipient and PDF controls" width="1280" height="800" loading="lazy" decoding="async"></figure><figure class="gallery-card" data-pos="-2" aria-hidden="true"><img src="./media/home-walkthrough/invoice.webp" alt="Ready to invoice screen confirming a single draft and nothing sent" width="1280" height="800" loading="lazy" decoding="async"></figure><figure class="gallery-card" data-pos="-1" aria-hidden="true"><img src="./media/field-workflow/automation-step.webp" alt="LydiaCRM automation run inspector showing a step and its data" width="1280" height="800" loading="lazy" decoding="async"></figure></div>
+ <div class="gallery-info"><div><h3 data-gallery-name>Quote</h3><p data-gallery-description>See the service location and the exact line item before issuing a quote.</p></div><button type="button" class="btn plain" data-gallery-open>Open flat view</button></div>
+ <div class="gallery-tabs" aria-label="Select a product screen"><button type="button" data-gallery-pick="0" aria-pressed="true">Quote</button><button type="button" data-gallery-pick="1" aria-pressed="false">Job detail</button><button type="button" data-gallery-pick="2" aria-pressed="false">Service report</button><button type="button" data-gallery-pick="3" aria-pressed="false">Billing</button><button type="button" data-gallery-pick="4" aria-pressed="false">Automation</button></div>
+ <p class="gallery-live" aria-live="polite" data-gallery-live></p>
+</div></div></section>
+<dialog id="gallery-detail" aria-labelledby="gallery-detail-title"><div class="film-head"><h2 id="gallery-detail-title">Product screenshot</h2><button class="btn plain" type="button" data-gallery-close>Close ×</button></div><div class="gallery-inspector"><img width="1280" height="800" alt=""></div><p data-gallery-detail-caption></p></dialog>
 <section class="workflow section" id="workflow"><div class="wrap">
-<header class="section-head duo"><div><p class="eyebrow">01 / FOLLOW THE WORK</p><h2>One customer.<br>One job.</h2></div><div><p>Riley needs a deep clean for the west lobby at Alder Commons. Follow the office, the field tech and the customer through the same demo job.</p><button class="btn primary" type="button" data-film="desktop" data-start="0">▶ Watch the 50-second walkthrough</button></div></header>
+<header class="section-head duo"><div><p class="eyebrow">02 / FOLLOW THE WORK</p><h2>One customer.<br>One job.</h2></div><div><p>Riley needs a deep clean for the west lobby at Alder Commons. Follow the office, the field tech and the customer through the same demo job.</p><button class="btn primary" type="button" data-film="desktop" data-start="0">▶ Watch the 50-second walkthrough</button></div></header>
 <nav class="jump" aria-label="Job chapters"><a href="#chapter-email">Inbox</a><a href="#chapter-request">Request</a><a href="#chapter-quote">Quote</a><a href="#chapter-visit">Visit</a><a href="#chapter-report">Report</a><a href="#chapter-invoice">Invoice</a></nav>
 <div class="story-grid"><figure class="story-screen"><div class="framebar"><span data-shot-label>01 / INBOX</span><span>ACTUAL PRODUCT CAPTURE</span></div><div class="stage-window" data-shot-wrap><img data-shot width="1280" height="800" src="./media/home-walkthrough/email.webp" alt="Riley's email in the LydiaCRM Inbox"></div><figcaption data-shot-caption>Opening email capture · mobile app</figcaption></figure><div class="chapters"><article class="chapter" id="chapter-email"><small>01 / INBOX</small><h3>Riley asks about a deep clean</h3><p>Morgan opens Riley’s email in LydiaCRM and finds the portal link. The email itself doesn’t create a request.</p><figure class="mobile-shot" data-portrait><img loading="lazy" decoding="async" src="./media/home-walkthrough/email.webp" alt="Actual LydiaCRM mobile inbox recording showing Riley’s email" width="416" height="844"></figure><button type="button" data-film="email" data-start="0">Watch the inbox capture <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-request"><small>02 / REQUEST</small><h3>Riley creates the request</h3><p>Riley chooses the west lobby in the portal and submits the details. The office can see the customer and the exact site together.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/request.webp" alt="Request work form in the LydiaCRM customer portal with the west lobby selected" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="0">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-quote"><small>03 / QUOTE</small><h3>Morgan prices the work</h3><p>The office writes a quote against the same site. Riley reviews and approves it in the customer portal.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/quote.webp" alt="Quote detail for Riley Chen with line item and service site" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="6.72">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-visit"><small>04 / VISIT</small><h3>Casey takes the visit</h3><p>The office picks a time and assigns Casey. After the clean, Casey completes the visit and keeps the field note internal.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/visit.webp" alt="Job detail with the customer, service site and scheduled visit" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="17.77">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-report"><small>05 / REPORT</small><h3>The office checks the proof</h3><p>The office checks the recipient and reviews the exact customer-facing PDF. Riley can open the issued copy in the portal.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/report.webp" alt="Service report review dialog with a recipient and reviewed PDF" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="28.64">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article><article class="chapter" id="chapter-invoice"><small>06 / INVOICE</small><h3>Accounts gets one draft</h3><p>Before creating it, the office checks the completed visit, site and payer. One invoice draft is created. Nothing is sent or charged.</p><figure class="mobile-shot" data-desktop-shot><img loading="lazy" decoding="async" src="./media/home-walkthrough/invoice.webp" alt="Ready to invoice screen confirming one draft was created and nothing was sent" width="1280" height="800"></figure><button type="button" data-film="desktop" data-start="39.7">Play this chapter <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article></div></div>
 </div></section>
 <section class="engine section" id="how"><div class="wrap">
-<header class="section-head duo"><div><p class="eyebrow">02 / EXPLORE THE PRODUCT</p><h2>What stays<br>connected.</h2></div><p>The job above is one example. Use the product wheel to see what Lydia can do across the rest of your operation.</p></header>
+<header class="section-head duo"><div><p class="eyebrow">03 / EXPLORE THE PRODUCT</p><h2>What stays<br>connected.</h2></div><p>The job above is one example. Use the product wheel to see what Lydia can do across the rest of your operation.</p></header>
 <div class="engine-track" data-wheel>
 <div class="engine-stick"><div class="orbit-wrap"><div class="orbit"><div class="orbit-line"></div><div class="orbit-center"><img loading="lazy" src="./brand/lydia-wheel-hd-20261208.webp" width="84" height="90" alt=""><span>WORKFLOW</span></div><button type="button" class="orbit-node" aria-label="Customer activity" data-wheel-choice="0" aria-pressed="true" style="left:50.0000%;top:8.0000%">01</button><button type="button" class="orbit-node" aria-label="Conversations" data-wheel-choice="1" aria-pressed="false" style="left:82.8369%;top:23.8134%">02</button><button type="button" class="orbit-node" aria-label="Business data" data-wheel-choice="2" aria-pressed="false" style="left:90.9470%;top:59.3459%">03</button><button type="button" class="orbit-node" aria-label="AI understanding" data-wheel-choice="3" aria-pressed="false" style="left:68.2231%;top:87.8407%">04</button><button type="button" class="orbit-node" aria-label="Recommendations" data-wheel-choice="4" aria-pressed="false" style="left:31.7769%;top:87.8407%">05</button><button type="button" class="orbit-node" aria-label="Automations" data-wheel-choice="5" aria-pressed="false" style="left:9.0530%;top:59.3459%">06</button><button type="button" class="orbit-node" aria-label="More revenue" data-wheel-choice="6" aria-pressed="false" style="left:17.1631%;top:23.8134%">07</button></div></div>
 <div class="engine-copy"><p class="eyebrow" data-wheel-index>01 / 07</p><h3 data-wheel-title>Customer activity</h3><p data-wheel-text>Keep the service request, site and visit history together before anyone touches the job.</p><div class="wheel-nav" aria-label="Product capabilities"><button type="button" data-wheel-choice="0" aria-pressed="true">Activity</button><button type="button" data-wheel-choice="1" aria-pressed="false">Inbox</button><button type="button" data-wheel-choice="2" aria-pressed="false">Records</button><button type="button" data-wheel-choice="3" aria-pressed="false">AI context</button><button type="button" data-wheel-choice="4" aria-pressed="false">Next action</button><button type="button" data-wheel-choice="5" aria-pressed="false">Automations</button><button type="button" data-wheel-choice="6" aria-pressed="false">Ready to bill</button></div><a class="text-link" href="./product.html">All product features <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
 <div aria-hidden="true" class="wheel-scroll"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 </div></div></section>
 <section class="scenarios section" id="teams"><div class="wrap">
-<p class="eyebrow">03 / BUILT AROUND REAL WORK</p><h2>Different service.<br>Same clear handoff.</h2>
+<p class="eyebrow">04 / BUILT AROUND REAL WORK</p><h2>Different service.<br>Same clear handoff.</h2>
 <div class="scenario-list">
 <article><span>01</span><div><h3>Cleaning crews</h3><p>Schedule recurring cleans and make it clear who should receive the service report and who should receive the invoice.</p></div><a href="#chapter-visit">See the visit <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <article><span>02</span><div><h3>Pest control teams</h3><p>Keep the site and the visit history together so the office can review service evidence before billing.</p></div><a href="#chapter-report">See the report <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 <article><span>03</span><div><h3>Service businesses with more than one site</h3><p>Keep the contact at each location separate from the person who handles payments.</p></div><a href="#chapter-invoice">See the invoice review <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>
 </div></div></section>
-<section class="trust section" id="trust"><div class="wrap trust-grid"><div><p class="eyebrow">04 / SECURITY &amp; TRUST</p><h2>Access follows<br>the work.</h2><p>Give staff the access their role needs. Customers sign in to a separate portal to see the records and documents shared with them.</p></div>
+<section class="trust section" id="trust"><div class="wrap trust-grid"><div><p class="eyebrow">05 / SECURITY &amp; TRUST</p><h2>Access follows<br>the work.</h2><p>Give staff the access their role needs. Customers sign in to a separate portal to see the records and documents shared with them.</p></div>
 <div class="trust-rows"><article><h3>Staff permissions</h3><p>Workspace roles help control who can manage settings and team access.</p></article><article><h3>Customer portal</h3><p>Portal access is separate from staff access. In the walkthrough, the office reviews the customer copy before making it available.</p></article><article><h3>Encrypted connections</h3><p>The app and website use HTTPS.</p></article></div></div></section>
-<section class="pricing section" id="pricing"><div class="wrap"><header class="section-head duo"><div><p class="eyebrow">05 / PRICING</p><h2>Pick a plan<br>for your team.</h2></div><p>Start with a 14-day trial. Prices shown are per month in USD.</p></header><div class="plans"><article><span>STARTER</span><h3>$49 <small>/ month</small></h3><p>For a small team keeping customers, jobs and follow-ups in one place.</p><ul><li>3 team members · 2,000 contacts</li><li>3 pipelines · 5 automations</li><li>Shared inbox · email and SMS campaigns</li><li>500 AI requests per month</li></ul><a class="btn plain" href="https://lydiacrm.duckdns.org/register">Start on Lydia <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="plan-pro"><span>PRO</span><h3>$99 <small>/ month</small></h3><p>For an operation that needs more seats as the team grows.</p><ul><li>Unlimited team members and contacts</li><li>Unlimited pipelines and automations</li><li>3,000 AI requests per month</li><li>Remove Lydia branding · priority support</li></ul><a class="btn primary" href="https://lydiacrm.duckdns.org/register">Start on Lydia <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article></div></div></section>
-<section class="faq section" id="faq"><div class="wrap duo"><div><p class="eyebrow">06 / BEFORE YOU GET STARTED</p><h2>Good questions.</h2><a class="text-link" href="./docs.html">Explore the Help Centre <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="accordion">
+<section class="pricing section" id="pricing"><div class="wrap"><header class="section-head duo"><div><p class="eyebrow">06 / PRICING</p><h2>Pick a plan<br>for your team.</h2></div><p>Start with a 14-day trial. Prices shown are per month in USD.</p></header><div class="plans"><article><span>STARTER</span><h3>$49 <small>/ month</small></h3><p>For a small team keeping customers, jobs and follow-ups in one place.</p><ul><li>3 team members · 2,000 contacts</li><li>3 pipelines · 5 automations</li><li>Shared inbox · email and SMS campaigns</li><li>500 AI requests per month</li></ul><a class="btn plain" href="https://lydiacrm.duckdns.org/register">Start on Lydia <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article><article class="plan-pro"><span>PRO</span><h3>$99 <small>/ month</small></h3><p>For an operation that needs more seats as the team grows.</p><ul><li>Unlimited team members and contacts</li><li>Unlimited pipelines and automations</li><li>3,000 AI requests per month</li><li>Remove Lydia branding · priority support</li></ul><a class="btn primary" href="https://lydiacrm.duckdns.org/register">Start on Lydia <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article></div></div></section>
+<section class="faq section" id="faq"><div class="wrap duo"><div><p class="eyebrow">07 / BEFORE YOU GET STARTED</p><h2>Good questions.</h2><a class="text-link" href="./docs.html">Explore the Help Centre <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="accordion">
 <details><summary>Do I have to set up every feature on day one?</summary><p>No. Start with your customers and one service workflow. The Help Centre has separate guides for requests, scheduling, service reports and invoices.</p></details>
 <details><summary>Can the person at the site and the invoice payer be different?</summary><p>Yes. The office can check the service site, report recipient and invoice payer separately before issuing the report or creating the invoice.</p></details>
 <details><summary>Does the demo email create a request automatically?</summary><p>No. In this demo, Morgan opens the message and finds the portal link. Riley then submits the request through the portal.</p></details>
@@ -70,7 +177,7 @@
 </div></div></section>
 <section class="end"><div class="wrap end-inner"><div><p class="eyebrow">START WITH ONE JOB</p><h2>See what your team<br>can stop chasing.</h2></div><div class="actions"><a class="btn primary" href="https://lydiacrm.duckdns.org/register">Start free trial <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn plain" href="#workflow">Watch the demo ↑</a></div></div></section>
 </main>
-<footer class="site-footer"><div class="wrap"><div class="foot-grid"><a class="logo" href="#top" aria-label="LydiaCRM home"><img src="./brand/lydia-wordmark-white.png" width="120" height="35" alt="LydiaCRM"></a><div><strong>Product</strong><a href="#workflow">Walkthrough</a><a href="#how">Feature wheel</a><a href="#pricing">Pricing</a></div><div><strong>Resources</strong><a href="./product.html">Product tour</a><a href="./docs.html">Help Centre</a><a href="#trust">Security &amp; trust</a></div><div><strong>Company</strong><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./cookies.html">Cookies</a></div></div><div class="copyright">© 2026 LydiaCRM <a href="#top">Back to top ↑</a></div></div></footer>
+<footer class="site-footer"><div class="wrap"><div class="foot-grid"><a class="logo" href="#top" aria-label="LydiaCRM home"><img src="./brand/lydia-wordmark-white.png" width="120" height="35" alt="LydiaCRM"></a><div><strong>Product</strong><a href="#gallery">3D gallery</a><a href="#workflow">Walkthrough</a><a href="#how">Feature wheel</a><a href="#pricing">Pricing</a></div><div><strong>Resources</strong><a href="./product.html">Product tour</a><a href="./docs.html">Help Centre</a><a href="#trust">Security &amp; trust</a></div><div><strong>Company</strong><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./cookies.html">Cookies</a></div></div><div class="copyright">© 2026 LydiaCRM <a href="#top">Back to top ↑</a></div></div></footer>
 <dialog id="film" aria-labelledby="film-title"><div class="film-head"><h2 id="film-title">LydiaCRM walkthrough</h2><button class="btn plain" type="button" data-close>Close ×</button></div><div data-player></div><div class="film-controls"><button class="btn plain" type="button" data-cc aria-pressed="false">Show captions</button><a href="./docs.html">See written guides <svg class="arrow-ne" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><p data-captions hidden></p></dialog>
 <script>(() => {
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
@@ -158,5 +265,66 @@ for(const button of $$('[data-film]'))button.addEventListener('click',()=>{
 cc.addEventListener('click',()=>{if(!track)return;const on=cc.getAttribute('aria-pressed')==='true';cc.setAttribute('aria-pressed',String(!on));cc.textContent=on?'Show captions':'Hide captions';captions.hidden=on;track.track.mode=on?'disabled':'hidden';});
 close.addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{clearPlayer();trigger?.focus({preventScroll:true})});
+})();
+(() => {
+const models = [{"title": "Quote", "image": "./media/home-walkthrough/quote.webp", "description": "See the service location and the exact line item before issuing a quote.", "alt": "Issued quote for Riley Chen, showing line item and service address"}, {"title": "Job detail", "image": "./media/home-walkthrough/visit.webp", "description": "The approved quote, service site and scheduled visit stay attached to the job.", "alt": "Job details for Riley with a scheduled site visit"}, {"title": "Service report", "image": "./media/home-walkthrough/report.webp", "description": "The office checks the recipient and the exact PDF before making a customer copy available.", "alt": "Service report review dialog with recipient and PDF controls"}, {"title": "Billing", "image": "./media/home-walkthrough/invoice.webp", "description": "Check the completed visit, the service site and the payer before creating a draft.", "alt": "Ready to invoice screen confirming a single draft and nothing sent"}, {"title": "Automation", "image": "./media/field-workflow/automation-step.webp", "description": "Open an execution to inspect the data a workflow step received and returned.", "alt": "LydiaCRM automation run inspector showing a step and its data"}];
+const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const pointer=matchMedia('(hover:hover) and (pointer:fine)');
+const hero=$('[data-hero-scene]'), world=$('[data-hero-world]');
+for(const b of $$('[data-hero-mode]',hero))b.addEventListener('click',()=>{
+ const flat=b.dataset.heroMode==='flat';
+ hero.toggleAttribute('data-flat',flat);
+ hero.querySelectorAll('[data-hero-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ for(const p of hero.querySelectorAll('.surface:not(.surface-job)'))p.toggleAttribute('inert',flat);
+});
+function tilt(host,target,x,y,maxX,maxY){
+ if(!pointer.matches||reduced.matches)return;
+ host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;target.style.setProperty(x,(-py*maxX).toFixed(2)+'deg');target.style.setProperty(y,(px*maxY).toFixed(2)+'deg');},{passive:true});
+ host.addEventListener('pointerleave',()=>{target.style.removeProperty(x);target.style.removeProperty(y);});
+}
+tilt(hero,world,'--scene-x','--scene-y',9,12);
+const gallery=$('[data-gallery]'), deck=$('[data-gallery-deck]',gallery), cards=$$('.gallery-card',deck), tabs=$$('[data-gallery-pick]',gallery);
+const dialog=$('#gallery-detail'), opener=$('[data-gallery-open]',gallery), closer=$('[data-gallery-close]',dialog);
+const photo=$('img',dialog), title=$('#gallery-detail-title',dialog), caption=$('[data-gallery-detail-caption]',dialog);
+const tally=$('[data-gallery-number]',gallery), name=$('[data-gallery-name]',gallery), desc=$('[data-gallery-description]',gallery), status=$('[data-gallery-live]',gallery);
+let active=-1, start=null, activeTrigger=null;
+function set(i, announce=true){
+ const n=models.length;
+ i=((i%n)+n)%n;
+ if(active===i)return;
+ active=i;
+ const m=models[i];name.textContent=m.title;desc.textContent=m.description;
+ tally.textContent=String(i+1).padStart(2,'0');
+ cards.forEach((c,j)=>{
+  const d=((j-i+2+n)%n)-2;
+  c.dataset.pos=String(d);
+  c.setAttribute('aria-hidden',String(d!==0));
+ });
+ tabs.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)));
+ if(announce)status.textContent=`Product screen ${i+1} of ${n}: ${m.title}`;
+}
+for(const b of $$('[data-step]',gallery))b.addEventListener('click',()=>set(active+Number(b.dataset.step)));
+tabs.forEach((b,i)=>b.addEventListener('click',()=>set(i)));
+deck.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();set(active+(e.key==='ArrowRight'?1:-1));}
+ if(e.key==='Home'||e.key==='End'){e.preventDefault();set(e.key==='Home'?0:models.length-1);}
+});
+deck.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')start=[e.pointerId,e.clientX,e.clientY]},{passive:true});
+deck.addEventListener('pointercancel',()=>{start=null});
+deck.addEventListener('pointerup',e=>{
+ if(!start||e.pointerId!==start[0])return;
+ const dx=e.clientX-start[1],dy=e.clientY-start[2];start=null;
+ if(Math.abs(dx)>42&&Math.abs(dy)<Math.abs(dx)*.6)set(active+(dx<0?1:-1));
+},{passive:true});
+tilt(deck,deck,'--gallery-x','--gallery-y',8,12);
+opener.addEventListener('click',()=>{
+ activeTrigger=opener;const m=models[active];
+ photo.src=m.image;photo.alt=m.alt;title.textContent=m.title;caption.textContent=m.description;
+ dialog.showModal();closer.focus();
+});
+closer.addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{photo.removeAttribute('src');activeTrigger?.focus({preventScroll:true});});
+set(0,false);
 })();
 </script></body></html>
