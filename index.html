@@ -16,6 +16,8 @@
     <link rel="modulepreload" crossorigin href="./assets/cta-origin-20261127.js">
     <link rel="stylesheet" crossorigin href="./assets/index-C4OSYHHc.css">
     <link rel="stylesheet" href="./assets/help-links-20261207.css" />
+    <link rel="stylesheet" href="./assets/home-walkthrough-20261209.css" />
+    <script type="module" src="./assets/home-walkthrough-20261209.js"></script>
     <style>/* Keep text and the progress ticks in reserved slots as the flywheel turns. */
 #how .ly-flywheel-copy{display:grid}
 #how .ly-flywheel-stage,#how .ly-flywheel-current span{grid-area:1/1;visibility:hidden}
@@ -70,5 +72,44 @@
   </head>
   <body>
     <div id="root"></div>
+    <template id="lyrd-demo-template"><section class="lyrd lyrd-demo" id="walkthrough" aria-labelledby="lyrd-title">
+<div class="lyrd-wrap">
+<header class="lyrd-intro"><p class="lyrd-kicker">THE FIELD SERVICE WALKTHROUGH</p>
+<h2 id="lyrd-title">One lobby. One job.<br>From request to invoice draft.</h2>
+<p>Follow a cleaning team through the actual LydiaCRM desktop app, using demo records. Watch all 50 seconds or pick the step you want to see.</p>
+<div class="lyrd-actions"><button class="lyrd-primary" type="button" data-lyrd-play>▶ &nbsp; Play the walkthrough</button><a href="./docs.html">Browse the Help Centre ↗</a></div></header>
+<nav class="lyrd-jump" aria-label="Walkthrough chapters"><a href="#demo-request" data-lyrd-jump="0">Request</a><a href="#demo-quote" data-lyrd-jump="1">Quote</a><a href="#demo-visit" data-lyrd-jump="2">Visit</a><a href="#demo-report" data-lyrd-jump="3">Report</a><a href="#demo-invoice" data-lyrd-jump="4">Invoice</a></nav>
+<div class="lyrd-scroll"><figure class="lyrd-frame"><div class="lyrd-framebar"><span>LYDIACRM DESKTOP</span><span data-lyrd-frame-number>01 / 05</span></div>
+<a data-lyrd-frame-link href="./media/home-walkthrough/request.webp" target="_blank" rel="noopener"><img data-lyrd-frame width="1280" height="800" loading="lazy" decoding="async" src="./media/home-walkthrough/request.webp" alt="Customer portal request form with the west lobby selected"></a>
+<figcaption>Open the screenshot to inspect it at full size.</figcaption></figure><div class="lyrd-stages"><article class="lyrd-stage" id="demo-request" data-lyrd-stage="0" data-lyrd-time="0">
+<span class="lyrd-num">01 / 05</span><h3>Riley requests a deep clean</h3><p>Riley selects the west lobby in the customer portal. The service site stays attached to the request.</p>
+<a class="lyrd-mobile-shot" href="./media/home-walkthrough/request.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Request"><img src="./media/home-walkthrough/request.webp" alt="Customer portal request form with the west lobby selected" width="1280" height="800" loading="lazy" decoding="async"></a>
+<button type="button" class="lyrd-chapter-play" data-lyrd-chapter="0">Play this chapter <span aria-hidden="true">↗</span></button></article><article class="lyrd-stage" id="demo-quote" data-lyrd-stage="1" data-lyrd-time="6.7">
+<span class="lyrd-num">02 / 05</span><h3>Morgan prepares the quote</h3><p>The office turns the request into a quote for the same customer and site. Riley can review and approve it in the portal.</p>
+<a class="lyrd-mobile-shot" href="./media/home-walkthrough/quote.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Quote"><img src="./media/home-walkthrough/quote.webp" alt="Quote for Riley with the service location and line item" width="1280" height="800" loading="lazy" decoding="async"></a>
+<button type="button" class="lyrd-chapter-play" data-lyrd-chapter="1">Play this chapter <span aria-hidden="true">↗</span></button></article><article class="lyrd-stage" id="demo-visit" data-lyrd-stage="2" data-lyrd-time="17.8">
+<span class="lyrd-num">03 / 05</span><h3>Casey gets the visit</h3><p>The office schedules the job and assigns Casey. Casey completes the visit and keeps the field note internal.</p>
+<a class="lyrd-mobile-shot" href="./media/home-walkthrough/visit.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Visit"><img src="./media/home-walkthrough/visit.webp" alt="LydiaCRM job detail with the scheduled visit and service site" width="1280" height="800" loading="lazy" decoding="async"></a>
+<button type="button" class="lyrd-chapter-play" data-lyrd-chapter="2">Play this chapter <span aria-hidden="true">↗</span></button></article><article class="lyrd-stage" id="demo-report" data-lyrd-stage="3" data-lyrd-time="28.6">
+<span class="lyrd-num">04 / 05</span><h3>The office reviews the customer copy</h3><p>Before issuing the PDF, the office checks the recipient and the exact customer copy. Riley can open the report in the portal.</p>
+<a class="lyrd-mobile-shot" href="./media/home-walkthrough/report.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Report"><img src="./media/home-walkthrough/report.webp" alt="Service report dialog showing the recipient and PDF review controls" width="1280" height="800" loading="lazy" decoding="async"></a>
+<button type="button" class="lyrd-chapter-play" data-lyrd-chapter="3">Play this chapter <span aria-hidden="true">↗</span></button></article><article class="lyrd-stage" id="demo-invoice" data-lyrd-stage="4" data-lyrd-time="39.7">
+<span class="lyrd-num">05 / 05</span><h3>A draft is ready for review</h3><p>The office checks the completed visit, site and payer before creating one draft. Nothing is sent or charged in this demo.</p>
+<a class="lyrd-mobile-shot" href="./media/home-walkthrough/invoice.webp" target="_blank" rel="noopener" aria-label="Open full screenshot: Invoice"><img src="./media/home-walkthrough/invoice.webp" alt="Ready to invoice screen confirming one draft and no send" width="1280" height="800" loading="lazy" decoding="async"></a>
+<button type="button" class="lyrd-chapter-play" data-lyrd-chapter="4">Play this chapter <span aria-hidden="true">↗</span></button></article></div></div>
+<dialog class="lyrd-dialog" aria-labelledby="lyrd-player-title">
+<div class="lyrd-player-head"><h3 id="lyrd-player-title">Request to invoice draft</h3><button type="button" data-lyrd-close>Close <span aria-hidden="true">×</span></button></div>
+<div data-lyrd-player></div><div class="lyrd-caption-tools"><button type="button" data-lyrd-cc aria-pressed="false">Show captions</button><a href="./docs.html">Written guides ↗</a></div>
+<p data-lyrd-caption hidden></p>
+</dialog></div></section></template>
+    <template id="lyrd-trust-template"><section class="lyrd lyrd-trust" id="trust" aria-labelledby="lyrd-trust-title"><div class="lyrd-wrap lyrd-trust-grid">
+<header><p class="lyrd-kicker">SECURITY &amp; TRUST</p><h2 id="lyrd-trust-title">Give people access to the work they need.</h2>
+<p>See how access works for your team and customers, and where to report a concern.</p>
+<a class="lyrd-trust-link" href="./security.html">Read our security practices ↗</a></header>
+<div class="lyrd-trust-rows">
+<div><span aria-hidden="true">01</span><div><h3>Workspace permissions</h3><p>Roles govern who can manage settings, team access and sensitive work.</p></div></div>
+<div><span aria-hidden="true">02</span><div><h3>Separate customer access</h3><p>Customers sign in to their own portal to review the records and documents made available to them.</p></div></div>
+<div><span aria-hidden="true">03</span><div><h3>Encrypted connections</h3><p>The website and app use HTTPS. The security page explains how to report a possible issue privately.</p></div></div>
+</div></div></section></template>
   </body>
 </html>
