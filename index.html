@@ -332,7 +332,7 @@ main{background:transparent;z-index:1}
 .site-footer{position:relative;z-index:1}
 .flow-rails{stroke:#637fba;opacity:.43}
 .flow-packets{opacity:.65}
-.gallery-track{--gallery-run:clamp(172px,26svh,232px)}
+.gallery-track{--gallery-run:clamp(150px,20svh,185px)}
 .gallery-deck[data-flow-focus]{isolation:auto;filter:none;opacity:1;translate:none}
 .gallery-deck .gallery-card img{filter:blur(var(--arrival-blur,0px)) brightness(calc(.82 + var(--arrival-opacity,1)*.18))}
 .gallery-deck:focus-within .gallery-card img{filter:none}
@@ -715,7 +715,7 @@ const tally=$('[data-gallery-number]',gallery), name=$('[data-gallery-name]',gal
 const sizeGallery=()=>track.style.setProperty('--gallery-size',gallery.offsetHeight+'px');
 if('ResizeObserver' in window)new ResizeObserver(sizeGallery).observe(gallery);
 sizeGallery();
-let active=-1, start=null, activeTrigger=null, lastManual=null, scheduled=0;
+let active=-1, start=null, activeTrigger=null, lastManual=null, scheduled=0, deckRest=0;
 const visual=$('.hero-theatre');
 function scrollFrame(){
  scheduled=0;
@@ -737,6 +737,7 @@ function scrollFrame(){
  if(mobile.matches?(frame.top<innerHeight*.71&&frame.bottom>top):(box.top<=top+4&&box.bottom>top)){
   set(i,false);
   positionDeck(f,true);
+  clearTimeout(deckRest);deckRest=setTimeout(()=>{if(!dialog.open)positionDeck(active,false);},155);
  }
 }
 function requestScrollFrame(){if(!scheduled)scheduled=requestAnimationFrame(scrollFrame);}
@@ -764,7 +765,7 @@ function positionDeck(f, driving){
  });
 }
 function manual(i){
- lastManual=scrollY;
+ clearTimeout(deckRest);lastManual=scrollY;
  set(i);
  positionDeck(active,false);
 }
