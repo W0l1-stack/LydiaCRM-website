@@ -213,6 +213,62 @@
 @media(min-width:761px){.gallery-card{width:min(66%,calc(49svh * 1.54),880px)}}
 /* Keep the orbital hit targets comfortably inside the viewport. */
 @media(max-width:380px){.orbit{width:min(258px,91%)}.orbit-node{width:54px}.node-name{font-size:.52rem}}
+/* Tighter scroll edit: motion only gets as much runway as its content needs. */
+.section{padding-block:clamp(36px,5.2vw,76px)}
+.section-head{margin-bottom:clamp(15px,2vw,27px)}
+.hero-v3{padding-top:clamp(32px,5.6vw,82px)}
+.hero-theatre{height:clamp(390px,47vw,595px)}
+.hero-top{margin-bottom:clamp(7px,1.2vw,19px)}
+.theatre-bottom{bottom:11px}
+.product-gallery{padding-block:clamp(32px,5.8vw,78px)}
+.product-gallery .section-head{margin-bottom:13px}
+.gallery-track{min-height:calc(var(--gallery-sticky,63svh) + clamp(390px,62svh,590px))}
+.gallery-deck{height:clamp(220px,42svh,470px)}
+.gallery-nav{height:39px}
+.gallery-card{width:min(67%,calc(42svh * 1.54),800px)}
+.gallery-info{padding-block:7px 1px}
+.gallery-progress{margin-top:4px}
+.workflow .section-head{margin-bottom:15px}
+.jump{padding-bottom:12px}
+.chapter{min-height:clamp(135px,19svh,195px);padding:13px 0 11px}
+.chapter h3{margin:.34rem 0}
+.chapter p{margin-bottom:.15rem}
+.chapter button{min-height:36px}
+.engine-stick{height:min(57svh,500px);min-height:360px}
+.wheel-scroll{--ring-stick:max(360px,min(57svh,500px));min-height:calc(var(--ring-stick) + 7 * clamp(52px,9svh,95px));padding-bottom:var(--ring-stick)}
+.wheel-scroll span{height:clamp(52px,9svh,95px)}
+.orbit{width:min(100%,min(455px,49svh))}
+.engine-copy h3{min-height:1.1em;display:block}
+.engine-copy p:not(.eyebrow){min-height:3.3em}
+.engine .section-head{margin-bottom:9px}
+.scenario-list{margin-top:18px}
+.scenario-list article{padding:.9rem 0}
+.end{padding:clamp(30px,5.2vw,65px) 0}
+@media(max-width:760px){
+ .section{padding-block:33px}
+ .hero-v3{padding-top:26px}
+ .hero-top{gap:8px;margin-bottom:6px}
+ .hero-theatre{height:clamp(235px,71vw,335px)}
+ .product-gallery .section-head{gap:11px;margin-bottom:10px}
+ .gallery-track{min-height:calc(var(--gallery-sticky,45svh) + clamp(285px,42svh,385px))}
+ .gallery-deck{height:clamp(150px,44vw,245px)}
+ .gallery-card{width:80%}
+ .gallery-info p{max-width:34ch}
+ .gallery-tabs{padding-bottom:1px}
+ .gallery-nav{height:39px}
+ .gallery-shell{top:calc(var(--nav) + 5px)}
+ .workflow .section-head{gap:12px}
+ .chapter{min-height:0;padding:14px 0 11px}
+ .chapter .mobile-shot{margin:.46rem 0 0;transform:none}
+ .mobile-shot[data-desktop-shot]{max-height:220px}
+ .mobile-shot[data-portrait] img{height:212px}
+ .engine-stick{height:auto;min-height:0;gap:12px}
+ .orbit{width:min(285px,100%)}
+ .engine-copy p:not(.eyebrow){min-height:0;margin:.5rem 0}
+ .wheel-nav{margin:10px 0}
+ .trust-grid,.plans{gap:16px}
+}
+@media(max-height:620px),(prefers-reduced-motion:reduce){.gallery-track{min-height:0}.gallery-shell{position:relative;top:auto}}
 </style></head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -369,10 +425,10 @@ function update(){
  const max=document.documentElement.scrollHeight-innerHeight;
  document.documentElement.style.setProperty('--page-progress',max>0?String(Math.min(1,Math.max(0,scrollY/max))):'0');
  document.documentElement.style.setProperty('--hero-progress',String(Math.min(1,Math.max(0,scrollY/340))));
- let next=0,n=-1;
+ let next=0,n=-1,nearest=-Infinity;
  chapters.forEach((el,i)=>{if(el.getBoundingClientRect().top<=Math.min(170,innerHeight*.33))next=i});
  setChapter(next);
- navSections.forEach((el,i)=>{if(el.getBoundingClientRect().top<=innerHeight*.34)n=i});
+ navSections.forEach((el,i)=>{const y=el.getBoundingClientRect().top;if(y<=innerHeight*.34&&y>nearest){nearest=y;n=i}});
  navLinks.forEach((a,i)=>i===n?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
  if(clickedAt!==null&&Math.abs(scrollY-clickedAt)>38)clickedAt=null;
  if(!mobile.matches&&!reduced.matches&&clickedAt===null&&wheel.getBoundingClientRect().top<innerHeight*.52&&wheel.getBoundingClientRect().bottom>innerHeight*.5){
@@ -448,7 +504,7 @@ function scrollFrame(){
  const f=p*(models.length-1);
  const i=Math.round(f);
  deck.style.setProperty('--gallery-turn',((f-i)*22).toFixed(2)+'deg');
- if(box.top<=top+4&&box.bottom>top+gallery.offsetHeight-4)set(i,false);
+ if(box.top<=top+4&&box.bottom>top)set(i,false);
 }
 function requestScrollFrame(){if(!scheduled)scheduled=requestAnimationFrame(scrollFrame);}
 addEventListener('scroll',requestScrollFrame,{passive:true});
