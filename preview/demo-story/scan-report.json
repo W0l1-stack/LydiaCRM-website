@@ -4,9 +4,7 @@
     "name": "01-dashboard",
     "url": "/",
     "leaks": [],
-    "weak": [
-      "No campaign has been sent yet. Its delivery, opens and clicks will sh"
-    ]
+    "weak": []
   },
   {
     "dev": "desktop",
@@ -17,15 +15,15 @@
   },
   {
     "dev": "desktop",
-    "name": "03-inbox-oluchi",
+    "name": "03-inbox-olivia",
     "url": "/conversations",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "04-contact-oluchi",
-    "url": "/contacts/e20e2f85-1d6a-4835-bad3-84592a402425",
+    "name": "04-contact-olivia",
+    "url": "/contacts/6bc7c875-8616-4cd4-9d50-8f52262c4b50",
     "leaks": [],
     "weak": []
   },
@@ -39,7 +37,7 @@
   {
     "dev": "desktop",
     "name": "06-quote-q0001",
-    "url": "/quotes/92bd5855-d002-44e0-8d4e-b3ebc671a5ef",
+    "url": "/quotes/7ecd4688-4eda-453b-a1dd-cd848a8fd59a",
     "leaks": [],
     "weak": []
   },
@@ -55,78 +53,106 @@
     "name": "08-jobs",
     "url": "/jobs",
     "leaks": [],
-    "weak": [
-      "J-0006 has no visit yet. Drag it from the Unscheduled tray onto"
-    ]
+    "weak": []
   },
   {
     "dev": "desktop",
     "name": "09-job-j0001",
-    "url": "/jobs/7e9892c4-71b5-4859-8a09-51bf33e99652",
+    "url": "/jobs/9b818ad6-5c74-46b7-b3ea-19193e21cf89",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "10-schedule",
-    "url": "/calendar?view=schedule",
+    "name": "10-dispatch",
+    "url": "/work/schedule/dispatch",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
     "name": "11-my-day",
-    "url": "/my-day",
+    "url": "/work/schedule/myday",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "12-invoices",
+    "name": "12-requests",
+    "url": "/work/intake/requests",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "desktop",
+    "name": "13-help-desk",
+    "url": "/work/intake/tickets",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "desktop",
+    "name": "14-ticket",
+    "url": "/tickets/c34a5e03-8393-49dc-925f-749df765b55b",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "desktop",
+    "name": "15-tasks",
+    "url": "/work/tasks",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "desktop",
+    "name": "16-calendar",
+    "url": "/calendar",
+    "leaks": [],
+    "weak": [
+      "Not configured"
+    ]
+  },
+  {
+    "dev": "desktop",
+    "name": "17-invoices",
     "url": "/invoices",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "13-invoice-inv0001",
-    "url": "/invoices/b1a8015c-1617-4ac5-8f4f-3b3a4093e77b",
+    "name": "18-ready-to-invoice",
+    "url": "/invoices/ready",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "14-help-desk",
-    "url": "/tickets",
+    "name": "19-invoice-inv0001",
+    "url": "/invoices/0b75d9da-d6b1-4812-a194-fd3f28382ad2",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "15-ticket",
-    "url": "/tickets/61e9c8ba-547f-4a53-a64e-aceeb2cbff6e",
+    "name": "20-automation",
+    "url": "/automations/d6133bc6-42b3-48db-92cc-28a673911cb1",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "16-automation",
-    "url": "/automations/16d78f14-af41-4609-8c32-fb1298e819a4",
-    "leaks": [],
-    "weak": []
-  },
-  {
-    "dev": "desktop",
-    "name": "17-automation-executions",
-    "url": "/automations/16d78f14-af41-4609-8c32-fb1298e819a4",
+    "name": "21-automation-executions",
+    "url": "/automations/d6133bc6-42b3-48db-92cc-28a673911cb1",
     "leaks": [
-      "584c485d-0599-4eec-94c2-428bd8a06c94"
+      "b1583595-b2fb-4129-92c1-7d908337e903"
     ],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "18-ai-work",
+    "name": "22-ai-work",
     "url": "/ai-work",
     "leaks": [],
     "weak": [
@@ -136,60 +162,58 @@
   },
   {
     "dev": "desktop",
-    "name": "19-brain",
+    "name": "23-brain",
     "url": "/brain",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "20-campaigns",
+    "name": "24-campaigns",
     "url": "/campaigns",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "21-analytics",
+    "name": "25-analytics",
     "url": "/analytics",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "22-contacts",
+    "name": "26-contacts",
     "url": "/contacts",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "desktop",
-    "name": "23-agency",
-    "url": "/agency",
+    "name": "27-companies",
+    "url": "/companies",
     "leaks": [],
-    "weak": []
+    "weak": [
+      "No companies yet"
+    ]
   },
   {
     "dev": "desktop",
-    "name": "24-settings",
-    "url": "/settings",
+    "name": "28-agency",
+    "url": "/agency",
     "leaks": [],
-    "weak": [
-      "Renewal date unavailable"
-    ]
+    "weak": []
   },
   {
     "dev": "phone",
     "name": "01-dashboard",
     "url": "/",
     "leaks": [],
-    "weak": [
-      "No campaign has been sent yet. Its delivery, opens and clicks will sh"
-    ]
+    "weak": []
   },
   {
     "dev": "phone",
-    "name": "03-inbox-oluchi",
+    "name": "03-inbox-olivia",
     "url": "/conversations",
     "leaks": [],
     "weak": []
@@ -197,28 +221,28 @@
   {
     "dev": "phone",
     "name": "09-job-j0001",
-    "url": "/jobs/7e9892c4-71b5-4859-8a09-51bf33e99652",
+    "url": "/jobs/9b818ad6-5c74-46b7-b3ea-19193e21cf89",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "phone",
     "name": "11-my-day",
-    "url": "/my-day",
+    "url": "/work/schedule/myday",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "phone",
-    "name": "13-invoice-inv0001",
-    "url": "/invoices/b1a8015c-1617-4ac5-8f4f-3b3a4093e77b",
+    "name": "19-invoice-inv0001",
+    "url": "/invoices/0b75d9da-d6b1-4812-a194-fd3f28382ad2",
     "leaks": [],
     "weak": []
   },
   {
     "dev": "phone",
-    "name": "10-schedule",
-    "url": "/calendar?view=schedule",
+    "name": "10-dispatch",
+    "url": "/work/schedule/dispatch",
     "leaks": [],
     "weak": []
   },
@@ -226,6 +250,62 @@
     "dev": "phone",
     "name": "02-action-center",
     "url": "/action-center",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "portal-phone",
+    "name": "p1-home",
+    "url": "/p/8b9cfd2d-a288-4587-98fb-d9f72a5aa892",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "portal-phone",
+    "name": "p2-invoices",
+    "url": "/p/8b9cfd2d-a288-4587-98fb-d9f72a5aa892",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "portal-phone",
+    "name": "p3-visits",
+    "url": "/p/8b9cfd2d-a288-4587-98fb-d9f72a5aa892",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "portal-phone",
+    "name": "p4-service-reports",
+    "url": "/p/8b9cfd2d-a288-4587-98fb-d9f72a5aa892",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "portal-desktop",
+    "name": "p1-home",
+    "url": "/p/8b9cfd2d-a288-4587-98fb-d9f72a5aa892",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "portal-desktop",
+    "name": "p2-invoices",
+    "url": "/p/8b9cfd2d-a288-4587-98fb-d9f72a5aa892",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "portal-desktop",
+    "name": "p3-visits",
+    "url": "/p/8b9cfd2d-a288-4587-98fb-d9f72a5aa892",
+    "leaks": [],
+    "weak": []
+  },
+  {
+    "dev": "portal-desktop",
+    "name": "p4-service-reports",
+    "url": "/p/8b9cfd2d-a288-4587-98fb-d9f72a5aa892",
     "leaks": [],
     "weak": []
   }

@@ -1,43 +1,53 @@
 # Bloom & Co. demo story — seed and captures
 
-One coherent customer story in the **current** LydiaCRM app, for the homepage and the narrated tour.
-Runs against a LOCAL stack only (both scripts refuse non-local URLs).
+One coherent customer story in the **latest** LydiaCRM app (CRM `main` at df49c1d4, 14 Dec 2026), for the
+homepage and the narrated tour. Runs against a LOCAL stack only (the scripts refuse non-local URLs).
+
+## Cast and setting
+
+Bloom & Co. Beauty Studio, Austin, Texas. Owner Hannah Reed; stylists Sofia Martinez and Liam Carter.
+Clients use an international cast and fictional `+1 512 555 01xx` numbers. No Nigerian names or places.
 
 ## Story
 
-Oluchi Afolabi books Bloom & Co. for her wedding on Saturday 19 December 2026:
+Olivia Hart books Bloom & Co. for her wedding on Saturday 9 January 2027:
 
-1. Enquiry and conversation in the shared inbox (from `website/demo/seed.mjs`).
-2. Quote Q-0001 ($1,280) sent, then approved on WhatsApp with a 50% deposit.
-3. Job J-0001 created from the quote, at her home address with access notes:
-   trial (Kemi, tomorrow), wedding morning (Kemi + Tobi), four monthly facials.
+1. She asks about the bridal package in the shared inbox and whether she can pay in two parts.
+2. Quote Q-0001 ($1,280) is sent and approved on WhatsApp with a 50% deposit.
+3. Job J-0001 at her home: trial (Sofia, Thu 17 Dec), wedding morning (Sofia + Liam), four monthly facials.
 4. Deposit invoice INV-0001 ($640) issued, bank transfer recorded and verified.
-5. Automation "Quote accepted → tag client & book the trial" runs once for her (visible in Executions).
+5. The automation "Quote accepted → tag client & book the trial" runs once, for her.
 6. Help desk ticket: "Can we move the trial to Saturday morning?"
-7. Business Brain: services, prices, hours, policies and voice, entered and approved.
+7. From her customer portal she requests extra work (her mum's makeup on the morning), which lands in
+   Work › Intake › Requests.
+8. Business Brain holds the studio's services, prices, hours, policies and voice, all approved.
 
-Around it: six jobs (today's visits, a fortnightly lash series, one unscheduled job), an expiring quote,
-an overdue invoice and an aftercare ticket, so Jobs, Schedule, My Day and Action Center have real content.
+Around it: today's visits, two unassigned visits for Dispatch, a completed visit ready to invoice,
+a quote expiring Thursday, an overdue invoice and an aftercare ticket.
 
-## Run
+## Files
 
-```
-# app: Postgres + backend-go (FRONTEND_URL/PUBLIC_URL set to the public app address, so no localhost
-# links appear on screen) + frontend dev server on :3000
-API_URL=http://127.0.0.1:3001/api/v1 DATABASE_URL=postgres://crm_user:crm_password_dev@127.0.0.1:5432/crm_db \
-  node website/demo/seed.mjs            # base demo workspace (CRM repo)
-API_URL=... DATABASE_URL=... node seed-story.mjs
-node capture-story.cjs <output-dir>     # desktop 1440x900@2x and phone 390x844@3x, plus scan-report.json
-```
+- `seed-base.mjs` — the CRM repo's `website/demo/seed.mjs` with a neutral cast and Austin setting.
+- `seed-story.mjs` — the story above (steps 1–12; `FROM=<n>` resumes a partial run).
+- `portal-request.cjs` — the bride's request, submitted through the real portal form.
+- `same-origin-proxy.cjs` — serves app and API on one origin, also over TLS on 8443 (needs a local
+  self-signed certificate `demo-tls.crt/.key` for `lydiacrm.duckdns.org`, not committed).
+- `capture-story.cjs` — desktop 1440×900@2x, phone 390×844@3x and the customer portal, in Austin time,
+  plus `scan-report.json` (leaks and weak states per screen).
+- `rebuild.sh` — fresh database → API → base seed → story seed → portal request.
 
-`FROM=<step>` resumes `seed-story.mjs` after a partial run.
+Staff sign-in and the portal only accept the app's own origin, so the capture browser maps
+`lydiacrm.duckdns.org` to the local proxy (`--host-resolver-rules`) and never contacts the real site.
 
 ## Known limits (honest states, not hidden)
 
-- Portal invitation is refused locally: no email/WhatsApp provider is connected. Staff can still copy the portal link.
-- The inbox composer shows "No email provider connected" — crop it; do not fake a connected provider.
-- Executions shows the run ID (`Run 584c…`) — crop it in marketing use.
-- AI Work's top card reads "Nothing needs you today" (AI suggestions need an AI provider); use the Business Brain screen instead.
-- Settings shows "Renewal date unavailable" (no billing provider) — not used.
+- Portal **invitation** can't be sent locally (no email/WhatsApp provider). The demo portal sign-in is a
+  30-day session inserted for the bride in the local database; sign-in codes are not delivered locally.
+- Inbox: "No email provider connected" under the composer — crop it. A transient "AI is not set up yet"
+  notice (no AI key locally) is hidden in captures.
+- Executions shows the run ID — crop it.
+- Calendar shows "Not configured" (Google Calendar) — not used.
+- AI Work's top card reads "Nothing needs you today"; use Business Brain and the dashboard AI card.
+- Companies is empty (not part of the story).
 
 These scripts belong in the CRM repo's `website/demo/` and `website/capture/` once approved.
