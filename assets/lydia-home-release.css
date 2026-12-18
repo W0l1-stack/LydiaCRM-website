@@ -929,19 +929,15 @@ footer .signature{z-index:1}
 #opening h1 em { color: #b4d0ff; background: none; -webkit-text-fill-color: currentColor; }
 #opening .lead { color: #cad6e8; }
 #opening .trial { color: #aebed6; }
-.brand-reveal { display: grid; place-items: center; width: 31px; height: 31px; flex: 0 0 31px; }
-.brand-reveal .brand-mark { width: 100%; height: 100%; display: block; }
+/* Restore V6's dimensional Lydia monogram, with the same perspective on hover. */
 @media (prefers-reduced-motion: no-preference) {
-  .brand-reveal .brand-mark { animation: lydia-mark-in .46s ease-out both; }
-  .brand-reveal .brand-mark path, .brand-reveal .brand-mark line {
-    stroke-dasharray: 50;
-    animation: lydia-mark-stroke .48s ease-out both;
-  }
-  .brand-word { animation: lydia-word-in .4s .09s ease-out both; }
+  header .brand .mark { animation: lydia-v6-arrival .58s cubic-bezier(.2,.75,.3,1) both; }
+  header .brand:hover .mark, header .brand:focus-visible .mark { animation: none; }
 }
-@keyframes lydia-mark-in { from { opacity: .72; transform: scale(.84); } to { opacity: 1; transform: scale(1); } }
-@keyframes lydia-mark-stroke { from { stroke-dashoffset: 50; } to { stroke-dashoffset: 0; } }
-@keyframes lydia-word-in { from { opacity: .7; transform: translateX(-4px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes lydia-v6-arrival {
+  from { opacity: .65; transform: perspective(190px) rotateY(24deg) rotateZ(6deg) translateY(3px); }
+  to { opacity: 1; transform: perspective(190px) rotateY(0) rotateZ(0) translateY(0); }
+}
 @media (max-width: 1024px) and (orientation: portrait) {
   #opening .hero-wrap { min-height: auto; padding-block: clamp(36px, 6svh, 65px) 34px; }
   #opening .intro { max-width: 38rem; }
@@ -950,6 +946,7 @@ footer .signature{z-index:1}
   .explore:not(.wheel-scroll) { height: auto; min-height: 0; }
   .explore:not(.wheel-scroll) .wheel-stage { height: auto; position: relative; }
   .dial { touch-action: pan-y; }
+  .wheel-scroll .dial-actions button { min-width: 44px; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .explore:not(.wheel-scroll) { height: auto; min-height: 0; }
