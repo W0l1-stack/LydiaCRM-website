@@ -192,9 +192,10 @@ function layout({heading,span,pinned,flowing,paused}){
  cancelAnimationFrame(raf);raf=0;
  const phone=portraitMedia.matches, r=bounds.getBoundingClientRect(), y=window.scrollY;
  stop=gallery.getBoundingClientRect().top+y-heading;
- start=Math.max(0,stop-Math.min(395,Math.max(245,span*.36)));
+ start=phone?Math.min(stop*.54,Math.max(0,r.bottom+y-span+14)):
+   Math.max(0,stop-Math.min(395,Math.max(245,span*.36)));
  aspect=ratio(phone);lens=Math.max(360,r.width*1.66);
- flight=!paused&&!phone&&pinned&&stop>start+120;
+ flight=!paused&&(pinned||flowing)&&stop>start+120;
  target=measure();
  if(target.w<1||!Number.isFinite(target.y))flight=false;
  if(!flight){

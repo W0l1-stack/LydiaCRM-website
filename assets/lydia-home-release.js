@@ -135,8 +135,8 @@ function setupStory(){
  gallery.style.setProperty('--space',h+'px');
  gallery.style.setProperty('--journey',distance*groups.length+'px');
  const wasFlowing=flowing,wasPinned=pinned;
- flowing=false; // Phone chapters use natural document flow, not sticky photos.
- travel=Math.max(135,Math.round(span*.26));
+ flowing=!paused&&portraitGallery.matches&&h>=410;
+ travel=Math.max(78,Math.round(span*.13));
  gallery.style.setProperty('--travel',travel+'px');
  gallery.classList.toggle('mobile-flow',flowing);
  strip=flowing?$('.gallery-bar',gallery).offsetHeight:0;
@@ -253,11 +253,39 @@ function readWheel(){
 }
 function queueWheel(){if(!wheelFrame)wheelFrame=requestAnimationFrame(readWheel)}
 function setupWheel(){
- stride=0;
- lastProgress=-1;
- explore.classList.remove('wheel-scroll');
+ const available=span-heading;
+ const phone=portraitGallery.matches||narrow.matches;
+ if(paused||available<410){
+   stride=0;lastProgress=-1;
+   explore.classList.remove('wheel-scroll');
+   feature.style.removeProperty('min-height');
+   return;
+ }
+ // A short, native-scroll runway. Buttons, drag and keyboard still select stops.
+ stride=phone?Math.max(170,Math.min(235,Math.round(span*.27))):
+   Math.max(220,Math.min(325,Math.round(span*.36)));
+ explore.style.setProperty('--wheel-space',available+'px');
+ explore.style.setProperty('--wheel-run',stride*(stops.length-1)+'px');
+ explore.classList.add('wheel-scroll');
  explore.classList.toggle('small-wheel',dial.offsetWidth<500);
+ // Reserve the tallest copy before pinning, so the hub stays put as the words change.
+ const fields=[$('#featureName'),$('#featureTitle'),$('#featureCopy'),$('#featureLink span')];
+ const values=fields.map(el=>el.textContent);
  feature.style.removeProperty('min-height');
+ let needed=0;
+ for(const row of wheel){
+   fields.forEach((node,i)=>node.textContent=row[[0,2,3,4][i]]);
+   needed=Math.max(needed,feature.offsetHeight)
+ }
+ fields.forEach((node,i)=>node.textContent=values[i]);
+ feature.style.minHeight=needed+'px';
+ const height=Math.max(available,wheelWrap.offsetHeight);
+ // Very short screens can read down to the last line before the wheel sticks.
+ wheelTop=heading-(height-available);
+ explore.style.setProperty('--wheel-h',height+'px');
+ explore.style.setProperty('--wheel-top',wheelTop+'px');
+ lastProgress=-1;
+ readWheel()
 }
 addEventListener('scroll',queueWheel,{passive:true});
 addEventListener('pageshow',queueWheel);
