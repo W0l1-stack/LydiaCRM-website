@@ -1,5 +1,5 @@
 import { GuidedFixVideo } from "./guided-fix-video-20261220.js";
-import { fixes, helpScore, searchWords } from "./help-fixes-20261220.js";
+import { fixes, fixCategories, helpScore, searchWords } from "./help-fixes-20261220.js?v=fix-directory";
 import { NarratedGuidePlayer } from "./narrated-guide-player-compact-20261208.js";
 import { WorkflowFilm } from "./workflow-clean-20261208.js";
 import{c as y,r as c,j as e,X as P,N as O,F,a as z,R as D}from"./index-BblA8JY7.js";import{P as T,A as b,M as U}from"./play-C9BvxyNZ.js";/**
@@ -66,35 +66,72 @@ function HelpRoutes({mode, switchMode, openArticle}) {
     e.jsx("h2", {id:"help-routes-title",children:"What do you need help with?"}),
     e.jsxs("div", {className:"help-route-grid", children:[
       e.jsxs("a", {href:"#help-topics","aria-current":mode==="learn"?"true":void 0,onClick:ev=>switchMode(ev,"learn"),children:[e.jsx("strong",{children:"Learn Lydia"}),e.jsx("span",{children:"Explore 21 guides, from requests to invoices."})]}),
-      e.jsxs("a", {href:"#fix-a-problem","aria-current":mode==="fix"?"true":void 0,onClick:ev=>switchMode(ev,"fix"),children:[e.jsx("strong",{children:"Fix a problem"}),e.jsx("span",{children:"Find a warning or recover from a workflow that didn't go as expected."})]})
+      e.jsxs("a", {href:"#fix-a-problem","aria-current":mode==="fix"?"true":void 0,onClick:ev=>switchMode(ev,"fix"),children:[e.jsx("strong",{children:"Fix a problem"}),e.jsx("span",{children:"Browse 20 client problems by category."})]})
     ]}),
-    e.jsxs("div", {className:"help-popular", children:[e.jsx("span",{children:"Common fixes"}),e.jsx("ul",{children:fixTopics.map(f=>e.jsx("li",{children:e.jsx("a",{href:"#"+f.id,onClick:ev=>openArticle(ev,f.id),children:f.short})},f.id))})]})
+    e.jsxs("div", {className:"help-popular", children:[e.jsx("span",{children:"Common fixes"}),e.jsx("ul",{children:fixTopics.slice(0,3).map(f=>e.jsx("li",{children:e.jsx("a",{href:"#"+f.id,onClick:ev=>openArticle(ev,f.id),children:f.short})},f.id))})]})
   ]});
 }
 function fixArticle({topic:t,activeRecording:s,setActiveRecording:o,openArticle:a}) {
   return e.jsxs("article",{id:t.id,className:"docs-article help-fix-article",tabIndex:-1,"aria-labelledby":t.id+"-title",children:[
     e.jsx("p",{className:"eyebrow",children:"Fix a problem"}),
     e.jsx("h2",{id:t.id+"-title",children:t.title}),
-    e.jsx("p",{className:"help-fix-question",children:t.question}),
+    t.question && e.jsx("p",{className:"help-fix-question",children:t.question}),
     e.jsxs("dl",{className:"docs-feature-meta",children:[
       e.jsxs("div",{children:[e.jsx("dt",{children:"Who can fix it"}),e.jsx("dd",{children:t.role})]}),
       e.jsxs("div",{children:[e.jsx("dt",{children:"Where to find it"}),e.jsx("dd",{children:t.where})]})
     ]}),
-    e.jsx(GuidedFixVideo,{topic:t,recording:q[t.id],frame:fixFrames[t.id],chapters:fixChapters[t.id],active:s===t.id,open:()=>o(t.id),close:()=>o(null)}),
+    fixChapters[t.id] && e.jsx(GuidedFixVideo,{topic:t,recording:q[t.id],frame:fixFrames[t.id],chapters:fixChapters[t.id],active:s===t.id,open:()=>o(t.id),close:()=>o(null)}),
     e.jsx("ol",{className:"help-fix-steps",children:t.steps.map(([label,step],n)=>e.jsxs("li",{children:[e.jsx("span",{className:"help-step-number","aria-hidden":"true",children:n+1}),e.jsxs("div",{children:[e.jsx("h3",{children:label}),e.jsx("p",{children:R(step)})]})]},label))}),
     e.jsxs("dl",{className:"docs-feature-meta docs-feature-outcome",children:[
       e.jsxs("div",{children:[e.jsx("dt",{children:"What success looks like"}),e.jsx("dd",{children:t.outcome})]}),
       e.jsxs("div",{children:[e.jsx("dt",{children:"If you still need help"}),e.jsx("dd",{children:t.support})]})
     ]}),
-    e.jsx("a",{className:"docs-jump",href:"#"+t.guide,onClick:ev=>a(ev,t.guide),children:"Read the full learning guide"})
+    e.jsx("a",{className:"docs-jump",href:"#"+t.guide,onClick:ev=>a(ev,t.guide),children:fixChapters[t.id]?"Read the full learning guide":"Open the related learning guide and demo"})
   ]});
 }
+
+function FixDirectory({openArticle}) {
+  const [expanded, setExpanded] = c.useState(null);
+  return e.jsx("div",{className:"help-directory","aria-label":"Troubleshooting categories",children:
+    fixCategories.map(([id,label,summary],i)=>{
+      const topics=fixTopics.filter(t=>t.category===id);
+      const isOpen=expanded===id;
+      return e.jsxs("section",{className:"help-directory-card",children:[
+        e.jsx("h3",{children:e.jsxs("button",{type:"button",className:"help-category-button","aria-expanded":isOpen,
+          "aria-controls":"help-category-"+id,onClick:()=>setExpanded(isOpen?null:id),children:[
+            e.jsx("span",{className:"help-category-index","aria-hidden":"true",children:String(i+1).padStart(2,"0")}),
+            e.jsxs("span",{className:"help-category-text",children:[e.jsx("span",{className:"help-category-title",children:label}),
+              e.jsx("span",{className:"help-category-summary",children:summary})]}),
+            e.jsx("span",{className:"help-category-count",children:topics.length+(topics.length===1?" fix":" fixes")}),
+            e.jsx(B,{"aria-hidden":"true",size:17}),
+          ]})}),
+        e.jsx("ul",{id:"help-category-"+id,hidden:!isOpen,children:topics.map(t=>e.jsx("li",{children:e.jsxs("a",{
+          href:"#"+t.id,onClick:ev=>openArticle(ev,t.id),children:[e.jsx("span",{children:t.title}),e.jsx(b,{"aria-hidden":"true",size:17})]})},t.id))}),
+      ]},id);
+    })});
+}
+
+function HelpSearchResults({topics,openArticle,clear}) {
+  if (!topics.length) return e.jsxs("div",{className:"docs-empty",children:[
+    e.jsx("h3",{children:"No help pages matched"}),
+    e.jsx("p",{children:"Try the exact warning or the name of the task you were doing."}),
+    e.jsx("button",{type:"button",className:"docs-button",onClick:clear,children:"Clear search"}),
+  ]});
+  return e.jsx("ul",{className:"help-search-results",children:topics.map(t=>e.jsx("li",{children:e.jsxs("a",{
+    href:"#"+t.id,onClick:ev=>openArticle(ev,t.id),children:[
+      e.jsxs("span",{children:[e.jsx("small",{children:t.isFix?"Troubleshooting":"Learning guide"}),e.jsx("strong",{children:t.title})]}),
+      e.jsx(b,{"aria-hidden":"true",size:18}),
+    ]})},t.id))});
+}
+
 const focusHelp = anchor => requestAnimationFrame(()=>{const el=document.getElementById(anchor);el?.scrollIntoView({block:"start"});el?.focus({preventScroll:true})});
 function N({topics:t,openArticle:s}){return t.length?e.jsx("ol",{children:t.map(o=>e.jsx("li",{children:e.jsx("a",{href:`#${o.id}`,onClick:l=>s(l,o.id),children:o.short})},o.id))}):e.jsx("p",{className:"docs-muted",children:"No matching topics"})}function K() {
   const initialAnchor = window.location.hash.slice(1);
   const getMode = id => id==="fix-a-problem" || fixTopics.some(f=>f.id===id) ? "fix" : "learn";
   const [query,setQuery] = c.useState("");
   const [mode,setMode] = c.useState(()=>getMode(initialAnchor));
+  const [selectedFix,setSelectedFix] = c.useState(()=>fixTopics.some(f=>f.id===initialAnchor)?initialAnchor:null);
+  const currentFix=fixTopics.find(t=>t.id===selectedFix);
   const [recording,setRecording] = c.useState(null);
   const input = c.useRef(null);
   const mobile = c.useRef(null);
@@ -110,7 +147,7 @@ function N({topics:t,openArticle:s}){return t.length?e.jsx("ol",{children:t.map(
     function followHash() {
       const id = window.location.hash.slice(1);
       if (id==="fix-a-problem" || id==="help-topics" || [...v,...fixTopics].some(t=>t.id===id)) {
-        setQuery(""); setMode(getMode(id)); setRecording(null);
+        setQuery(""); setMode(getMode(id)); setSelectedFix(fixTopics.some(f=>f.id===id)?id:null); setRecording(null);
         requestAnimationFrame(()=>focusHelp(id==="fix-a-problem"?"help-topics":id));
       }
     }
@@ -121,13 +158,13 @@ function N({topics:t,openArticle:s}){return t.length?e.jsx("ol",{children:t.map(
     if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||event.button!==0) return;
     event.preventDefault();
     if (mobile.current) mobile.current.open=false;
-    setQuery("");setMode(getMode(id));setRecording(previous=>previous===id ? previous : null);
+    setQuery("");setMode(getMode(id));setSelectedFix(fixTopics.some(f=>f.id===id)?id:null);setRecording(previous=>previous===id ? previous : null);
     if (window.location.hash!=="#"+id) window.history.pushState(null,"","#"+id);
     requestAnimationFrame(()=>focusHelp(id));
   }
   function switchMode(event,next) {
     if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||event.button!==0) return;
-    event.preventDefault();setQuery("");setMode(next);setRecording(null);
+    event.preventDefault();setQuery("");setMode(next);setSelectedFix(null);setRecording(null);
     const id=next==="fix"?"fix-a-problem":"help-topics";
     if(window.location.hash!=="#"+id)window.history.pushState(null,"","#"+id);
     requestAnimationFrame(()=>focusHelp("help-topics"));
@@ -149,7 +186,7 @@ function N({topics:t,openArticle:s}){return t.length?e.jsx("ol",{children:t.map(
         e.jsxs("div",{className:"docs-searchbar",children:[
           e.jsxs("div",{children:[
             e.jsx("h2",{id:"help-topics",tabIndex:-1,children:searchActive?"Search results":mode==="fix"?"Fix a problem":"Learn Lydia"}),
-            e.jsx("p",{children:searchActive?"Results include learning guides and troubleshooting fixes.":mode==="fix"?"Start with the exact warning, held record or step that didn’t finish.":"Actions can depend on your role and workspace settings."})
+            e.jsx("p",{children:searchActive?"Results include learning guides and troubleshooting fixes.":mode==="fix"?"Browse 20 fixes by topic, or search using the warning you saw.":"Actions can depend on your role and workspace settings."})
           ]}),
           e.jsxs("div",{className:"docs-search-field",children:[
             e.jsx("label",{htmlFor:"docs-search",children:"Search Help"}),
@@ -160,12 +197,22 @@ function N({topics:t,openArticle:s}){return t.length?e.jsx("ol",{children:t.map(
             ]})
           ]})
         ]}),
-        e.jsxs("div",{className:"docs-topic-layout",children:[
+
+        searchActive?e.jsxs(e.Fragment,{children:[
+          e.jsx("p",{className:"docs-count",role:"status",children:shown.length+(shown.length===1?" result":" results")}),
+          e.jsx(HelpSearchResults,{topics:shown,openArticle,clear}),
+        ]}):mode==="fix"?
+          currentFix?e.jsxs("div",{className:"help-single-fix",children:[
+            e.jsx("a",{className:"docs-jump",href:"#fix-a-problem",onClick:ev=>switchMode(ev,"fix"),children:"Back to all 20 fixes"}),
+            e.jsx(fixArticle,{topic:currentFix,activeRecording:recording,setActiveRecording:setRecording,openArticle},currentFix.id),
+          ]}):e.jsx(FixDirectory,{openArticle}):
+          e.jsxs("div",{className:"docs-topic-layout",children:[
+
           e.jsxs("nav",{className:"docs-toc-wide","aria-label":"Help topics",children:[e.jsx("h3",{children:"On this page"}),e.jsx(N,{topics:shown,openArticle})]}),
           e.jsxs("details",{ref:mobile,className:"docs-toc-narrow",children:[e.jsxs("summary",{children:["On this page ",e.jsx(B,{size:17,"aria-hidden":"true"})]}),e.jsx("nav",{"aria-label":"Help topics",children:e.jsx(N,{topics:shown,openArticle})})]}),
           e.jsxs("div",{className:"docs-articles",children:[
             e.jsx("p",{className:"docs-count",role:"status",children:shown.length+" "+(searchActive?(shown.length===1?"result":"results"):mode==="fix"?"fixes":"guides")}),
-            shown.map(t=>t.isFix?e.jsx(fixArticle,{topic:t,activeRecording:recording,setActiveRecording:setRecording,openArticle},t.id):e.jsx($,{topic:t,activeRecording:recording,setActiveRecording:setRecording},t.id)),
+            shown.map(t=>e.jsx($,{topic:t,activeRecording:recording,setActiveRecording:setRecording},t.id)),
             shown.length===0&&e.jsxs("div",{className:"docs-empty",children:[e.jsx("h3",{children:"No help pages matched"}),e.jsx("p",{children:"Try the exact warning or the name of the task you were doing."}),e.jsx("button",{type:"button",className:"docs-button",onClick:clear,children:"Clear search"})]})
           ]})
         ]})
