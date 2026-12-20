@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>API reference · LydiaCRM Developers</title><link rel="stylesheet" href="developers.css"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'"><script src="api-playground.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="../index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="140"></a><a class="header-current" href="index.html">Developers</a><a class="help" href="../docs.html">Help Centre</a></header><div class="layout"><nav aria-label="Developer documentation"><a href="index.html">Overview</a><a href="quickstart.html">API quickstart</a><a href="api-reference.html" aria-current="page">API reference</a><a href="incoming-webhooks.html">Incoming webhooks</a><a href="outgoing-webhooks.html">Outgoing webhooks</a></nav><main id="main"><p class="eyebrow">DEVELOPER DOCUMENTATION</p>
+<h1>LydiaCRM API reference</h1>
+<p class="lead">Four operations accept scoped workspace API keys in the tested release. All four succeeded in isolated testing with synthetic records. Keep the key on your server or in a saved integration credential.</p>
+<p>For a first connection, see the <a href="quickstart.html">API quickstart</a>. For event delivery, see <a href="incoming-webhooks.html">Incoming webhooks</a> and <a href="outgoing-webhooks.html">Outgoing webhooks</a>.</p>
+<p><a href="lydiacrm-openapi.json" download>Download the OpenAPI 3.1 reference</a> for the same four operations.</p>
+<h2 id="playground">Try the API with sample data</h2>
+<section class="playground" aria-labelledby="playground">
+  <p class="notice"><strong>Simulation only.</strong> This preview uses fictional records and prepared responses. It does not send an API request, use a real key, create a real contact, or prove anything is deployed.</p>
+  <noscript><p>Enable JavaScript to run the simulation. The operation reference and copyable examples below work without it.</p></noscript>
+  <form id="fixture-form" hidden>
+    <div class="fixture-fields">
+      <label>Operation <select id="fixture-operation"><option value="list-contacts">List contacts</option><option value="read-contact">Read a contact</option><option value="create-contact">Create a contact</option><option value="read-ai-work">Read AI Work</option></select></label>
+      <label>Scenario <select id="fixture-case"></select></label>
+    </div>
+    <p><a id="fixture-doc" href="#list-contacts">Read this operation’s reference</a></p>
+    <h3>Sample request</h3><pre tabindex="0"><code id="fixture-request"></code></pre>
+    <button type="submit">Run simulation</button>
+    <div class="fixture-result" id="fixture-result" hidden>
+      <h3>Simulated response</h3>
+      <p id="fixture-status" role="status"></p>
+      <pre tabindex="0"><code id="fixture-response"></code></pre>
+    </div>
+  </form>
+</section>
+<h2 id="operations">Workspace-key operations</h2>
+<p>Set <code>LYDIA_BASE_URL</code> to your authorized test deployment’s origin and load <code>LYDIA_API_KEY</code> privately. The JavaScript examples run on a server with built-in <code>fetch</code>, not in a public web page.</p>
+<ul class="operation-links"><li><a href="#list-contacts">List contacts</a></li><li><a href="#read-contact">Read a contact</a></li><li><a href="#create-contact">Create a contact</a></li><li><a href="#read-ai-work">Read AI Work</a></li></ul>
+<section class="operation" id="list-contacts" aria-labelledby="list-contacts-heading">
+      <h3 id="list-contacts-heading">List contacts</h3>
+      <p>List contacts in the key’s workspace. Use limit and offset to page through the collection.</p><p class="route"><strong>GET</strong> <code>/api/v1/contacts</code></p>
+      <dl><dt>Authentication</dt><dd>Workspace API key in <code>Authorization: Bearer &lt;key&gt;</code>. Scope: <code>contacts:read</code>.</dd>
+      <dt>Parameters</dt><dd>Query: <code>limit</code> requests a page size; <code>offset</code> skips records. The example asks for the first 10 records.</dd><dt>Success</dt><dd>200: data is an array; meta.count and meta.total describe the paginated result. An empty array can be a successful response.</dd><dt>Errors</dt><dd>401 for an invalid key; 403 without contacts:read.</dd></dl>
+      <details open><summary>cURL example</summary><pre tabindex="0"><code>curl --fail-with-body &quot;${LYDIA_BASE_URL}/api/v1/contacts?limit=10&amp;offset=0&quot; \
+  -H &quot;Authorization: Bearer ${LYDIA_API_KEY}&quot;</code></pre></details>
+      <details><summary>JavaScript example (server-side)</summary><pre tabindex="0"><code>const origin = process.env.LYDIA_BASE_URL;
+const token = process.env.LYDIA_API_KEY;
+if (!origin || !token) throw new Error(&quot;Set the test origin and key&quot;);
+
+const response = await fetch(new URL(
+  `/api/v1/contacts?limit=10&amp;offset=0`, origin
+), {
+  method: &quot;GET&quot;,
+  headers: { Authorization: `Bearer ${token}` },
+});
+const result = await response.json();
+if (!response.ok) throw new Error(
+  result.error?.message ?? `HTTP ${response.status}`
+);
+console.log(result.data);</code></pre></details>
+    </section><section class="operation" id="read-contact" aria-labelledby="read-contact-heading">
+      <h3 id="read-contact-heading">Read a contact</h3>
+      <p>Retrieve one contact using the id returned when listing or creating contacts.</p><p class="route"><strong>GET</strong> <code>/api/v1/contacts/{id}</code></p>
+      <dl><dt>Authentication</dt><dd>Workspace API key in <code>Authorization: Bearer &lt;key&gt;</code>. Scope: <code>contacts:read</code>.</dd>
+      <dt>Parameters</dt><dd>Path: id is the contact’s UUID. Replace the synthetic UUID below with an ID from your test workspace.</dd><dt>Success</dt><dd>200: data is one contact object. Read id, name and email from data.</dd><dt>Errors</dt><dd>400 for an invalid UUID; 401 for an invalid key; 403 without contacts:read; 404 if the record is unavailable in the key’s workspace.</dd></dl>
+      <details open><summary>cURL example</summary><pre tabindex="0"><code>curl --fail-with-body &quot;${LYDIA_BASE_URL}/api/v1/contacts/11111111-1111-4111-8111-111111111111&quot; \
+  -H &quot;Authorization: Bearer ${LYDIA_API_KEY}&quot;</code></pre></details>
+      <details><summary>JavaScript example (server-side)</summary><pre tabindex="0"><code>const origin = process.env.LYDIA_BASE_URL;
+const token = process.env.LYDIA_API_KEY;
+if (!origin || !token) throw new Error(&quot;Set the test origin and key&quot;);
+const id = &quot;11111111-1111-4111-8111-111111111111&quot;;
+
+const response = await fetch(new URL(
+  `/api/v1/contacts/${encodeURIComponent(id)}`, origin
+), {
+  method: &quot;GET&quot;,
+  headers: { Authorization: `Bearer ${token}` },
+});
+const result = await response.json();
+if (!response.ok) throw new Error(
+  result.error?.message ?? `HTTP ${response.status}`
+);
+console.log(result.data);</code></pre></details>
+    </section><section class="operation" id="create-contact" aria-labelledby="create-contact-heading">
+      <h3 id="create-contact-heading">Create a contact</h3>
+      <p>Create a contact in the key’s workspace. This is a write: start in a demo workspace.</p><p class="route"><strong>POST</strong> <code>/api/v1/contacts</code></p>
+      <dl><dt>Authentication</dt><dd>Workspace API key in <code>Authorization: Bearer &lt;key&gt;</code>. Scope: <code>contacts:write</code>.</dd>
+      <dt>Parameters</dt><dd>Body: send JSON with a name. The example also includes an email. Do not copy live customer data into a demo.</dd><dt>Success</dt><dd>201: data is the created contact object, including its id. Save the id to retrieve it later.</dd><dt>Errors</dt><dd>400 for malformed JSON; 401 for an invalid key; 403 without contacts:write. The source defines a 402 for the workspace’s contact cap; it is not part of the demonstrated flow. If the result is unclear, check before retrying.</dd></dl>
+      <details open><summary>cURL example</summary><pre tabindex="0"><code>curl --fail-with-body -X POST &quot;${LYDIA_BASE_URL}/api/v1/contacts&quot; \
+  -H &quot;Authorization: Bearer ${LYDIA_API_KEY}&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data &#x27;{&quot;name&quot;:&quot;Preview Contact&quot;,&quot;email&quot;:&quot;preview-contact@example.test&quot;}&#x27;</code></pre></details>
+      <details><summary>JavaScript example (server-side)</summary><pre tabindex="0"><code>const origin = process.env.LYDIA_BASE_URL;
+const token = process.env.LYDIA_API_KEY;
+if (!origin || !token) throw new Error(&quot;Set the test origin and key&quot;);
+
+const response = await fetch(new URL(
+  `/api/v1/contacts`, origin
+), {
+  method: &quot;POST&quot;,
+  headers: { Authorization: `Bearer ${token}`, &quot;Content-Type&quot;: &quot;application/json&quot; },
+  body: JSON.stringify({
+    name: &quot;Preview Contact&quot;,
+    email: &quot;preview-contact@example.test&quot;,
+  }),
+});
+const result = await response.json();
+if (!response.ok) throw new Error(
+  result.error?.message ?? `HTTP ${response.status}`
+);
+console.log(result.data);</code></pre></details>
+    </section><section class="operation" id="read-ai-work" aria-labelledby="read-ai-work-heading">
+      <h3 id="read-ai-work-heading">Read AI Work</h3>
+      <p class="scope-note">API-key access was verified in an isolated LydiaCRM workspace.</p>
+      <p>Read the workspace’s AI Work summary. This does not run AI, change records or expose private history.</p><p class="route"><strong>GET</strong> <code>/api/v1/ai/work</code></p>
+      <dl><dt>Authentication</dt><dd>Workspace API key in <code>Authorization: Bearer &lt;key&gt;</code>. Scope: <code>ai-work:read</code>.</dd>
+      <dt>Parameters</dt><dd>Query: use limit to request a bounded summary, as in the 10-item example.</dd><dt>Success</dt><dd>200: data is an object with recommendations, escalations, overdue_tasks, conflicts and operational_evidence. The first three fields are arrays.</dd><dt>Errors</dt><dd>401 for an invalid key; 403 without ai-work:read.</dd></dl>
+      <details open><summary>cURL example</summary><pre tabindex="0"><code>curl --fail-with-body &quot;${LYDIA_BASE_URL}/api/v1/ai/work?limit=10&quot; \
+  -H &quot;Authorization: Bearer ${LYDIA_API_KEY}&quot;</code></pre></details>
+      <details><summary>JavaScript example (server-side)</summary><pre tabindex="0"><code>const origin = process.env.LYDIA_BASE_URL;
+const token = process.env.LYDIA_API_KEY;
+if (!origin || !token) throw new Error(&quot;Set the test origin and key&quot;);
+
+const response = await fetch(new URL(
+  `/api/v1/ai/work?limit=10`, origin
+), {
+  method: &quot;GET&quot;,
+  headers: { Authorization: `Bearer ${token}` },
+});
+const result = await response.json();
+if (!response.ok) throw new Error(
+  result.error?.message ?? `HTTP ${response.status}`
+);
+console.log(result.data);</code></pre></details>
+    </section>
+<h2 id="boundaries">What this reference covers</h2>
+<dl class="boundaries">
+<dt>Workspace API</dt><dd>The four scoped operations above. Routes that exist in the app are not necessarily available to an external key.</dd>
+<dt>Webhook integrations</dt><dd>The separate <a href="incoming-webhooks.html">incoming</a> and <a href="outgoing-webhooks.html">outgoing</a> guides explain each test result and what still needs deployment verification. Isolated webhook results do not establish public delivery or signing.</dd>
+<dt>API scope</dt><dd>Older API notes may list routes used by the signed-in app. Use the four operations here when integrating with a workspace key.</dd>
+<dt>Private</dt><dd>Signed-in app, administrative and provider-specific interfaces are outside this reference. No public SDK, blanket write idempotency or global quota is promised.</dd>
+</dl></main><aside aria-label="On this page"><strong>On this page</strong><a href="#playground">Try with sample data</a><a href="#operations">Operations</a><a href="#boundaries">API boundaries</a></aside></div><footer>© LydiaCRM · <a href="../security.html">Security</a> · <a href="../privacy.html">Privacy</a></footer></body></html>
