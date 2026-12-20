@@ -113,3 +113,4 @@
 .api-reference-v2 .api-pane[hidden]{display:none!important}
 .api-reference-v2 .skip{z-index:8}
 .api-detail-eyebrow strong{padding-inline-start:0}
+.api-arrow svg{display:block;width:11px;height:11px}.api-help-link svg{vertical-align:-2px;margin-inline-start:3px}.api-side-footer svg{flex:none}
