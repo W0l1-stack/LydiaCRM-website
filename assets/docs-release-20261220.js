@@ -1,3 +1,4 @@
+import { GuidedFixVideo } from "./guided-fix-video-20261220.js";
 import { fixes, helpScore, searchWords } from "./help-fixes-20261220.js";
 import { NarratedGuidePlayer } from "./narrated-guide-player-compact-20261208.js";
 import { WorkflowFilm } from "./workflow-clean-20261208.js";
@@ -27,33 +28,35 @@ const fixFrames = {
   "confirm-invoice-payer": {
     src:"./media/help/fix-confirm-invoice-payer-20261220.jpg", width:680, height:426,
     alt:"Ready to invoice: the sidebar, the review of selected draft lines showing sample payer and site, and the Generate drafts button.",
-    markers:[[17.8,84.3],[75,39.7],[48.5,54.7]],
-    note:"Invoice guide recording at 0:04. The review line shows the sample payer and site before anything is sent."
   },
   "service-report-not-issued": {
     src:"./media/help/fix-service-report-not-issued-20261220.jpg", width:680, height:426,
     alt:"Service report: the site recipient selector, the exact PDF preview link, and the Issue reviewed PDF button.",
-    markers:[[46.6,37.2],[78,46.8],[79,89.9]],
-    note:"Service report guide recording at 0:06. This demo shows the exact PDF step before issue."
   },
   "my-automation-didnt-run": {
     src:"./media/help/fix-automation-executions-20261220.jpg", width:720, height:450,
     alt:"Automations: the workflow's published state, Executions tab, and Input and output panel for a recorded sample step.",
-    markers:[[46,5],[69,5],[73,40]],
-    note:"Automation guide recording at 0:06. This is an example of an existing run, not evidence that a missing run happened."
   }
 };
 const fixTopics = fixes.map(f => ({...f, isFix: true, blocks: [["steps", f.steps.map(([label, step]) => "**" + label + "** — " + step)]]}));
-function StepFrame({topic}) {
-  const frame=fixFrames[topic.id];
-  return e.jsxs("figure",{className:"help-step-frame",children:[
-    e.jsxs("div",{className:"help-frame-media",children:[
-      e.jsx("img",{src:frame.src,width:frame.width,height:frame.height,alt:frame.alt,loading:"lazy",decoding:"async"}),
-      ...frame.markers.map(([left,top],i)=>e.jsx("span",{className:"help-step-number help-frame-marker","aria-hidden":"true",style:{left:left+"%",top:top+"%"},children:i+1},i))
-    ]}),
-    e.jsxs("figcaption",{children:[frame.note," ",e.jsx("a",{href:frame.src,target:"_blank",rel:"noopener",children:"Open full-size demo screenshot"})]})
-  ]});
-}
+/* Cue intervals checked against the published demo frames. A marker is hidden outside its scene. */
+export const fixChapters = {
+  "confirm-invoice-payer": [
+    { start: 0, seek: .7, mark: [.15, 3.2, 25.4, 49.4] },
+    { start: 3.35, seek: 4.25, mark: [3.5, 6.28, 28, 48.4] },
+    { start: 6.3, seek: 6.85, mark: [6.65, 10.6, 90.5, 34.7] },
+  ],
+  "service-report-not-issued": [
+    { start: 0, seek: 1.55, mark: [1.35, 2.47, 14.5, 35.4] },
+    { start: 4.45, seek: 5.72, mark: [4.5, 6.2, 60.7, 46.8] },
+    { start: 6.25, seek: 6.55, mark: [6.28, 6.98, 87.4, 93.0] },
+  ],
+  "my-automation-didnt-run": [
+    { start: 0, seek: .5, mark: [.18, 2.45, 42.2, 3.1] },
+    { start: 2.62, seek: 3.35, mark: [3.08, 5.8, 62.7, 3.1] },
+    { start: 5.85, seek: 6.25, mark: [5.95, 9.4, 65.1, 40.9] },
+  ],
+};
 for (const fix of fixTopics) {
   I[fix.id] = [fix.role, fix.where, fix.outcome, fix.support];
   q[fix.id] = q[fix.guide];
@@ -77,10 +80,8 @@ function fixArticle({topic:t,activeRecording:s,setActiveRecording:o,openArticle:
       e.jsxs("div",{children:[e.jsx("dt",{children:"Who can fix it"}),e.jsx("dd",{children:t.role})]}),
       e.jsxs("div",{children:[e.jsx("dt",{children:"Where to find it"}),e.jsx("dd",{children:t.where})]})
     ]}),
-    e.jsx(StepFrame,{topic:t}),
+    e.jsx(GuidedFixVideo,{topic:t,recording:q[t.id],frame:fixFrames[t.id],chapters:fixChapters[t.id],active:s===t.id,open:()=>o(t.id),close:()=>o(null)}),
     e.jsx("ol",{className:"help-fix-steps",children:t.steps.map(([label,step],n)=>e.jsxs("li",{children:[e.jsx("span",{className:"help-step-number","aria-hidden":"true",children:n+1}),e.jsxs("div",{children:[e.jsx("h3",{children:label}),e.jsx("p",{children:R(step)})]})]},label))}),
-    e.jsx("p",{className:"help-demo-note",children:"Recorded LydiaCRM demo workspace. The clip shows the corresponding controls using sample data."}),
-    e.jsx(NarratedGuidePlayer,{topic:t,recording:q[t.id],active:s===t.id,open:()=>o(t.id),close:()=>o(null)}),
     e.jsxs("dl",{className:"docs-feature-meta docs-feature-outcome",children:[
       e.jsxs("div",{children:[e.jsx("dt",{children:"What success looks like"}),e.jsx("dd",{children:t.outcome})]}),
       e.jsxs("div",{children:[e.jsx("dt",{children:"If you still need help"}),e.jsx("dd",{children:t.support})]})
