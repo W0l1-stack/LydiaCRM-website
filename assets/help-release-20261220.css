@@ -1,0 +1,25 @@
+/* Help Centre: two useful starting points and numbered recovery steps. */
+.help-routes { margin: 0 0 clamp(1.25rem, 4vw, 3rem); }
+.help-routes h2 { font-size: clamp(1.04rem,2.75vw,1.25rem); margin: 0 0 .72rem; color: var(--help-ink, #edf3ff); }
+.help-route-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem; }
+.help-route-grid a { display: grid; align-content: start; gap: .3rem; padding: .9rem 1rem; border: 1px solid #314467; border-radius: .7rem; background: var(--help-surface, #111b2e); color: var(--help-ink, #edf3ff); text-decoration: none; }
+.help-route-grid a[aria-current="true"] { border-color: var(--help-blue, #a9c9ff); }
+.help-route-grid a:hover strong { text-decoration: underline; text-underline-offset: .22rem; }
+.help-route-grid strong { font-size: 1rem; }
+.help-route-grid span, .help-demo-note { color: var(--help-muted, #b7c7e3); font-size: .875rem; line-height: 1.5; }
+.help-popular { margin-top: .85rem; display: flex; gap: .6rem 1rem; align-items: center; flex-wrap: wrap; font-size: .84rem; }
+.help-popular > span { color: var(--help-muted, #b7c7e3); }
+.help-popular ul { display: flex; flex-wrap: wrap; gap: .2rem .85rem; margin: 0; padding: 0; list-style: none; }
+.help-popular a { min-height: 44px; display: inline-flex; align-items: center; color: var(--help-blue, #a9c9ff); text-decoration: underline; text-underline-offset: .2rem; }
+.help-routes a:focus-visible, .help-fix-article a:focus-visible { outline: 2px solid var(--help-blue, #a9c9ff); outline-offset: .2rem; }
+.help-fix-article .help-fix-question { color: var(--help-muted, #b7c7e3); }
+.docs-article .help-fix-steps { display: grid; gap: 1rem; padding: 0; margin: 1.2rem 0; list-style: none; }
+.docs-article .help-fix-steps li { display: grid; grid-template-columns: 1.85rem minmax(0,1fr); align-items: start; gap: .65rem; }
+.help-step-number { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; background: #213d66; color: #eff6ff; border: 1px solid #6d98d0; border-radius: .2rem; font-size: .8rem; font-weight: 750; }
+.help-fix-steps h3 { margin: .12rem 0 .2rem; color: var(--help-ink, #edf3ff); font-size: 1rem; }
+.help-fix-steps li p { margin: 0; }
+#help-topics { scroll-margin-top: 7rem; }
+@media (max-width: 560px) {
+  .help-route-grid { grid-template-columns: 1fr; }
+  .help-popular { display: block; }
+}
