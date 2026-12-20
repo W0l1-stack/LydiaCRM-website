@@ -23,3 +23,10 @@
   .help-route-grid { grid-template-columns: 1fr; }
   .help-popular { display: block; }
 }
+
+.help-step-frame { margin: 1.2rem 0; }
+.help-frame-media { position: relative; border: 1px solid #314467; border-radius: .6rem; overflow: hidden; background: #e7ecf6; }
+.help-frame-media img { display: block; width: 100%; height: auto; }
+.help-frame-marker { position: absolute; transform: translate(-50%,-50%); box-shadow: 0 0 0 2px #fff; width: clamp(1rem,2.9vw,1.65rem); height: clamp(1rem,2.9vw,1.65rem); font-size: clamp(.65rem,1.35vw,.78rem); }
+.help-step-frame figcaption { margin-top: .55rem; font-size: .82rem; color: var(--help-muted,#b7c7e3); }
+.help-step-frame figcaption a { color: var(--help-blue,#a9c9ff); text-decoration: underline; text-underline-offset: .17em; }

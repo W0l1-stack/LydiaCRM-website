@@ -8,7 +8,7 @@ export const fixes = [
     steps: [
       ["Ready to invoice", "In **Payments → Ready to invoice**, find the completed work. If it is missing, open **Billing exceptions** and read the reason before doing anything else."],
       ["Review selection", "Select eligible work for the named payer and currency, then choose **Review selection**. Match the job, site, bill-to record, currency and total. The on-site contact and invoice payer can be different."],
-      ["Open draft invoice", "If the payer or billing scope is wrong, stop before generating anything and ask an authorized billing user to confirm the source record. When the selection is correct, create the draft once and choose **Open draft invoice**. If the result timed out, look for the existing draft before trying again."]
+      ["Generate drafts → Open draft invoice", "If the payer or billing scope is wrong, stop before generating anything and ask an authorized billing user to confirm the source record. When the selection is correct, create the draft once and choose **Open draft invoice**. If the result timed out, look for the existing draft before trying again."]
     ],
     role: "Office or billing staff permitted to prepare invoices in the relevant workspace and branch.",
     where: "Payments → Ready to invoice; use Billing exceptions for held work.",
@@ -21,7 +21,7 @@ export const fixes = [
     keywords: "invoice stuck missing report evidence report not sent not issued partial report PDF customer cannot see report report pending why can't I send invoice billing exception",
     guide: "issue-a-service-report",
     steps: [
-      ["Service report", "Open the exact completed visit and choose **Service report**. Check the service site and **Recipient for this site**. A company contact at a different site is not automatically eligible."],
+      ["Service report → Recipient for this site", "Open the exact completed visit and choose **Service report**. Check the service site and **Recipient for this site**. A company contact at a different site is not automatically eligible."],
       ["Open exact preview PDF", "Choose **Preview customer copy**, then **Open exact preview PDF**. Check the site, recipient, date and selected evidence. A preview is not an issued report."],
       ["Issue reviewed PDF", "If you have permission and the recipient and PDF are correct, select **I reviewed this exact PDF**, then **Issue reviewed PDF**. Re-check the exact visit or the related billing exception. Issuing authorizes that version in the portal; it does not send a separate message."]
     ],
@@ -36,7 +36,7 @@ export const fixes = [
     keywords: "no executions trigger not fired not starting didn't run did not run didn't trigger won't run webhook not firing message not delivered stopped failed skipped automation",
     guide: "understand-an-automation-run",
     steps: [
-      ["Engage → Automations", "Open the workflow in the correct workspace. On desktop, confirm the intended version is published rather than only saved as a draft, then compare its trigger and conditions with the original event."],
+      ["Engage → Automations → published workflow", "Open the workflow in the correct workspace. On desktop, confirm the intended version is published rather than only saved as a draft, then compare its trigger and conditions with the original event."],
       ["Executions", "Open **Executions** and look near the event time. If you cannot find a run, check the workflow, filters and event source before concluding that Lydia received the trigger."],
       ["Input and output", "If a run exists, open its first relevant step, inspect **Input and output**, and compare **Configured mappings**. For a message or other external action, confirm the received/delivered outcome before retrying."]
     ],
