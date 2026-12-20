@@ -44,7 +44,7 @@
     return {example,note};
   }
   function simulate(row, scenario) {
-    const [id, method, template, description, outcome, status] = row;
+    const [, method, template, description, outcome, status] = row;
     const request = requestFor(row,scenario);
     if (scenario === "denied") return {
       request, heading:"Simulated denial · HTTP 403",
@@ -80,7 +80,7 @@
   const evidence = element("div",{"class":"beta-evidence"});
   const evidenceLabel = element("strong");
   const evidenceNote = element("p");
-  const evidenceLink = element("a",{href:"https://github.com/W0l1-stack/CRM/actions/runs/50621592493/job/156200259172"},"Isolated test run");
+  const evidenceLink = element("a",{href:"https://github.com/W0l1-stack/CRM/actions/runs/50621592493/job/156200259172"},"Isolated test run on GitHub");
   evidence.append(evidenceLabel,evidenceNote,evidenceLink);
   const controls = element("div",{"class":"beta-controls"});
   const field = element("div",{"class":"beta-field"});

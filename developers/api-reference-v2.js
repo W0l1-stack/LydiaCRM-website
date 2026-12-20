@@ -128,6 +128,13 @@
     search.focus({preventScroll:true});
   });
   navLinks.forEach(link => link.addEventListener("click", () => browse(true)));
+  document.querySelector(".beta-jump")?.addEventListener("click", ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey || ev.button !== 0) return;
+    ev.preventDefault();
+    setHash("beta");
+    navigateHash();
+    search.focus({preventScroll:true});
+  });
   addEventListener("hashchange", navigateHash);
   addEventListener("popstate", navigateHash);
   for (const panel of pane.querySelectorAll(".api-quick-detail details")) {
