@@ -107,3 +107,9 @@
 @media(max-width:580px){.api-workbench{padding:10px 10px 22px}.api-lead{display:block;padding:17px}.api-lead h1{font-size:2rem}.api-hero-map{display:none}.api-availability{margin:10px 0;padding:7px 9px;font-size:.77rem}.api-grid{display:block}.api-pane{position:static;max-height:none;margin-top:10px;scroll-margin-top:65px}.api-pane-head{position:static}.api-back{display:inline}.api-grid.api-has-selection .api-pane{margin:0 0 9px}.api-grid.api-has-selection{display:flex;flex-direction:column-reverse;gap:0}.api-grid.api-has-selection>*{width:100%}.api-route-name strong{font-size:.75rem}.api-reference-v2 .api-sidebar nav a{min-height:28px}.api-brand img{width:110px}.api-footer{padding-inline:10px}.api-directory,.api-group,.api-simulator h2{scroll-margin-top:63px}}
 @media(prefers-reduced-motion:reduce){.api-reference-v2 *{scroll-behavior:auto!important}}
 .api-copy-status{padding:0 6px;color:#345d92;font-size:.69rem}.api-pane .api-detail dl{display:block}.api-detail:target h3{color:var(--api-accent)}.api-grid.api-has-selection .api-pane{scroll-margin-top:65px}
+
+/* Preserve the reference rails on phones: the shared docs hide generic asides. */
+.api-reference-v2 .api-sidebar,.api-reference-v2 .api-pane{display:block}
+.api-reference-v2 .api-pane[hidden]{display:none!important}
+.api-reference-v2 .skip{z-index:8}
+.api-detail-eyebrow strong{padding-inline-start:0}
