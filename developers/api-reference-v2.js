@@ -7,6 +7,7 @@
   const search = document.getElementById("api-find");
   const count = document.getElementById("api-find-count");
   const empty = document.getElementById("api-empty");
+  const evidence = document.getElementById("api-evidence");
   if (!directory || !pane || !search || !count || !empty) return;
   const compact = matchMedia("(max-width: 580px)");
   const buttons = [...directory.querySelectorAll("[data-filter]")];
@@ -41,6 +42,7 @@
       title.tabIndex = -1;
       title.focus({preventScroll:true});
     }
+    document.dispatchEvent(new CustomEvent("lydia-api-select", {detail:{id, article:details.get(id)}}));
     return true;
   }
   function setHash(id) {
@@ -55,8 +57,8 @@
       const family = group.querySelector("h3").textContent;
       let visible = 0;
       for (const row of group.querySelectorAll("[data-id]")) {
-        const haystack = normalize(family + " " + row.textContent + " " + row.dataset.id);
-        const match = (stage === "all" || row.dataset.stage === stage) && terms.every(term => haystack.includes(term));
+        const haystack = normalize(family + " " + row.textContent + " " + row.dataset.id + " " + (row.dataset.statusSearch ?? ""));
+        const match = (stage === "all" || row.dataset.stage === stage) && (!evidence || evidence.value === "all" || row.dataset.evidence === evidence.value) && terms.every(term => haystack.includes(term));
         row.hidden = !match;
         if (match) {
           visible++;
@@ -84,17 +86,21 @@
   }
   function browse(resetSearch = false) {
     manualSelection = false;
-    if (resetSearch) { stage = "all"; search.value = ""; }
+    if (resetSearch) { stage = "all"; search.value = ""; if (evidence) evidence.value = "all"; }
     updateList();
   }
   function navigateHash() {
     let raw = location.hash.slice(1);
     try { raw = decodeURIComponent(raw); } catch { return; }
     if (raw === "operations" || raw.startsWith("module-")) { browse(true); return; }
+    if (raw === "beta") {
+      browse(true); stage = "beta"; updateList();
+      directory.scrollIntoView({block:"start"}); return;
+    }
     const id = Object.prototype.hasOwnProperty.call(legacyAnchors, raw) ? legacyAnchors[raw] : raw;
     if (!details.has(id)) { browse(); return; }
     manualSelection = true;
-    stage = "all"; search.value = ""; updateList(false);
+    stage = "all"; search.value = ""; if (evidence) evidence.value = "all"; updateList(false);
     showDetail(id);
     if (compact.matches) pane.scrollIntoView({block:"start"});
   }
@@ -104,6 +110,7 @@
     updateList();
   });
   search.addEventListener("input", () => { manualSelection = false; updateList(); });
+  evidence?.addEventListener("change", () => { manualSelection = false; updateList(); });
   document.getElementById("api-reset").addEventListener("click", () => { browse(true); search.focus(); });
   directory.addEventListener("click", ev => {
     const link = ev.target.closest("[data-operation]");
