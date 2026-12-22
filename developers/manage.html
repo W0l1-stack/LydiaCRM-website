@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Manage API Keys &amp; Webhooks · LydiaCRM Developers</title><link rel="stylesheet" href="developers.css"><link rel="stylesheet" href="manage.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="../index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="140"></a><a class="header-current" href="index.html">Developers</a><a class="help" href="../docs.html">Help Centre</a></header><div class="layout"><nav aria-label="Developer documentation"><a href="index.html">Overview</a><a href="quickstart.html">API quickstart</a><a href="api-reference.html">API reference</a><a href="beta.html">Beta preview</a><a href="incoming-webhooks.html">Incoming webhooks</a><a href="outgoing-webhooks.html">Outgoing webhooks</a><a href="manage.html" aria-current="page">Manage API Keys &amp; Webhooks</a></nav><main id="main">
+<p class="eyebrow">SIGNED-IN CONSOLE</p>
+<h1>Manage API Keys &amp; Webhooks</h1>
+<p class="lead">Create, rotate and revoke API keys, and set up and monitor webhooks for one LydiaCRM workspace. Sign in with that workspace's owner or admin account.</p>
+
+<section id="signin" aria-labelledby="signin-title" class="panel">
+  <h2 id="signin-title">Sign in</h2>
+  <form id="signin-form" autocomplete="on">
+    <fieldset class="env"><legend>Workspace</legend>
+      <label><input type="radio" name="env" value="production" checked> Your LydiaCRM workspace</label>
+      <label><input type="radio" name="env" value="sandbox"> Beta sandbox (synthetic data, separate account)</label>
+    </fieldset>
+    <label>Email <input name="email" type="email" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Sign in</button>
+  </form>
+  <form id="mfa-form" hidden>
+    <label>Code from your authenticator app <input name="code" inputmode="numeric" autocomplete="one-time-code" required></label>
+    <button type="submit">Continue</button>
+  </form>
+  <p class="note">Your sign-in stays in this browser tab only and ends when you close it or sign out. Keys are shown once and are never put in a link or this page's address.</p>
+  <p id="signin-status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="console" hidden aria-label="Workspace console">
+  <div class="whoami"><span id="who"></span> <button type="button" id="signout" class="quiet">Sign out</button></div>
+  <div class="tabs" role="tablist" aria-label="Console sections">
+    <button role="tab" type="button" aria-selected="true" aria-controls="tab-keys" id="t-keys">API keys</button>
+    <button role="tab" type="button" aria-selected="false" aria-controls="tab-incoming" id="t-incoming">Incoming webhooks</button>
+    <button role="tab" type="button" aria-selected="false" aria-controls="tab-outgoing" id="t-outgoing">Outgoing webhooks</button>
+  </div>
+
+  <div role="tabpanel" id="tab-keys" aria-labelledby="t-keys">
+    <form id="key-form" class="panel">
+      <h2>Create an API key</h2>
+      <fieldset class="kind" id="kind-field"><legend>Key type</legend>
+        <label><input type="radio" name="kind" value="standard" checked> Quick Start key (live workspace, stable operations)</label>
+        <label id="beta-kind"><input type="radio" name="kind" value="beta"> Beta sandbox key (sandbox only, expires within 7 days)</label>
+      </fieldset>
+      <label>Name <input name="name" maxlength="80" required placeholder="e.g. Make scenario: new leads"></label>
+      <fieldset id="standard-scopes"><legend>Permissions</legend>
+        <label><input type="checkbox" name="scope" value="contacts:read" checked> Read contacts</label>
+        <label><input type="checkbox" name="scope" value="contacts:write"> Create contacts</label>
+        <label><input type="checkbox" name="scope" value="ai-work:read"> Read open AI Work</label>
+      </fieldset>
+      <div id="beta-fields" hidden>
+        <p class="notice" id="beta-enroll-note"></p>
+        <label>Expires after (hours, 1–168) <input name="hours" type="number" min="1" max="168" value="24"></label>
+        <fieldset id="beta-branches"><legend>Branches this key may reach</legend></fieldset>
+        <fieldset id="beta-ops"><legend>Beta operations</legend><p><button type="button" class="quiet" id="ops-all">Select all</button> <button type="button" class="quiet" id="ops-none">Clear</button></p></fieldset>
+      </div>
+      <button type="submit">Create key</button>
+    </form>
+    <div id="secret" class="panel secret" hidden aria-live="polite">
+      <h2>Copy this key now</h2>
+      <p>It won't be shown again. Store it in your tool's credential store, for example a Make keychain or an n8n credential.</p>
+      <code id="secret-value"></code> <button type="button" id="copy-secret">Copy</button> <button type="button" class="quiet" id="hide-secret">I've stored it</button>
+    </div>
+    <section class="panel" id="beta-enrollment" hidden>
+      <h2>Beta opt-in for this sandbox workspace</h2>
+      <p>Beta keys work only while this workspace is opted in. Opting out stops every Beta key on its next request; opting in again starts fresh and does not bring old keys back.</p>
+      <div id="enroll-branches"></div>
+      <button type="button" id="enroll-on">Opt in with the selected branches</button> <button type="button" class="quiet" id="enroll-off">Opt out</button>
+    </section>
+    <h2>Keys</h2>
+    <div class="scroll"><table id="keys-table"><caption>Keys for this workspace. Revoking stops a key at once.</caption><thead><tr><th>Name</th><th>Type</th><th>Starts with</th><th>Access</th><th>Last used</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table></div>
+    <details id="beta-events" hidden><summary>Recent Beta decisions</summary><div class="scroll"><table><thead><tr><th>When</th><th>Operation</th><th>Outcome</th><th>Reason</th><th>Request ID</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+
+  <div role="tabpanel" id="tab-incoming" aria-labelledby="t-incoming" hidden>
+    <form id="hook-form" class="panel"><h2>Create an incoming webhook</h2><label>Name <input name="name" maxlength="80" placeholder="e.g. Website contact form"></label><button type="submit">Create webhook</button></form>
+    <div class="scroll"><table id="hooks-table"><caption>Anything that posts to an address can create or update contacts and start “Webhook received” automations.</caption><thead><tr><th>Name</th><th>Address</th><th>Received</th><th>Last received</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table></div>
+    <section class="panel" id="deliveries" hidden><h2 id="deliveries-title">Delivery history</h2><div class="scroll"><table><thead><tr><th>Received</th><th>Size</th><th>Retry key</th><th>Matched a contact</th></tr></thead><tbody></tbody></table></div></section>
+  </div>
+
+  <div role="tabpanel" id="tab-outgoing" aria-labelledby="t-outgoing" hidden>
+    <section class="panel"><h2>Endpoint</h2><p id="out-status">Loading…</p>
+      <form id="out-form"><label>Tool <select name="provider"><option value="n8n_webhook">n8n</option><option value="make_webhook">Make</option><option value="custom_webhook">Other</option></select></label><label>Endpoint URL <input name="url" type="url" required placeholder="https://"></label><label>Signing secret (optional) <input name="signing_secret" type="password" autocomplete="off"></label><button type="submit">Connect endpoint</button> <button type="button" class="quiet" id="out-disconnect">Disconnect</button></form>
+      <p class="note">LydiaCRM posts to this endpoint when an automation reaches a “Send webhook” step. Add a signing secret so your endpoint can check each request came from LydiaCRM.</p>
+    </section>
+    <h2>Delivery history</h2>
+    <div class="scroll"><table id="out-table"><caption>Newest “Send webhook” steps in this workspace's automations.</caption><thead><tr><th>When</th><th>Outcome</th><th>Automation</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <p id="console-status" role="status" aria-live="polite"></p>
+</section>
+</main></div><footer>© LydiaCRM · <a href="../security.html">Security</a> · <a href="../privacy.html">Privacy</a></footer>
+<script src="manage.js"></script></body></html>

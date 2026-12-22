@@ -1,0 +1,23 @@
+.panel{margin:1rem 0 1.5rem;padding:clamp(1rem,3vw,1.4rem);border:1px solid #dbe5f5;border-radius:.75rem;background:#fff}
+.panel h2{margin-top:0}
+form label{display:grid;gap:.25rem;margin:.6rem 0;font-weight:650}
+form fieldset label,.family label{display:flex;gap:.45rem;align-items:baseline;font-weight:500;margin:.25rem 0}
+fieldset{border:1px solid #dbe5f5;border-radius:.5rem;margin:.75rem 0;padding:.5rem .9rem}
+legend{font-weight:720;padding:0 .3rem}
+input[type=email],input[type=password],input[type=url],input[type=number],input:not([type]),select{font:inherit;padding:.5rem .6rem;border:1px solid #b9c8e3;border-radius:.4rem;max-width:32rem}
+button{font:inherit;font-weight:650;padding:.5rem .9rem;border-radius:.45rem;border:1px solid #194cba;background:#194cba;color:#fff;cursor:pointer;margin:.25rem .3rem .25rem 0}
+button.quiet{background:#fff;color:#194cba}
+button.danger{background:#fff;color:#a32020;border-color:#a32020}
+button:focus-visible{outline:3px solid #194cba;outline-offset:3px}
+.note{color:#465d84;font-size:.9rem}
+.bad{color:#a32020}
+.whoami{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.8rem;color:#3d5273}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;border-bottom:1px solid #dbe5f5;margin-bottom:1rem}
+.tabs button{background:none;color:#1746a6;border:none;border-bottom:3px solid transparent;border-radius:0;margin:0}
+.tabs button[aria-selected=true]{border-bottom-color:#194cba;color:#153e91}
+.secret{border-color:#2a5bb8;background:#f3f7ff}
+.secret code{display:block;margin:.6rem 0;padding:.6rem;background:#102647;color:#f0f5ff;border-radius:.4rem;overflow-wrap:anywhere}
+.family{border:none;padding:.2rem 0}
+.family legend{font-size:.95rem;color:#465d84}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+td button{padding:.3rem .6rem;font-size:.88rem}
