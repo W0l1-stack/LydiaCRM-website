@@ -1,35 +1,30 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Try all 64 LydiaCRM Beta API operations in a public, offline simulator. Find test evidence and send product feedback."><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'"><title>Beta preview · LydiaCRM Developers</title><link rel="stylesheet" href="developers.css"><link rel="stylesheet" href="api-beta-landing.css"><script defer src="api-beta-feedback.js"></script></head>
-<body class="beta-landing"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="../index.html"><img src="../brand/lydia-wordmark-blue.png" width="130" alt="LydiaCRM"></a><a class="header-current" href="index.html">Developers</a><a class="help" href="../docs.html">Help Centre</a></header>
-<div class="beta-landing-grid"><nav aria-label="Developer documentation"><a href="index.html">Overview</a><a href="quickstart.html">API quickstart</a><a href="api-reference.html">API reference</a><a href="beta.html" aria-current="page">Beta preview</a><a href="incoming-webhooks.html">Incoming webhooks</a><a href="outgoing-webhooks.html">Outgoing webhooks</a><a href="manage.html">Manage API Keys &amp; Webhooks</a></nav>
-<main id="main" tabindex="-1">
-<section class="beta-hero" aria-labelledby="beta-title">
-  <p class="beta-lid">LYDIACRM API / PUBLIC PREVIEW</p>
-  <h1 id="beta-title">Explore the Beta API.</h1>
-  <p>Review the 64 scoped operations tested in an isolated hosted sandbox. Walk through a request offline, inspect a permission denial, or see what happens when a fixture is missing.</p>
-  <div class="beta-hero-actions"><a class="beta-cta" href="api-reference.html#beta">Try all 64 simulations</a><a class="beta-secondary" href="#feedback">Give feedback</a></div>
-  <div class="beta-hero-status"><b>Offline preview</b><span>No API key needed. No requests sent.</span></div>
-</section>
-<section class="beta-access" aria-labelledby="access-title">
-  <div><h2 id="access-title">What’s available now</h2><p><b>Public:</b> the offline Beta simulator and catalog. <b>Not open:</b> customer Beta API access; the production gate remains disabled. Workspace keys still support the four <a href="quickstart.html">Quickstart operations</a> only. This site is not a live Beta workspace.</p></div>
-</section>
-<section class="beta-section" aria-labelledby="starter-title"><h2 id="starter-title">Start with a scenario</h2><p>Each operation has three scenarios. These take you directly to different parts of the catalog.</p>
-  <div class="beta-starters">
-    <a href="api-reference.html#get-pipelines"><span>READ</span><b>List pipelines</b><span>Walk through an observed-success example.</span></a>
-    <a href="api-reference.html#post-quotes"><span>DRAFT</span><b>Create a quote draft</b><span>Inspect an example body based on fictional test data. Nothing is created or sent.</span></a>
-    <a href="api-reference.html#get-visits-due"><span>ACCESS</span><b>Check due visits</b><span>Read the scoped operation and simulate an authorization denial.</span></a>
-  </div>
-</section>
-<section class="beta-section beta-evidence-summary" aria-labelledby="evidence-title"><div class="beta-section-head"><div><h2 id="evidence-title">Hosted sandbox verification</h2><p>24 December 2026 · real API requests with isolated synthetic data. This is separate from the offline simulator.</p></div></div><dl class="beta-stats"><div><dt>Beta operations passed</dt><dd>62</dd></div><div><dt>Intended human-action refusals</dt><dd>2</dd></div><div><dt>Failed or blocked</dt><dd>0</dd></div></dl><dl class="beta-stats"><div><dt>Quick Start passed</dt><dd>4 / 4</dd></div><div><dt>Auth and lifecycle passed</dt><dd>22 / 22</dd></div><div><dt>Signed receiver</dt><dd>Passed</dd></div></dl><p>A team member must complete a visit or edit visit notes; API-key access was correctly refused for those two operations. An unauthenticated n8n request reached the protected sandbox edge and returned 401. The complete authenticated 68-operation run through external n8n or Make remains pending. No live Beta access was enabled.</p><p><a href="api-reference.html#beta">Inspect all scoped operations and their offline examples →</a></p></section>
-<section class="beta-section beta-feedback" id="feedback" aria-labelledby="feedback-title">
-  <h2 id="feedback-title">Tell us what happened</h2>
-  <p>Sign in to LydiaCRM and choose <strong>Feedback</strong> in the app’s top bar. On mobile, look for the speech bubble with a plus sign. Choose <strong>Bug</strong>, <strong>Idea</strong>, or <strong>Other</strong>, paste the notes below, and choose <strong>Send feedback</strong>. The preview page does not collect or submit your notes.</p>
-  <div class="beta-template"><pre id="beta-feedback-template" tabindex="0">Beta operation (method and path):
-Scenario:
+<!-- Built by tools/build.cjs. Edit tools/pages.cjs or tools/contracts.cjs, then build again. -->
+<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="description" content="What the 64 Beta calls do, how they were tested and how to send feedback."><title>Beta · LydiaCRM Developers</title><link rel="stylesheet" href="portal.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><button type="button" class="btn quiet icon-btn menu" aria-expanded="false" aria-controls="side" hidden>Menu</button><a class="brand" href="../index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="112"></a><a class="area" href="index.html">Developers</a><span class="grow"></span><button type="button" class="btn quiet small" data-find hidden>Search</button><a class="help" href="../docs.html">Help Centre</a></header>
+<div class="shell"><div class="side" id="side"><h2>Developers</h2><nav aria-label="Developer documentation"><a href="index.html">Home</a><a href="quickstart.html">Quick Start</a><a href="api-reference.html">API Reference</a><a href="beta.html" aria-current="page">Beta</a><a href="incoming-webhooks.html">Incoming Webhooks</a><a href="outgoing-webhooks.html">Outgoing Webhooks</a><a href="manage.html">Manage</a></nav></div>
+<main class="content prose-page" id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Developers</a></li><li aria-current="page">Beta</li></ol></nav><h1>Beta API</h1><p class="lead">64 calls for deals, tasks, requests, jobs, quotes, invoices and automations. Read about them and simulate them here before they open.</p>
+<dl class="about"><div><dt>Purpose</dt><dd>To show what is coming, so that you can plan for it and tell us what is missing.</dd></div><div><dt>Use it when</dt><dd>The four Quick Start calls are not enough, and you need deals, tasks, jobs or invoices.</dd></div><div><dt>How it works</dt><dd>Open a call and simulate it. You see the real fields and a recorded answer, and nothing is sent.</dd></div></dl>
+<div class="note warn"><p><b>Beta is not open to customers yet.</b> These calls are switched off in live workspaces, and a Quick Start key never reaches them. They run only in a separate sandbox with fake data.</p></div>
+<div class="actions"><a class="btn" href="api-reference.html#beta">Browse the 64 Beta calls</a><a class="btn quiet" href="#feedback">Give feedback</a></div>
+<h2 id="try">Three calls to start with</h2><ul class="cards three">
+<li><a class="card" href="api-reference.html#get-pipelines"><h3>List pipelines</h3><p>See your sales stages and their IDs, which the deal calls need.</p></a></li>
+<li><a class="card" href="api-reference.html#post-quotes"><h3>Create a quote</h3><p>Draft a priced quote from another system. It is not sent to the customer.</p></a></li>
+<li><a class="card" href="api-reference.html#get-visits-due"><h3>List repeat visits that could not be booked</h3><p>Find the visits in a series that clash and need a person.</p></a></li></ul>
+<p>On any call, choose <b>Try it</b>. It starts in Simulate, which sends nothing and shows the example answer.</p>
+<h2 id="keys">How Beta keys differ</h2><table><caption>Quick Start and Beta keys</caption><thead><tr><th scope="col"></th><th scope="col">Quick Start</th><th scope="col">Beta</th></tr></thead><tbody><tr><td data-label="">Starts with</td><td data-label="Quick Start"><code>lyd_</code></td><td data-label="Beta"><code>lydb_</code></td></tr><tr><td data-label="">Works in</td><td data-label="Quick Start">Live workspaces</td><td data-label="Beta">A sandbox only</td></tr><tr><td data-label="">Reaches</td><td data-label="Quick Start">The 4 Quick Start calls that you tick</td><td data-label="Beta">The exact Beta calls and branches that you tick</td></tr><tr><td data-label="">Lasts</td><td data-label="Quick Start">Until you revoke it</td><td data-label="Beta">1 hour to 7 days</td></tr><tr><td data-label="">Stops when</td><td data-label="Quick Start">You revoke it</td><td data-label="Beta">You revoke or rotate it, it expires, or the workspace opts out</td></tr></tbody></table>
+<h2 id="refusals">Two calls that refuse on purpose</h2><p><a href="api-reference.html#post-visits-id-complete">Complete a visit</a> and <a href="api-reference.html#put-visits-id-notes">Edit a visit's notes</a> always answer 403 to an API key. A visit is proof that work was done, so a signed-in team member records it. The reference still describes both calls, so that you can plan around them.</p>
+<h2 id="evidence">What has been tested</h2><table><caption>Test runs with fake data</caption><thead><tr><th scope="col">Where</th><th scope="col">Result</th></tr></thead><tbody><tr><td data-label="Where">Hosted sandbox, over its public address, 24 December 2026</td><td data-label="Result">62 of 64 Beta calls passed, and the other two refused as designed. All 4 Quick Start calls and all 22 key and sign-in checks passed. One signed webhook arrived.</td></tr><tr><td data-label="Where">Private sandbox, 24 December 2026</td><td data-label="Result">All 68 examples in the reference answered as written, and so did 263 checks of wrong or missing values.</td></tr><tr><td data-label="Where">n8n workflows for all calls</td><td data-label="Result">Not done yet. n8n reached the sandbox and was refused without a key, as it should be.</td></tr><tr><td data-label="Where">Try it from this website to the hosted sandbox</td><td data-label="Result">Not done yet. The sandbox does not accept requests from this site.</td></tr></tbody></table>
+<h2 id="feedback">Give feedback</h2><p>Sign in to LydiaCRM and choose <b>Feedback</b> in the top bar. On a phone, look for the speech bubble with a plus sign. Choose <b>Bug</b>, <b>Idea</b> or <b>Other</b>, paste the notes below and send them. Nothing on this page is sent for you.</p>
+<div class="codebox"><div class="codebar"><span class="name">Feedback notes</span><span class="said" role="status"></span><button type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Feedback notes"><code>Call (method and address):
+What I tried to do:
 What I expected:
-What I saw:
-Device or browser (optional):</pre><button id="beta-feedback-copy" type="button" hidden>Copy feedback template</button><span id="beta-feedback-state" role="status"></span></div>
-  <p class="beta-privacy-note">Don’t include API keys, passwords, customer records, or personal details.</p>
-  <a class="beta-secondary" href="https://lydiacrm.duckdns.org/">Open LydiaCRM to send feedback</a>
-</section>
-</main></div><footer>© LydiaCRM <a href="../security.html">Security</a> <a href="../privacy.html">Privacy</a></footer></body></html>
+What I saw (status and error code):
+Request ID and time:</code></pre></div>
+<p>Leave out keys, passwords and customer details.</p>
+</main></div>
+<footer class="foot">© LydiaCRM <a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../docs.html">Help Centre</a></footer>
+<dialog id="finder" aria-label="Search the Developers pages"><div class="finder"><label for="finder-input">Search guides and API calls</label><input id="finder-input" type="search" autocomplete="off" placeholder="For example: create a contact"><p role="status" class="muted"></p><ul></ul><form method="dialog"><button class="btn quiet small">Close</button></form></div></dialog>
+<script src="portal-index.js"></script><script src="portal.js"></script></body></html>

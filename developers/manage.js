@@ -37,8 +37,14 @@
     for (const c of children) node.append(c instanceof Node ? c : text(c));
     return node;
   }
+  // On a phone a row turns into a block, so each cell carries its column name.
+  function fillRows(selector, rows) {
+    const heads = $$(selector + ' thead th').map((h) => h.textContent);
+    rows.forEach((row) => [...row.children].forEach((cell, i) => { if (heads[i] && heads[i] !== 'Actions' && !cell.hasAttribute('colspan')) cell.setAttribute('data-label', heads[i]); }));
+    $(selector + ' tbody').replaceChildren(...rows);
+  }
   const when = (iso) => (iso ? new Date(iso).toLocaleString() : '—');
-  const readableError = (err) => err instanceof TypeError ? 'The Developer console cannot reach its API. Sign-in or management needs a trusted connection before it can work.' : err.message;
+  const readableError = (err) => err instanceof TypeError ? 'This page cannot reach LydiaCRM right now, so nothing was changed. See “If sign-in cannot connect” below.' : err.message;
   const say = (id, msg, bad = false) => { const n = $(id); n.textContent = msg; n.classList.toggle('bad', bad); };
 
   async function api(method, path, body, { auth = true } = {}) {
@@ -152,17 +158,33 @@
     $('#beta-kind').hidden = !state.env.beta;
     $('#beta-enrollment').hidden = !state.env.beta;
     $('#beta-events').hidden = !state.env.beta;
+    const wanted = tabs.find((t) => t.id === 't-' + location.hash.slice(1));
+    if (wanted) openTab(wanted);
     await Promise.all([loadKeys(), loadHooks(), loadOutgoing()]);
   }
 
-  // Tabs
-  $$('[role=tab]').forEach((tab) => tab.addEventListener('click', () => {
-    $$('[role=tab]').forEach((t) => {
+  // Tabs: one tab stop, arrow keys move, and #keys, #incoming or #outgoing in
+  // the address opens that tab after sign-in.
+  const tabs = $$('[role=tab]');
+  function openTab(tab, focus) {
+    tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
       $('#' + t.getAttribute('aria-controls')).hidden = !on;
     });
-  }));
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.tabIndex = i ? -1 : 0;
+    tab.addEventListener('click', () => openTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      openTab(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
 
   // ---------------------------------------------------------------- keys
   async function loadKeys() {
@@ -180,7 +202,7 @@
       }
     } catch (err) { if (stale(err)) return; say('#console-status', readableError(err), true); }
     const body = $('#keys-table tbody');
-    body.replaceChildren(...rows.map((k) => el('tr', {},
+    fillRows('#keys-table', rows.map((k) => el('tr', {},
       el('td', {}, k.name), el('td', {}, k.type), el('td', {}, el('code', {}, k.key_prefix + '…')), el('td', {}, k.access),
       el('td', {}, when(k.last_used_at)), el('td', {}, k.active ? 'Active' : k.revoked_at ? 'Revoked' : 'Inactive'),
       el('td', {},
@@ -259,7 +281,7 @@
   async function loadEvents() {
     try {
       const events = await api('GET', '/developer/beta/events');
-      $('#beta-events tbody').replaceChildren(...events.slice(0, 50).map((ev) => el('tr', {}, el('td', {}, when(ev.occurred_at)), el('td', {}, ev.operation_id || '—'), el('td', {}, ev.outcome), el('td', {}, ev.reason), el('td', {}, ev.request_id || ''))));
+      fillRows('#beta-events', events.slice(0, 50).map((ev) => el('tr', {}, el('td', {}, when(ev.occurred_at)), el('td', {}, ev.operation_id || '—'), el('td', {}, ev.outcome), el('td', {}, ev.reason), el('td', {}, ev.request_id || ''))));
     } catch { /* events are optional */ }
   }
 
@@ -268,8 +290,8 @@
     try {
       const hooks = await api('GET', '/webhooks/inbound');
       const origin = new URL(state.env.api).origin;
-      $('#hooks-table tbody').replaceChildren(...hooks.map((h) => el('tr', {},
-        el('td', {}, h.name), el('td', {}, el('code', {}, origin + h.url)), el('td', {}, h.received_count), el('td', {}, when(h.last_received_at)),
+      fillRows('#hooks-table', hooks.map((h) => el('tr', {},
+        el('td', {}, h.name), el('td', {}, el('code', {}, new URL(h.url, origin).href)), el('td', {}, h.received_count), el('td', {}, when(h.last_received_at)),
         el('td', {}, el('button', { type: 'button', class: 'quiet', onclick: () => loadDeliveries(h) }, 'History'), el('button', { type: 'button', class: 'danger', onclick: () => deleteHook(h) }, 'Delete')))));
       if (!hooks.length) $('#hooks-table tbody').append(el('tr', {}, el('td', { colspan: 5 }, 'No incoming webhooks yet.')));
     } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
@@ -288,7 +310,7 @@
     try {
       const list = await api('GET', `/webhooks/inbound/${h.id}/deliveries`);
       $('#deliveries-title').textContent = `Delivery history: ${h.name}`;
-      $('#deliveries tbody').replaceChildren(...list.map((d) => el('tr', {}, el('td', {}, when(d.received_at)), el('td', {}, `${d.payload_bytes} bytes`), el('td', {}, d.has_idempotency_key ? 'Yes' : 'No'), el('td', {}, d.contact_id ? 'Yes' : 'No'))));
+      fillRows('#deliveries', list.map((d) => el('tr', {}, el('td', {}, when(d.received_at)), el('td', {}, `${d.payload_bytes} bytes`), el('td', {}, d.has_idempotency_key ? 'Yes' : 'No'), el('td', {}, d.contact_id ? 'Yes' : 'No'))));
       if (!list.length) $('#deliveries tbody').append(el('tr', {}, el('td', { colspan: 4 }, 'Nothing received yet.')));
       $('#deliveries').hidden = false;
     } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
@@ -302,10 +324,12 @@
       $('#out-status').textContent = hook ? `Connected (${hook.provider.replace('_webhook', '')}${hook.from ? ', ' + hook.from : ''}).` : 'No endpoint connected.';
       $('#out-disconnect').hidden = !hook;
       const list = await api('GET', '/webhooks/outbound/deliveries');
-      $('#out-table tbody').replaceChildren(...list.map((d) => el('tr', {}, el('td', {}, when(d.occurred_at)), el('td', {}, d.status), el('td', {}, d.automation_name || '—'), el('td', {}, d.detail || ''))));
+      fillRows('#out-table', list.map((d) => el('tr', {}, el('td', {}, when(d.occurred_at)), el('td', {}, d.status), el('td', {}, d.automation_name || '—'), el('td', {}, d.detail || ''))));
       if (!list.length) $('#out-table tbody').append(el('tr', {}, el('td', { colspan: 4 }, 'No deliveries yet.')));
+      return true;
     } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
+  $('#out-refresh').addEventListener('click', async () => { say('#console-status', 'Refreshing…'); if (await loadOutgoing()) say('#console-status', 'Delivery history is up to date.'); });
   $('#out-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
@@ -315,7 +339,7 @@
     } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
   $('#out-disconnect').addEventListener('click', async () => {
-    if (!confirm('Disconnect the outgoing endpoint? “Send webhook” steps will stop delivering.')) return;
+    if (!confirm('Disconnect the outgoing endpoint? “Connected-app request” steps will stop delivering.')) return;
     try { await api('DELETE', '/integrations/connections/automation_webhook'); loadOutgoing(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });

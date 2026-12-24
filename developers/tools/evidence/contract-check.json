@@ -1,0 +1,2438 @@
+{
+ "summary": {
+  "target": "a private local sandbox built from the CRM main branch, with fake data",
+  "recorded_at": "2026-12-24T09:36:13.515Z",
+  "examples_as_documented": 68,
+  "operations": 68,
+  "validation_checks": 234,
+  "rule_checks": 29,
+  "differences": 0
+ },
+ "operations": [
+  {
+   "id": "post-contacts",
+   "status": 201,
+   "ms": 87
+  },
+  {
+   "id": "get-contacts",
+   "status": 200,
+   "ms": 8
+  },
+  {
+   "id": "get-contacts-id",
+   "status": 200,
+   "ms": 4
+  },
+  {
+   "id": "put-contacts-id",
+   "status": 200,
+   "ms": 9
+  },
+  {
+   "id": "get-contacts-id-timeline",
+   "status": 200,
+   "ms": 10
+  },
+  {
+   "id": "post-properties",
+   "status": 201,
+   "ms": 8
+  },
+  {
+   "id": "get-properties",
+   "status": 200,
+   "ms": 5
+  },
+  {
+   "id": "put-properties-id",
+   "status": 200,
+   "ms": 11
+  },
+  {
+   "id": "get-tags",
+   "status": 200,
+   "ms": 7
+  },
+  {
+   "id": "post-pipelines",
+   "status": 201,
+   "ms": 6
+  },
+  {
+   "id": "get-pipelines",
+   "status": 200,
+   "ms": 4
+  },
+  {
+   "id": "get-pipelines-id",
+   "status": 200,
+   "ms": 3
+  },
+  {
+   "id": "post-deals",
+   "status": 201,
+   "ms": 5
+  },
+  {
+   "id": "get-deals",
+   "status": 200,
+   "ms": 4
+  },
+  {
+   "id": "get-deals-id",
+   "status": 200,
+   "ms": 4
+  },
+  {
+   "id": "put-deals-id",
+   "status": 200,
+   "ms": 6
+  },
+  {
+   "id": "put-pipelines-id",
+   "status": 200,
+   "ms": 4
+  },
+  {
+   "id": "post-tasks",
+   "status": 201,
+   "ms": 9
+  },
+  {
+   "id": "get-tasks",
+   "status": 200,
+   "ms": 7
+  },
+  {
+   "id": "get-tasks-id",
+   "status": 200,
+   "ms": 6
+  },
+  {
+   "id": "put-tasks-id",
+   "status": 200,
+   "ms": 14
+  },
+  {
+   "id": "put-tasks-id-assignee",
+   "status": 200,
+   "ms": 14
+  },
+  {
+   "id": "post-tasks-id-dependencies",
+   "status": 201,
+   "ms": 12
+  },
+  {
+   "id": "get-tasks-id-dependencies",
+   "status": 200,
+   "ms": 7
+  },
+  {
+   "id": "put-tasks-id-status",
+   "status": 200,
+   "ms": 12
+  },
+  {
+   "id": "get-action-center",
+   "status": 200,
+   "ms": 14
+  },
+  {
+   "id": "get-ai-work",
+   "status": 200,
+   "ms": 14
+  },
+  {
+   "id": "get-ai-work-history",
+   "status": 200,
+   "ms": 7
+  },
+  {
+   "id": "get-ai-work-id",
+   "status": 200,
+   "ms": 7
+  },
+  {
+   "id": "post-forms-id-submissions-submission-request",
+   "status": 201,
+   "ms": 9
+  },
+  {
+   "id": "get-service-requests",
+   "status": 200,
+   "ms": 4
+  },
+  {
+   "id": "get-service-requests-id",
+   "status": 200,
+   "ms": 6
+  },
+  {
+   "id": "put-service-requests-id",
+   "status": 200,
+   "ms": 6
+  },
+  {
+   "id": "post-tickets",
+   "status": 201,
+   "ms": 10
+  },
+  {
+   "id": "get-tickets",
+   "status": 200,
+   "ms": 4
+  },
+  {
+   "id": "get-tickets-id",
+   "status": 200,
+   "ms": 13
+  },
+  {
+   "id": "patch-tickets-id",
+   "status": 200,
+   "ms": 11
+  },
+  {
+   "id": "get-forms",
+   "status": 200,
+   "ms": 3
+  },
+  {
+   "id": "get-forms-id",
+   "status": 200,
+   "ms": 3
+  },
+  {
+   "id": "get-forms-id-submissions",
+   "status": 200,
+   "ms": 4
+  },
+  {
+   "id": "get-appointment-types",
+   "status": 200,
+   "ms": 3
+  },
+  {
+   "id": "get-appointments",
+   "status": 200,
+   "ms": 5
+  },
+  {
+   "id": "post-jobs",
+   "status": 201,
+   "ms": 13
+  },
+  {
+   "id": "get-jobs",
+   "status": 200,
+   "ms": 8
+  },
+  {
+   "id": "get-jobs-id",
+   "status": 200,
+   "ms": 6
+  },
+  {
+   "id": "put-jobs-id",
+   "status": 200,
+   "ms": 7
+  },
+  {
+   "id": "get-jobs-id-dispatch-eligibility",
+   "status": 200,
+   "ms": 5
+  },
+  {
+   "id": "post-jobs-id-visits",
+   "status": 200,
+   "ms": 11
+  },
+  {
+   "id": "get-visits-unassigned",
+   "status": 200,
+   "ms": 4
+  },
+  {
+   "id": "get-visits-due",
+   "status": 200,
+   "ms": 5
+  },
+  {
+   "id": "put-visits-id",
+   "status": 200,
+   "ms": 14
+  },
+  {
+   "id": "post-visits-id-complete",
+   "status": 403,
+   "ms": 7
+  },
+  {
+   "id": "put-visits-id-notes",
+   "status": 403,
+   "ms": 4
+  },
+  {
+   "id": "post-quotes",
+   "status": 201,
+   "ms": 13
+  },
+  {
+   "id": "get-quotes",
+   "status": 200,
+   "ms": 8
+  },
+  {
+   "id": "get-quotes-id",
+   "status": 200,
+   "ms": 8
+  },
+  {
+   "id": "put-quotes-id",
+   "status": 200,
+   "ms": 14
+  },
+  {
+   "id": "get-quotes-id-acceptance-evidence",
+   "status": 404,
+   "ms": 3
+  },
+  {
+   "id": "post-invoices",
+   "status": 201,
+   "ms": 10
+  },
+  {
+   "id": "get-invoices",
+   "status": 200,
+   "ms": 5
+  },
+  {
+   "id": "get-invoices-id",
+   "status": 200,
+   "ms": 5
+  },
+  {
+   "id": "put-invoices-id",
+   "status": 200,
+   "ms": 9
+  },
+  {
+   "id": "get-jobs-ready-to-invoice",
+   "status": 200,
+   "ms": 15
+  },
+  {
+   "id": "post-jobs-ready-to-invoice-generate",
+   "status": 200,
+   "ms": 32
+  },
+  {
+   "id": "get-automations",
+   "status": 200,
+   "ms": 4
+  },
+  {
+   "id": "get-automations-id",
+   "status": 200,
+   "ms": 4
+  },
+  {
+   "id": "get-automations-id-runs",
+   "status": 200,
+   "ms": 7
+  },
+  {
+   "id": "get-automations-runs-run-id",
+   "status": 200,
+   "ms": 8
+  }
+ ],
+ "errors": {
+  "get-contacts": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "directory filter too long",
+    "causes": [
+     "query search too long",
+     "query tag too long",
+     "query source too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid sort",
+    "causes": [
+     "query sort=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid lifecycle filter",
+    "causes": [
+     "query lifecycle=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid opt-out filter",
+    "causes": [
+     "query consent=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid owner",
+    "causes": [
+     "query owner=not-a-uuid"
+    ]
+   }
+  ],
+  "post-contacts": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "name is required",
+    "causes": [
+     "body without name"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "website must be a web address of at most 255 characters",
+    "causes": [
+     "body website too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "external_source and external_ref go together",
+    "causes": [
+     "body external_source too long",
+     "body external_ref too long"
+    ]
+   }
+  ],
+  "get-contacts-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "contact not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid contact id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "put-contacts-id": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "name is required",
+    "causes": [
+     "body without name"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "website must be a web address of at most 255 characters",
+    "causes": [
+     "body website too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "external_source and external_ref go together",
+    "causes": [
+     "body external_source too long",
+     "body external_ref too long"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "contact not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid contact id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-contacts-id-timeline": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "contact not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid contact id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-properties": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "contact_id must be a UUID",
+    "causes": [
+     "query contact_id=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "organization_id must be a UUID",
+    "causes": [
+     "query organization_id=not-a-uuid"
+    ]
+   }
+  ],
+  "post-properties": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "label is required",
+    "causes": [
+     "body without label"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "label must be at most 80 characters",
+    "causes": [
+     "body label too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "address line 1 is required",
+    "causes": [
+     "body without line1"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "address line 1 must be at most 200 characters",
+    "causes": [
+     "body line1 too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "address line 2 must be at most 200 characters",
+    "causes": [
+     "body line2 too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "city must be at most 100 characters",
+    "causes": [
+     "body city too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "region must be at most 100 characters",
+    "causes": [
+     "body region too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "postal code must be at most 20 characters",
+    "causes": [
+     "body postal_code too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "timezone must be at most 64 characters",
+    "causes": [
+     "body timezone too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "access notes must be at most 1000 characters",
+    "causes": [
+     "body access_notes too long"
+    ]
+   }
+  ],
+  "put-properties-id": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "label is required",
+    "causes": [
+     "body without label"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "label must be at most 80 characters",
+    "causes": [
+     "body label too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "address line 1 is required",
+    "causes": [
+     "body without line1"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "address line 1 must be at most 200 characters",
+    "causes": [
+     "body line1 too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "address line 2 must be at most 200 characters",
+    "causes": [
+     "body line2 too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "city must be at most 100 characters",
+    "causes": [
+     "body city too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "region must be at most 100 characters",
+    "causes": [
+     "body region too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "postal code must be at most 20 characters",
+    "causes": [
+     "body postal_code too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "timezone must be at most 64 characters",
+    "causes": [
+     "body timezone too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "access notes must be at most 1000 characters",
+    "causes": [
+     "body access_notes too long"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "property not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-tags": [],
+  "get-pipelines": [],
+  "post-pipelines": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "name is required",
+    "causes": [
+     "body without name"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "at least one stage is required",
+    "causes": [
+     "body without stages"
+    ]
+   }
+  ],
+  "get-pipelines-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "pipeline not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid pipeline id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "put-pipelines-id": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "name is required",
+    "causes": [
+     "body without name"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "at least one stage is required",
+    "causes": [
+     "body without stages"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "pipeline not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid pipeline id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-deals": [
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "deal search and stage may contain up to 200 bytes",
+    "causes": [
+     "query search too long",
+     "query stage_id too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid pipeline_id",
+    "causes": [
+     "query pipeline_id=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid assigned_to",
+    "causes": [
+     "query assigned_to=not-a-uuid"
+    ]
+   }
+  ],
+  "post-deals": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "name is required",
+    "causes": [
+     "body without name"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "pipeline_id is required",
+    "causes": [
+     "body without pipeline_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "contact_id is required",
+    "causes": [
+     "body without contact_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "stage_id is required",
+    "causes": [
+     "body without stage_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "probability must be between 0 and 100",
+    "causes": [
+     "body probability=101"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid JSON body",
+    "causes": [
+     "body close_date not a time"
+    ]
+   }
+  ],
+  "get-deals-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "deal not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid deal id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "put-deals-id": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "name is required",
+    "causes": [
+     "body without name"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "pipeline_id is required",
+    "causes": [
+     "body without pipeline_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "contact_id is required",
+    "causes": [
+     "body without contact_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "stage_id is required",
+    "causes": [
+     "body without stage_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "probability must be between 0 and 100",
+    "causes": [
+     "body probability=101"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid JSON body",
+    "causes": [
+     "body close_date not a time"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "deal not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid deal id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-tasks": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid task view",
+    "causes": [
+     "query view=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "task search is too long",
+    "causes": [
+     "query search too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "unknown status \"not_a_value\"",
+    "causes": [
+     "query status=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "unknown priority \"not_a_value\"",
+    "causes": [
+     "query priority=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "unknown source \"not_a_value\"",
+    "causes": [
+     "query source=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "unknown type \"not_a_value\"",
+    "causes": [
+     "query type=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "limit must be between 1 and 500",
+    "causes": [
+     "query limit=501"
+    ]
+   }
+  ],
+  "post-tasks": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "title is required",
+    "causes": [
+     "body without title"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "unknown status \"not_a_value\"",
+    "causes": [
+     "body status=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "unknown priority \"not_a_value\"",
+    "causes": [
+     "body priority=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid JSON body",
+    "causes": [
+     "body due_at not a time"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "unsupported related object type \"not_a_value\"",
+    "causes": [
+     "body related_object_type=not_a_value"
+    ]
+   }
+  ],
+  "get-tasks-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "task not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid task id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "put-tasks-id": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "title is required",
+    "causes": [
+     "body without title"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "unknown priority \"not_a_value\"",
+    "causes": [
+     "body priority=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid JSON body",
+    "causes": [
+     "body due_at not a time"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "related object needs both a type and an id",
+    "causes": [
+     "body related_object_type=not_a_value"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "task not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid task id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "put-tasks-id-status": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "unknown status \"\"",
+    "causes": [
+     "body without status"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "unknown status \"not_a_value\"",
+    "causes": [
+     "body status=not_a_value"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "task not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid task id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "put-tasks-id-assignee": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "task not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid task id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-tasks-id-dependencies": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "task not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid task id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "post-tasks-id-dependencies": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "task not found",
+    "causes": [
+     "body without depends_on_task_id",
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid task id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-action-center": [],
+  "get-ai-work": [],
+  "get-ai-work-history": [],
+  "get-ai-work-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "That suggestion could not be found.",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "That link is not valid.",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-service-requests": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "unknown status",
+    "causes": [
+     "query status=not_a_value"
+    ]
+   }
+  ],
+  "get-service-requests-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "unknown record"
+    ]
+   }
+  ],
+  "put-service-requests-id": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "status must be new, quoted, scheduled, declined or closed",
+    "causes": [
+     "body without status",
+     "body status=not_a_value"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid request",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-tickets": [
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "status must be open, pending, resolved, closed or all",
+    "causes": [
+     "query status=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid priority",
+    "causes": [
+     "query priority=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid sort",
+    "causes": [
+     "query sort=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "search is too long",
+    "causes": [
+     "query search too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid contact_id",
+    "causes": [
+     "query contact_id=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid conversation_id",
+    "causes": [
+     "query conversation_id=not-a-uuid"
+    ]
+   }
+  ],
+  "post-tickets": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "choose a contact",
+    "causes": [
+     "body without contact_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "give the ticket a subject of up to 200 characters",
+    "causes": [
+     "body without subject",
+     "body subject too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "priority must be urgent, high, normal or low",
+    "causes": [
+     "body priority=not_a_value"
+    ]
+   }
+  ],
+  "get-tickets-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "ticket not found",
+    "causes": [
+     "unknown record",
+     "malformed ID"
+    ]
+   }
+  ],
+  "patch-tickets-id": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "status must be open, pending, resolved or closed",
+    "causes": [
+     "body status=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "priority must be urgent, high, normal or low",
+    "causes": [
+     "body priority=not_a_value"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "ticket not found",
+    "causes": [
+     "unknown record",
+     "malformed ID"
+    ]
+   }
+  ],
+  "post-forms-id-submissions-submission-request": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "enter a description with 3 to 4,000 characters",
+    "causes": [
+     "body without description",
+     "body description too long"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "submission or its contact not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid form or submission",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-forms": [],
+  "get-forms-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "form not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid form id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-forms-id-submissions": [
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid submission id",
+    "causes": [
+     "query submission_id=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "search is too long",
+    "causes": [
+     "query search too long"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "form not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid form id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-appointment-types": [],
+  "get-appointments": [],
+  "get-jobs": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "status must be unscheduled, scheduled, in_progress, to_invoice, on_hold, completed or cancelled",
+    "causes": [
+     "query status=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid lifecycle",
+    "causes": [
+     "query lifecycle=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "job_type must be one_time, recurring or unclassified",
+    "causes": [
+     "query job_type=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid contract filter",
+    "causes": [
+     "query contract_state=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "search is at most 100 characters",
+    "causes": [
+     "query search too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "contact_id must be a UUID",
+    "causes": [
+     "query contact_id=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "assigned_to must be a UUID",
+    "causes": [
+     "query assigned_to=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "property_id must be a UUID",
+    "causes": [
+     "query property_id=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid job sort",
+    "causes": [
+     "query sort=not_a_value"
+    ]
+   }
+  ],
+  "post-jobs": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "contact not found",
+    "causes": [
+     "body without contact_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "title is required",
+    "causes": [
+     "body without title"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "title must be at most 200 characters",
+    "causes": [
+     "body title too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "choose a supported ISO 4217 currency",
+    "causes": [
+     "body without currency"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "add between 1 and 100 line items",
+    "causes": [
+     "body without line_items"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "instructions must be at most 4000 characters",
+    "causes": [
+     "body instructions too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "job_type must be one_time, recurring or unclassified",
+    "causes": [
+     "body job_type=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "external source must be at most 60 characters",
+    "causes": [
+     "body external_source too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "external reference must be at most 120 characters",
+    "causes": [
+     "body external_ref too long"
+    ]
+   }
+  ],
+  "get-jobs-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "job not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "put-jobs-id": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "title is required",
+    "causes": [
+     "body without title"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "title must be at most 200 characters",
+    "causes": [
+     "body title too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "instructions must be at most 4000 characters",
+    "causes": [
+     "body instructions too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "job_type must be one_time, recurring or unclassified",
+    "causes": [
+     "body job_type=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "external source must be at most 60 characters",
+    "causes": [
+     "body external_source too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "external reference must be at most 120 characters",
+    "causes": [
+     "body external_ref too long"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "job not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-jobs-id-dispatch-eligibility": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "job not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "post-jobs-id-visits": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "a visit needs a start and an end",
+    "causes": [
+     "body without starts_at",
+     "body without ends_at"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid JSON body",
+    "causes": [
+     "body starts_at not a time",
+     "body ends_at not a time"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "visit instructions must be at most 2000 characters",
+    "causes": [
+     "body visit_instructions too long"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "job not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-visits-unassigned": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "days must be an integer between 1 and 42",
+    "causes": [
+     "query days=43"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "branch_id must be a UUID",
+    "causes": [
+     "query branch_id=not-a-uuid"
+    ]
+   }
+  ],
+  "get-visits-due": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "days must be between 1 and 42",
+    "causes": [
+     "query days=43"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "branch_id must be a UUID",
+    "causes": [
+     "query branch_id=not-a-uuid"
+    ]
+   }
+  ],
+  "put-visits-id": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "a visit needs a start and an end",
+    "causes": [
+     "body without starts_at",
+     "body without ends_at"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid JSON body",
+    "causes": [
+     "body starts_at not a time",
+     "body ends_at not a time"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "visit instructions must be at most 2000 characters",
+    "causes": [
+     "body visit_instructions too long"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "visit not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-quotes": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "status must be draft, awaiting, accepted, declined, expired or superseded",
+    "causes": [
+     "query status=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "search is too long",
+    "causes": [
+     "query search too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "contact_id must be a UUID",
+    "causes": [
+     "query contact_id=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "assigned_to must be a UUID",
+    "causes": [
+     "query assigned_to=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid quote sort",
+    "causes": [
+     "query sort=not_a_value"
+    ]
+   }
+  ],
+  "post-quotes": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "contact not found",
+    "causes": [
+     "body without contact_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "choose a supported ISO 4217 currency",
+    "causes": [
+     "body without currency"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "add between 1 and 100 line items",
+    "causes": [
+     "body without line_items"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "notes must be at most 2000 characters",
+    "causes": [
+     "body notes too long"
+    ]
+   }
+  ],
+  "get-quotes-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "quote not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "put-quotes-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "contact not found",
+    "causes": [
+     "body without contact_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "choose a supported ISO 4217 currency",
+    "causes": [
+     "body without currency"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "add between 1 and 100 line items",
+    "causes": [
+     "body without line_items"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "notes must be at most 2000 characters",
+    "causes": [
+     "body notes too long"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "quote not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-quotes-id-acceptance-evidence": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "quote not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-invoices": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "status must be draft, sent or void",
+    "causes": [
+     "query status=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "payment_status must be unpaid, partially_paid, paid or refunded",
+    "causes": [
+     "query payment_status=not_a_value"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "search is too long",
+    "causes": [
+     "query search too long"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "contact_id must be a UUID",
+    "causes": [
+     "query contact_id=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "assigned_to must be a UUID",
+    "causes": [
+     "query assigned_to=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "invalid sort",
+    "causes": [
+     "query sort=not_a_value"
+    ]
+   }
+  ],
+  "post-invoices": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "contact not found",
+    "causes": [
+     "body without contact_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "choose a supported ISO 4217 currency",
+    "causes": [
+     "body without currency"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "add between 1 and 100 line items",
+    "causes": [
+     "body without line_items"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "notes must be at most 2000 characters",
+    "causes": [
+     "body notes too long"
+    ]
+   }
+  ],
+  "get-invoices-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "invoice not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "put-invoices-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "contact not found",
+    "causes": [
+     "body without contact_id"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "choose a supported ISO 4217 currency",
+    "causes": [
+     "body without currency"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "add between 1 and 100 line items",
+    "causes": [
+     "body without line_items"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "notes must be at most 2000 characters",
+    "causes": [
+     "body notes too long"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "invoice not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "not found",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-jobs-ready-to-invoice": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "contact_id must be a UUID",
+    "causes": [
+     "query contact_id=not-a-uuid"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "assigned_to must be a UUID",
+    "causes": [
+     "query assigned_to=not-a-uuid"
+    ]
+   }
+  ],
+  "post-jobs-ready-to-invoice-generate": [
+   {
+    "status": 400,
+    "code": "validation_error",
+    "message": "choose at least one line to invoice",
+    "causes": [
+     "body without selections"
+    ]
+   }
+  ],
+  "get-automations": [],
+  "get-automations-id": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "automation not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "bad_request",
+    "message": "invalid automation id",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-automations-id-runs": [
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "automation not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "invalid_id",
+    "message": "automation id must be a uuid",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ],
+  "get-automations-runs-run-id": [
+   {
+    "status": 400,
+    "code": "invalid_id",
+    "message": "invalid step id",
+    "causes": [
+     "query step_id=not-a-uuid"
+    ]
+   },
+   {
+    "status": 404,
+    "code": "not_found",
+    "message": "run not found",
+    "causes": [
+     "unknown record"
+    ]
+   },
+   {
+    "status": 400,
+    "code": "invalid_id",
+    "message": "run id must be a uuid",
+    "causes": [
+     "malformed ID"
+    ]
+   }
+  ]
+ },
+ "rules": [
+  {
+   "id": "get-properties",
+   "label": "no owner in the query",
+   "status": 400,
+   "code": "validation_error",
+   "message": "name a contact_id or an organization_id"
+  },
+  {
+   "id": "post-properties",
+   "label": "two owners",
+   "status": 400,
+   "code": "validation_error",
+   "message": "a property belongs to one contact or one company"
+  },
+  {
+   "id": "post-properties",
+   "label": "latitude without longitude",
+   "status": 400,
+   "code": "validation_error",
+   "message": "give both latitude and longitude, or neither"
+  },
+  {
+   "id": "post-deals",
+   "label": "stage from another pipeline",
+   "status": 400,
+   "code": "validation_error",
+   "message": "validation failed: choose a stage in this workspace's pipeline"
+  },
+  {
+   "id": "put-tasks-id-assignee",
+   "label": "not a team member",
+   "status": 400,
+   "code": "validation_error",
+   "message": "assignee is not a member of this account"
+  },
+  {
+   "id": "post-tasks-id-dependencies",
+   "label": "itself",
+   "status": 400,
+   "code": "validation_error",
+   "message": "a task cannot depend on itself"
+  },
+  {
+   "id": "post-tasks-id-dependencies",
+   "label": "already there",
+   "status": 409,
+   "code": "conflict",
+   "message": "dependency already exists"
+  },
+  {
+   "id": "put-tasks-id-status",
+   "label": "done while it waits on another task",
+   "status": 409,
+   "code": "waiting_on_tasks",
+   "message": "This task is waiting on 1 unfinished task (“Call Ada about the quote”). Finish them first."
+  },
+  {
+   "id": "put-tasks-id-status",
+   "label": "cancelled",
+   "status": 200,
+   "code": ""
+  },
+  {
+   "id": "put-tasks-id-status",
+   "label": "a cancelled task cannot reopen",
+   "status": 409,
+   "code": "invalid_transition",
+   "message": "tasks.SetStatus: invalid status transition: cancelled to open"
+  },
+  {
+   "id": "post-jobs",
+   "label": "no contact",
+   "status": 404,
+   "code": "not_found",
+   "message": "contact not found"
+  },
+  {
+   "id": "post-jobs",
+   "label": "first use of an external reference",
+   "status": 201,
+   "code": ""
+  },
+  {
+   "id": "post-jobs",
+   "label": "external reference already used",
+   "status": 409,
+   "code": "conflict",
+   "message": "this reference is already job J-0003"
+  },
+  {
+   "id": "post-jobs-id-visits",
+   "label": "no one to do it",
+   "status": 400,
+   "code": "validation_error",
+   "message": "choose who does the visit"
+  },
+  {
+   "id": "post-jobs-id-visits",
+   "label": "ends before it starts",
+   "status": 400,
+   "code": "validation_error",
+   "message": "the visit must end after it starts"
+  },
+  {
+   "id": "post-jobs-id-visits",
+   "label": "ongoing series",
+   "status": 403,
+   "code": "forbidden",
+   "message": "ongoing recurrence requires a signed-in scheduler with all-branch access"
+  },
+  {
+   "id": "post-jobs-id-visits",
+   "label": "someone is already booked",
+   "status": 200,
+   "code": ""
+  },
+  {
+   "id": "put-visits-id",
+   "label": "reschedule_reason from a key",
+   "status": 403,
+   "code": "forbidden",
+   "message": "rescheduling requires a signed-in scheduler"
+  },
+  {
+   "id": "get-jobs",
+   "label": "a money filter",
+   "status": 403,
+   "code": "forbidden",
+   "message": "full financial access is required for this filter"
+  },
+  {
+   "id": "post-quotes",
+   "label": "request_id from a key",
+   "status": 403,
+   "code": "forbidden",
+   "message": "workspace-wide staff access is required to quote a request"
+  },
+  {
+   "id": "post-invoices",
+   "label": "due_date is not a date",
+   "status": 400,
+   "code": "validation_error",
+   "message": "due_date must be YYYY-MM-DD"
+  },
+  {
+   "id": "post-invoices",
+   "label": "two kinds of tax",
+   "status": 400,
+   "code": "validation_error",
+   "message": "give either tax_rate_id or tax_percent, not both"
+  },
+  {
+   "id": "get-automations-id-runs",
+   "label": "bad date",
+   "status": 400,
+   "code": "invalid_date",
+   "message": "invalid run date"
+  },
+  {
+   "id": "get-automations-id-runs",
+   "label": "bad cursor",
+   "status": 400,
+   "code": "invalid_cursor",
+   "message": "invalid run history cursor"
+  },
+  {
+   "id": "post-forms-id-submissions-submission-request",
+   "label": "unknown field",
+   "status": 400,
+   "code": "validation_error",
+   "message": "enter a request description"
+  },
+  {
+   "id": "post-forms-id-submissions-submission-request",
+   "label": "repeat",
+   "status": 200,
+   "code": ""
+  },
+  {
+   "id": "get-pipelines",
+   "label": "Quick Start key on a Beta call",
+   "status": 403,
+   "code": "forbidden",
+   "message": "API key is not authorized for this operation"
+  },
+  {
+   "id": "get-contacts",
+   "label": "Beta key on a Quick Start call",
+   "status": 403,
+   "code": "forbidden",
+   "message": "API key is not authorized for this operation"
+  },
+  {
+   "id": "get-pipelines",
+   "label": "made-up key",
+   "status": 401,
+   "code": "unauthorized",
+   "message": "invalid or expired credentials"
+  }
+ ]
+}
