@@ -1,0 +1,201 @@
+// Builds the seven Developers pages, the search index, the contract data that
+// the browser uses, and the OpenAPI file, all from contracts.cjs, the recorded
+// evidence and pages.cjs. No dependencies.
+//
+//   node developers/tools/build.cjs          write the files
+//   node developers/tools/build.cjs --check  fail if a file is out of date
+"use strict";
+const fs = require("node:fs"), path = require("node:path");
+const root = path.resolve(__dirname, "..");
+const { IDS, ops, COMMON_ERRORS, families } = require("./contracts.cjs");
+const evidence = require("./evidence/contract-check.json"), answers = require("./evidence/responses.json");
+const Samples = require("../api-samples.js");
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const code = (s) => `<code>${esc(s)}</code>`;
+const fill = (v) => (typeof v === "string" ? IDS[v] || v : Array.isArray(v) ? v.map(fill) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)])) : v);
+const pretty = (v) => JSON.stringify(v, null, 2);
+
+// ------------------------------------------------------- browser contracts
+const contracts = ops.map((o) => ({
+  id: o.id, method: o.method, path: o.path, title: o.title, stage: o.stage, scope: o.scope, status: o.status,
+  ...(o.binary && { binary: true }), ...(o.refusal && { refusal: true }),
+  pathParams: o.pathParams.map(({ example, ...p }) => p), query: o.query, body: o.method === "GET" ? null : o.body,
+  example: { path: Object.fromEntries(o.pathParams.map((p) => [p.name, fill(p.example)])), query: fill(o.example.query || {}), body: fill(o.example.body) },
+}));
+const byId = new Map(contracts.map((c) => [c.id, c]));
+
+// ---------------------------------------------------------------- parts
+const PAGES = [["index.html", "Home"], ["quickstart.html", "Quick Start"], ["api-reference.html", "API Reference"], ["beta.html", "Beta"], ["incoming-webhooks.html", "Incoming Webhooks"], ["outgoing-webhooks.html", "Outgoing Webhooks"], ["manage.html", "Manage"]];
+const verb = (m) => `<span class="verb ${m.toLowerCase()}">${m}</span>`;
+const stagePill = (o) => (o.refusal ? '<span class="pill stop">Team member only</span>' : o.stage === "beta" ? '<span class="pill beta">Beta, sandbox only</span>' : '<span class="pill live">Quick Start</span>');
+const codebox = (name, text, { label = name, attrs = "", templates = "" } = {}) => `<div class="codebox"${attrs}><div class="codebar"><span class="name">${esc(name)}</span><span class="said" role="status"></span><button type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="${esc(label)}"><code>${esc(text)}</code></pre>${templates}</div>`;
+const sample = (id, name = "Request") => codebox(name, Samples.build(byId.get(id), "curl", byId.get(id).example), { label: "Code sample", attrs: ` data-sample="${id}"` });
+// A sample for a page that does not load every contract.
+const looseSample = (contract, name = "Request") => codebox(name, Samples.build(contract, "curl", contract.example), { label: "Code sample", attrs: ` data-sample="custom" data-contract="${esc(JSON.stringify(contract))}"` });
+const languages = (name, byLang) => codebox(name, byLang.curl, { label: name, attrs: " data-languages", templates: Object.entries(byLang).map(([k, v]) => `<template data-lang="${k}">${esc(v)}</template>`).join("") });
+const crumbs = (...items) => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items.map(([label, href]) => (href ? `<li><a href="${href}">${esc(label)}</a></li>` : `<li aria-current="page">${esc(label)}</li>`)).join("")}</ol></nav>`;
+const note = (html, kind = "") => `<div class="note${kind ? " " + kind : ""}">${html}</div>`;
+const table = (caption, heads, rows, cls = "") => `<table${cls && ` class="${cls}"`}><caption>${caption}</caption><thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${heads[i]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+// ---------------------------------------------------------------- fields
+function describe(f) {
+  const more = [];
+  if (f.enum) more.push((f.multi ? "Accepts one or more, separated by commas: " : "Accepts ") + f.enum.map(code).join(", ") + ".");
+  if (f.default !== undefined && f.default !== "") more.push("Default " + code(f.default) + ".");
+  if (f.min !== undefined && f.max !== undefined) more.push(`${f.min} to ${f.max}.`); else if (f.min !== undefined) more.push(`${f.min} or more.`); else if (f.max !== undefined) more.push(`${f.max} or less.`);
+  if (f.minLength) more.push(`${f.minLength} characters or more.`);
+  if (f.maxLength) more.push(`Up to ${f.maxLength} characters.`);
+  if (f.nullable) more.push("Accepts null.");
+  return esc(f.description) + (more.length ? `<span class="values">${more.join(" ")}</span>` : "");
+}
+const rowsOf = (fields, prefix = "") => fields.flatMap((f) => [
+  [`${code(prefix + f.name).replace(/\[\]\./g, "[].<wbr>")} <span class="${f.required ? "req" : "opt"}">${f.required ? "required" : "optional"}</span>`, `<span class="type">${esc(f.type)}</span>`, describe(f)],
+  ...(f.items ? rowsOf(f.items, prefix + f.name + (f.type === "object" ? "." : "[].")) : []),
+]);
+const fieldTable = (caption, fields) => table(caption, ["Name", "Type", "Details"], rowsOf(fields), "fields");
+
+// ---------------------------------------------------------------- errors
+// Messages that the sandbox really answered come first; a rule written by hand
+// stays when the checks did not trigger it.
+function fixFor(cause, message) {
+  const [, where, field, what] = cause.match(/^(body|query|path) ([\w.[\]]+)(.*)$/) || cause.match(/^(body|query|path) without ([\w.[\]]+)()$/) || [];
+  if (/^\w+ without /.test(cause)) return `Send ${cause.replace(/^\w+ without /, "")}.`;
+  if (cause === "unknown record") return "Check the ID. A record in another workspace, or in a branch that the key cannot reach, also answers 404.";
+  if (cause === "malformed ID") return "Send the full ID, with its dashes.";
+  if (/too long$/.test(cause)) return `Shorten ${field}.`;
+  if (/not a time$/.test(cause)) return `Send ${field} as a time with a zone, such as 2030-01-16T09:00:00Z.`;
+  if (/=not_a_value$/.test(cause)) return `Use a value listed for ${field}.`;
+  if (/=not-a-uuid$/.test(cause)) return `Send ${field} as a full ID.`;
+  if (/=\d+$/.test(cause)) return `Keep ${field} inside its range.`;
+  return what || where ? `Correct ${field}.` : "Correct the request. " + message;
+}
+function errorsOf(o) {
+  const rows = [], seen = new Set();
+  const add = (status, codeName, message, fix) => { const k = status + codeName + message; if (!seen.has(k)) { seen.add(k); rows.push({ status, code: codeName, message, fix }); } };
+  const observed = evidence.errors[o.id] || [], written = (x) => o.errors.find((r) => r.status === x.status && r.code === x.code && r.message === x.message);
+  for (const x of observed) add(x.status, x.code, x.message.replace(/not_a_value/g, "…"), written(x)?.fix || [...new Set(x.causes.map((c) => fixFor(c, x.message)))].slice(0, 2).join(" "));
+  const statuses = new Set(observed.map((x) => x.status + x.code));
+  for (const x of o.errors) if (x.keep || !statuses.has(x.status + x.code)) add(x.status, x.code, x.message, x.fix);
+  if (o.method !== "GET" && !o.refusal) add(400, "bad_request", "invalid JSON body", "Send valid JSON with Content-Type: application/json.");
+  const own = rows.sort((a, b) => a.status - b.status), common = [];
+  const shared = [...COMMON_ERRORS[o.stage].filter((x) => !(o.refusal && x.status === 403)), ...(o.method === "GET" ? [] : COMMON_ERRORS.write), ...COMMON_ERRORS.all];
+  for (const x of shared) common.push(x);
+  return { own, common };
+}
+const errorTable = (caption, list) => table(caption, ["Status and code", "Message", "How to fix it"], list.map((x) => [`<b>${x.status}</b> ${code(x.code)}`, esc(x.message), esc(x.fix)]));
+
+// ---------------------------------------------------------------- one call
+function article(o) {
+  const c = byId.get(o.id), answer = answers[o.id], { own, common } = errorsOf(o);
+  const headers = [
+    ["Authorization", true, "string", `Bearer, a space, then ${o.stage === "beta" ? "a Beta sandbox key, which starts with <code>lydb_</code>" : "a Quick Start key, which starts with <code>lyd_</code>"}.`],
+    ...(c.body ? [["Content-Type", true, "string", "<code>application/json</code>"]] : []),
+    ...(o.stage === "beta" ? [["X-Request-Id", false, "string", "Your own ID for this request, 8 to 64 letters, digits, dots, dashes or underscores. The answer carries it back. Leave it out and the answer brings a new one."]] : []),
+  ];
+  const answerName = o.binary ? "Example answer" : `Example answer · ${o.status}`;
+  return `<article class="op" id="${o.id}" aria-labelledby="t-${o.id}">
+<div class="text">
+${crumbs(["Developers", "index.html"], ["API Reference", "#operations"], [o.family, "#module-" + (families.indexOf(o.family) + 1)], [o.title])}
+<header><h2 class="op-title" id="t-${o.id}">${esc(o.title)}</h2><p class="lead">${esc(o.use)}</p>
+<div class="route">${verb(o.method)}<code>${esc(o.path)}</code><span class="said" role="status"></span><button type="button" class="btn quiet small" data-copy aria-label="Copy path">Copy</button><button type="button" class="btn small" data-try="${o.id}" hidden>Try it</button></div></header>
+<dl class="facts"><dt>Status</dt><dd>${stagePill(o)}</dd><dt>Version</dt><dd>v1</dd><dt>Key permission</dt><dd>${code(o.scope)}</dd><dt>Success</dt><dd>${o.refusal ? "None for an API key. A signed-in team member gets 200." : `${o.status} ${o.status === 201 ? "Created" : "OK"}`}</dd></dl>
+${o.refusal ? note(`<p><b>An API key always gets 403 here, on purpose.</b> ${esc(o.notes[0].replace(/^An API key always gets 403[^.]*\. /, ""))}</p>`, "warn") : ""}
+${(o.refusal ? o.notes.slice(1) : o.notes).length ? `<h3>Good to know</h3><ul>${(o.refusal ? o.notes.slice(1) : o.notes).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+<h3>Headers</h3>${table("Headers to send", ["Name", "Type", "Details"], headers.map(([n, r, t, d]) => [`${code(n)} <span class="${r ? "req" : "opt"}">${r ? "required" : "optional"}</span>`, `<span class="type">${t}</span>`, d]), "fields")}
+${o.pathParams.length ? `<h3>Path parameters</h3>${fieldTable("Values in the address", o.pathParams)}` : ""}
+${o.query.length ? `<h3>Query parameters</h3>${fieldTable("Values after the question mark", o.query)}` : ""}
+${c.body ? `<h3>Body</h3>${o.body.length ? fieldTable("JSON fields", o.body) : `<p>Send an empty JSON object: <code>{}</code>.</p>`}` : ""}
+<h3>Errors</h3><p>Go by <code>error.code</code> in your program. The message is for people, and its wording can change.</p>
+${own.length ? errorTable("Errors of this call", own) : ""}
+<details><summary>Errors that every call can answer</summary>${errorTable("Shared errors", common)}</details>
+</div>
+<div class="samples">${sample(o.id)}
+${codebox(answerName, answer ? pretty(answer) : "The file itself, with its own Content-Type.", { label: "Example answer" })}
+<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+</div>
+</article>`;
+}
+
+// ---------------------------------------------------------------- shell
+function page(file, { title, description, body, scripts = [], after = [], csp = {}, sideExtra = "", wide = false, noindex = false }) {
+  const policy = { "default-src": "'self'", "script-src": "'self'", "style-src": "'self'", "img-src": "'self' data:", "connect-src": "'none'", "form-action": "'none'", "object-src": "'none'", "base-uri": "'none'", ...csp };
+  const nav = `<nav aria-label="Developer documentation">${PAGES.map(([f, label]) => `<a href="${f}"${f === file ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>`;
+  return `<!doctype html>
+<!-- Built by tools/build.cjs. Edit tools/pages.cjs or tools/contracts.cjs, then build again. -->
+<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">${noindex ? '<meta name="robots" content="noindex">' : ""}<meta http-equiv="Content-Security-Policy" content="${Object.entries(policy).map(([k, v]) => k + " " + v).join("; ")}"><meta name="description" content="${esc(description)}"><title>${esc(title)} · LydiaCRM Developers</title><link rel="stylesheet" href="portal.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><button type="button" class="btn quiet icon-btn menu" aria-expanded="false" aria-controls="side" hidden>Menu</button><a class="brand" href="../index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="112"></a><a class="area" href="index.html">Developers</a><span class="grow"></span><button type="button" class="btn quiet small" data-find hidden>Search</button><a class="help" href="../docs.html">Help Centre</a></header>
+<div class="shell"><div class="side" id="side"><h2>Developers</h2>${nav}${sideExtra}</div>
+<main class="content${wide ? "" : " prose-page"}" id="main" tabindex="-1">
+${body}
+</main></div>
+<footer class="foot">© LydiaCRM <a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../docs.html">Help Centre</a></footer>
+<dialog id="finder" aria-label="Search the Developers pages"><div class="finder"><label for="finder-input">Search guides and API calls</label><input id="finder-input" type="search" autocomplete="off" placeholder="For example: create a contact"><p role="status" class="muted"></p><ul></ul><form method="dialog"><button class="btn quiet small">Close</button></form></div></dialog>
+${["portal-index.js", ...scripts, "portal.js", ...after].map((s) => `<script src="${s}"></script>`).join("")}</body></html>
+`;
+}
+
+const ctx = { esc, code, codebox, sample, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, fieldTable, errorTable, article, ops, families, contracts, byId, answers, evidence, Samples, IDS };
+const defs = require("./pages.cjs")(ctx);
+
+// ---------------------------------------------------------------- search
+const plain = (h) => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
+const index = [];
+for (const [file, label] of PAGES) {
+  index.push([label, defs[file].description, file]);
+  if (file !== "api-reference.html") for (const m of defs[file].body.matchAll(/<h2 id="([\w-]+)">([\s\S]*?)<\/h2>/g)) index.push([plain(m[2]), label, `${file}#${m[1]}`]);
+}
+for (const o of ops) index.push([o.title, `${o.method} ${o.path} · ${o.stage === "beta" ? "Beta" : "Quick Start"} · ${o.use}`, "api-reference.html#" + o.id]);
+
+// ---------------------------------------------------------------- OpenAPI
+function schema(f) {
+  const s = {};
+  const list = f.type.endsWith("[]");
+  if (f.type === "array") { s.type = "array"; s.items = objectSchema(f.items); if (f.required) s.minItems = 1; }
+  else if (list) { s.type = "array"; s.items = schema({ type: f.type.slice(0, -2), description: "" }); }
+  else if (f.type === "object") Object.assign(s, f.items ? objectSchema(f.items) : { type: "object" });
+  else if (["uuid", "date", "date-time"].includes(f.type)) { s.type = "string"; s.format = f.type; }
+  else s.type = f.type;
+  if (f.multi && f.enum) s.description = "One or more of: " + f.enum.join(", ") + ". Separate them with commas."; else if (f.enum) s.enum = f.enum;
+  if (f.description && !s.description) s.description = f.description;
+  // A lenient range is a server default, not a rule that rejects the call.
+  if (!f.lenient) { if (f.min !== undefined) s.minimum = f.min; if (f.max !== undefined) s.maximum = f.max; }
+  for (const k of ["maxLength", "minLength"]) if (f[k] !== undefined) s[k] = f[k];
+  if (f.default !== undefined && f.default !== "") s.default = f.default;
+  if (f.nullable) s.nullable = true;
+  return s;
+}
+function objectSchema(fields) { const required = fields.filter((f) => f.required).map((f) => f.name); return { type: "object", properties: Object.fromEntries(fields.map((f) => [f.name, schema(f)])), ...(required.length && { required }) }; }
+function openapi() {
+  const paths = {};
+  for (const o of ops) {
+    const c = byId.get(o.id), { own, common } = errorsOf(o), errors = {};
+    for (const x of [...own, ...common]) if (x.status !== o.status || o.refusal) (errors[x.status] ||= []).push(`${x.code}: ${x.message}`);
+    const responses = {};
+    if (!o.refusal) responses[o.status] = { description: "Success", content: o.binary ? { "application/octet-stream": { schema: { type: "string", format: "binary" } } } : { "application/json": { schema: { $ref: "#/components/schemas/Answer" }, example: answers[o.id] } } };
+    for (const [status, list] of Object.entries(errors)) responses[status] = { description: [...new Set(list)].join("; "), content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } };
+    (paths[o.path] ||= {})[o.method.toLowerCase()] = {
+      operationId: o.id, summary: o.title, description: [o.use, ...o.notes].join("\n\n"), tags: [o.family], "x-lydia-status": o.refusal ? "team-member-only" : o.stage, "x-lydia-scope": o.scope,
+      security: [{ [o.stage === "beta" ? "BetaKey" : "QuickStartKey"]: [] }],
+      ...(o.stage === "beta" && { servers: [{ url: "https://{sandbox}", description: "A Beta sandbox. These calls are not available in live workspaces.", variables: { sandbox: { default: "sandbox.example.test" } } }] }),
+      ...((o.pathParams.length || o.query.length) && { parameters: [...o.pathParams.map((p) => ({ name: p.name, in: "path", required: true, schema: schema(p), example: c.example.path[p.name] })), ...o.query.map((q) => ({ name: q.name, in: "query", required: q.required, schema: schema(q) }))] }),
+      ...(c.body && { requestBody: { required: true, content: { "application/json": { schema: objectSchema(o.body), example: c.example.body } } } }),
+      responses,
+    };
+  }
+  return { openapi: "3.0.3", info: { title: "LydiaCRM API", version: "1.0.0", description: "Four Quick Start operations for live workspaces and 64 Beta operations that work only in a Beta sandbox. Built from the same contracts as the reference pages." }, servers: [{ url: "https://{workspace}", description: "The address where you sign in to LydiaCRM.", variables: { workspace: { default: "workspace.example.test" } } }], tags: families.map((name) => ({ name })), paths, components: { securitySchemes: { QuickStartKey: { type: "http", scheme: "bearer", description: "A key that starts with lyd_." }, BetaKey: { type: "http", scheme: "bearer", description: "A key that starts with lydb_." } }, schemas: { Answer: { type: "object", required: ["data", "error", "meta"], properties: { data: { nullable: true }, error: { nullable: true }, meta: { type: "object", nullable: true } } }, Error: { type: "object", properties: { data: { nullable: true }, error: { type: "object", properties: { code: { type: "string" }, message: { type: "string" } } }, meta: { nullable: true } } } } } };
+}
+
+// ---------------------------------------------------------------- write
+const js = (name, value) => `// Built by tools/build.cjs from tools/contracts.cjs. Do not edit.\nwindow.${name} = ${JSON.stringify(value)};\n`;
+const files = {
+  "api-contracts.js": js("LydiaContracts", contracts), "api-answers.js": js("LydiaAnswers", Object.fromEntries(ops.filter((o) => answers[o.id]).map((o) => [o.id, answers[o.id]]))), "portal-index.js": js("LydiaIndex", index), "lydiacrm-openapi.json": pretty(openapi()) + "\n",
+  ...Object.fromEntries(PAGES.map(([f]) => [f, page(f, defs[f]).replace(/\n{2,}/g, "\n")])),
+};
+let stale = 0;
+for (const [f, text] of Object.entries(files)) {
+  const target = path.join(root, f);
+  if (process.argv.includes("--check")) { if (!fs.existsSync(target) || fs.readFileSync(target, "utf8") !== text) { console.error("Out of date: " + f); stale++; } } else fs.writeFileSync(target, text);
+}
+if (stale) process.exitCode = 1; else console.log(process.argv.includes("--check") ? "PASS: every built file is up to date" : `Built ${Object.keys(files).length} files, ${ops.length} operations`);

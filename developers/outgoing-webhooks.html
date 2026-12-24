@@ -1,4 +1,154 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Outgoing webhooks · LydiaCRM Developers</title><link rel="stylesheet" href="developers.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="../index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="140"></a><a class="header-current" href="index.html">Developers</a><a class="help" href="../docs.html">Help Centre</a></header><div class="layout"><nav aria-label="Developer documentation"><a href="index.html">Overview</a><a href="quickstart.html">API quickstart</a><a href="api-reference.html">API reference</a><a href="beta.html">Beta preview</a><a href="incoming-webhooks.html">Incoming webhooks</a><a href="outgoing-webhooks.html" aria-current="page">Outgoing webhooks</a><a href="manage.html">Manage API Keys &amp; Webhooks</a></nav><main id="main"><p class="eyebrow">DEVELOPER DOCUMENTATION</p><h1>Outgoing webhooks</h1><p class="lead">An outgoing webhook sends JSON from a LydiaCRM automation step to another system. This page covers that step, not account-wide event subscriptions.</p><div class="dev-direction"><div><b>LydiaCRM</b><span>Automation action</span></div><span aria-hidden="true">→</span><div><b>HTTPS receiver</b><span>JSON + signature</span></div><span aria-hidden="true">→</span><div><b>Delivery log</b><span>Check outcome</span></div></div><p class="notice"><strong>Verified in isolated tests, not in production.</strong> A controlled local receiver got the expected JSON. It returned 204 on success, 400 on refusal, and 503 followed by 204 on the worker’s next attempt. A later hosted sandbox test verified a signed delivery to its controlled receiver. This is not proof of a full authenticated external n8n/Make run or signed-in production settings. Treat this page as a test guide, not a production availability claim.</p><h2 id="test">Run a controlled delivery test</h2><ol><li>Open <a href="manage.html">Manage API Keys &amp; Webhooks</a>, select <strong>Outgoing webhooks</strong> and connect an HTTPS test receiver you control in a demo workspace. Add a signing secret shared privately with your receiver. If <strong>Send a webhook</strong> is available in your demo automation, use that endpoint.</li><li>Use a minimal synthetic JSON payload: <code>{"reference":"outgoing-fixture-only"}</code>. Don’t include contact data or credentials in the payload.</li><li>Match the reference in the receiver’s log to the Lydia automation run and the Developer console’s delivery history. A run existing is not proof the receiving system got the message.</li><li>For a refused request, check the receiver’s response and fix the address or payload rather than expecting automatic retries. For a temporary failure, check receiver logs for a new attempt before triggering the automation manually.</li></ol>
-<p><strong>Receiver setup:</strong> in n8n create a test Webhook node; in Make create a custom test webhook. Save the HTTPS receiver URL in the Developer console, use only synthetic data, verify the signature and inspect the receiver execution separately from the CRM run.</p><h2 id="results">Observed delivery outcomes</h2><div class="scroll"><table><thead><tr><th scope="col">Receiver response</th><th scope="col">Observed behavior</th></tr></thead><tbody><tr><td>204</td><td>Delivery succeeded.</td></tr><tr><td>400</td><td>Delivery ended without a retry. Fix the receiving system or payload.</td></tr><tr><td>503, then 204</td><td>A later attempt succeeded. Check receiver logs before triggering another run.</td></tr></tbody></table></div><h2 id="security">Before connecting a real system</h2><p>Verify the destination, access and signing in your intended test environment. Don’t treat an unsigned request as authenticated or assume a fixed retry window.</p><h2 id="boundaries">What we aren’t promising</h2><p>No subscription event catalog, guaranteed delivery timing, fixed retry schedule, or automatic replay is documented until verified. Provider callbacks are separate and are not examples of customer-created outgoing webhooks.</p></main><aside aria-label="On this page"><strong>On this page</strong><a href="#test">Delivery test</a><a href="#results">Observed outcomes</a><a href="#security">Before connecting</a><a href="#boundaries">Release boundaries</a></aside></div><footer>© LydiaCRM · <a href="../security.html">Security</a> · <a href="../privacy.html">Privacy</a></footer></body></html>
+<!-- Built by tools/build.cjs. Edit tools/pages.cjs or tools/contracts.cjs, then build again. -->
+<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="description" content="Have an automation post to your system, check the signature and handle retries."><title>Outgoing Webhooks · LydiaCRM Developers</title><link rel="stylesheet" href="portal.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><button type="button" class="btn quiet icon-btn menu" aria-expanded="false" aria-controls="side" hidden>Menu</button><a class="brand" href="../index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="112"></a><a class="area" href="index.html">Developers</a><span class="grow"></span><button type="button" class="btn quiet small" data-find hidden>Search</button><a class="help" href="../docs.html">Help Centre</a></header>
+<div class="shell"><div class="side" id="side"><h2>Developers</h2><nav aria-label="Developer documentation"><a href="index.html">Home</a><a href="quickstart.html">Quick Start</a><a href="api-reference.html">API Reference</a><a href="beta.html">Beta</a><a href="incoming-webhooks.html">Incoming Webhooks</a><a href="outgoing-webhooks.html" aria-current="page">Outgoing Webhooks</a><a href="manage.html">Manage</a></nav></div>
+<main class="content prose-page" id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Developers</a></li><li aria-current="page">Outgoing Webhooks</li></ol></nav><h1>Outgoing webhooks</h1><p class="lead">Add a step to an automation, and LydiaCRM posts JSON to n8n, Make or your own server when the automation reaches it.</p>
+<div class="note"><p>You decide in the automation what sets it off, such as a new tag, a form or a deal that moves. There is no separate list of events to subscribe to.</p></div>
+<h2 id="choose">Choose the step</h2><table><caption>The two steps that post to your system</caption><thead><tr><th scope="col"></th><th scope="col">Connected-app request</th><th scope="col">Send a webhook</th></tr></thead><tbody><tr><td data-label="">Address</td><td data-label="Connected-app request">The endpoint that you connect in Manage</td><td data-label="Send a webhook">Typed into the step</td></tr><tr><td data-label="">Signing secret</td><td data-label="Connected-app request">The one that you enter in Manage, so you can check it</td><td data-label="Send a webhook">Signed, but you cannot see the secret yet, so you cannot check it</td></tr><tr><td data-label="">Body</td><td data-label="Connected-app request">The fields that you choose in the step</td><td data-label="Send a webhook">The contact, or your own JSON</td></tr><tr><td data-label="">If your server fails</td><td data-label="Connected-app request">Sent once. Check your server before you run it again.</td><td data-label="Send a webhook">Sent up to 3 times</td></tr><tr><td data-label="">Shown in Delivery history</td><td data-label="Connected-app request">Not yet. Look at the automation run.</td><td data-label="Send a webhook">Yes</td></tr></tbody></table>
+<p>Use <b>Connected-app request</b> when you must be sure that a call came from LydiaCRM. Use <b>Send a webhook</b> when you want retries.</p>
+<ol class="steps">
+<li><h2 id="connect">Connect your endpoint</h2><p>Open <a href="manage.html">Manage</a>, sign in and choose <b>Outgoing webhooks</b>. Enter an <code>https://</code> address that you control and a long random signing secret. Keep the same secret on your server as <code>LYDIA_SIGNING_SECRET</code>.</p><div class="codebox"><div class="codebar"><span class="name">Make a signing secret</span><span class="said" role="status"></span><button type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Make a signing secret"><code>openssl rand -hex 32</code></pre></div><p>In n8n, use the address of a <b>Webhook</b> node. In Make, use a <b>Custom webhook</b>. Addresses on a private network are refused.</p></li>
+<li><h2 id="step">Add the step</h2><p>In LydiaCRM, open an automation, add <b>Connected-app request</b> and pick your connection. Use made-up contacts while you test.</p></li>
+<li><h2 id="receive">Answer quickly</h2><p>Check the signature, save the event, and answer with any 2xx status within 10 seconds. Do slow work afterwards.</p></li>
+</ol>
+<h2 id="example">What arrives</h2>
+<div class="codebox"><div class="codebar"><span class="name">Headers</span><span class="said" role="status"></span><button type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Headers"><code>Content-Type: application/json
+User-Agent: Lydia-CRM-Webhook/1
+X-Lydia-Timestamp: 1798104920
+X-Lydia-Signature: sha256=&lt;64 hexadecimal characters&gt;</code></pre></div>
+<div class="codebox"><div class="codebar"><span class="name">Body of Send a webhook</span><span class="said" role="status"></span><button type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Body of Send a webhook"><code>{
+  &quot;account_id&quot;: &quot;00000001-0000-4000-8000-000000000001&quot;,
+  &quot;contact&quot;: {
+    &quot;address&quot;: {
+      &quot;city&quot;: null,
+      &quot;country&quot;: null,
+      &quot;line1&quot;: null,
+      &quot;line2&quot;: null,
+      &quot;line3&quot;: null,
+      &quot;postal_code&quot;: null,
+      &quot;region&quot;: null
+    },
+    &quot;company&quot;: null,
+    &quot;custom_fields&quot;: {},
+    &quot;email&quot;: &quot;ada@example.test&quot;,
+    &quot;id&quot;: &quot;11111111-1111-4111-8111-111111111111&quot;,
+    &quot;name&quot;: &quot;Ada Example&quot;,
+    &quot;phone&quot;: null,
+    &quot;tag&quot;: &quot;vip&quot;,
+    &quot;tags&quot;: [
+      &quot;website-lead&quot;,
+      &quot;vip&quot;
+    ],
+    &quot;trigger&quot;: &quot;tag_added&quot;
+  },
+  &quot;contact_id&quot;: &quot;11111111-1111-4111-8111-111111111111&quot;,
+  &quot;event&quot;: &quot;automation.webhook&quot;,
+  &quot;sent_at&quot;: &quot;2026-12-24T09:35:20Z&quot;
+}</code></pre></div>
+<p>This is a shortened copy of a real call from a sandbox. <code>contact</code> holds the whole contact, plus the trigger and what set it off. The body of a Connected-app request is the object that you build in the step, with nothing added.</p>
+<h2 id="signature">Check the signature</h2><p>The signature is an HMAC-SHA256 of the timestamp, a full stop and the raw body. Use the body exactly as it arrived, before anything parses it. Refuse a call that is more than 5 minutes old, so that a copied call cannot be sent again later.</p>
+<div class="codebox" data-languages><div class="codebar"><span class="name">Check that a call is genuine</span><span class="said" role="status"></span><button type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Check that a call is genuine"><code># body.json holds the raw request body, byte for byte.
+# TIMESTAMP and SIGNATURE hold the X-Lydia-Timestamp and X-Lydia-Signature headers.
+expected=&quot;sha256=$( { printf '%s.' &quot;$TIMESTAMP&quot;; cat body.json; } \
+  | openssl dgst -sha256 -hmac &quot;$LYDIA_SIGNING_SECRET&quot; -r | cut -d' ' -f1)&quot;
+age=$(( $(date +%s) - TIMESTAMP ))
+if [ &quot;$expected&quot; = &quot;$SIGNATURE&quot; ] &amp;&amp; [ &quot;${age#-}&quot; -le 300 ]; then
+  echo &quot;genuine&quot;
+else
+  echo &quot;reject&quot;
+fi</code></pre><template data-lang="curl"># body.json holds the raw request body, byte for byte.
+# TIMESTAMP and SIGNATURE hold the X-Lydia-Timestamp and X-Lydia-Signature headers.
+expected=&quot;sha256=$( { printf '%s.' &quot;$TIMESTAMP&quot;; cat body.json; } \
+  | openssl dgst -sha256 -hmac &quot;$LYDIA_SIGNING_SECRET&quot; -r | cut -d' ' -f1)&quot;
+age=$(( $(date +%s) - TIMESTAMP ))
+if [ &quot;$expected&quot; = &quot;$SIGNATURE&quot; ] &amp;&amp; [ &quot;${age#-}&quot; -le 300 ]; then
+  echo &quot;genuine&quot;
+else
+  echo &quot;reject&quot;
+fi</template><template data-lang="python">import hashlib
+import hmac
+import os
+import time
+def is_genuine(raw_body: bytes, timestamp: str, signature: str) -&gt; bool:
+    if not timestamp.isdigit() or abs(time.time() - int(timestamp)) &gt; 300:
+        return False
+    secret = os.environ[&quot;LYDIA_SIGNING_SECRET&quot;].encode()
+    digest = hmac.new(secret, timestamp.encode() + b&quot;.&quot; + raw_body, hashlib.sha256)
+    return hmac.compare_digest((&quot;sha256=&quot; + digest.hexdigest()).encode(), signature.encode())</template><template data-lang="node">import { createHmac, timingSafeEqual } from &quot;node:crypto&quot;;
+// rawBody is a Buffer with the body as it arrived, before any JSON parsing.
+export function isGenuine(rawBody, timestamp, signature) {
+  if (!/^\d+$/.test(timestamp) || Math.abs(Date.now() / 1000 - Number(timestamp)) &gt; 300) return false;
+  const digest = createHmac(&quot;sha256&quot;, process.env.LYDIA_SIGNING_SECRET)
+    .update(timestamp + &quot;.&quot;).update(rawBody).digest(&quot;hex&quot;);
+  const expected = Buffer.from(&quot;sha256=&quot; + digest), given = Buffer.from(signature);
+  return expected.length === given.length &amp;&amp; timingSafeEqual(expected, given);
+}</template><template data-lang="php">&lt;?php
+// $rawBody comes from file_get_contents('php://input').
+function isGenuine(string $rawBody, string $timestamp, string $signature): bool
+{
+    if (!ctype_digit($timestamp) || abs(time() - (int) $timestamp) &gt; 300) {
+        return false;
+    }
+    $digest = hash_hmac('sha256', $timestamp . '.' . $rawBody, getenv('LYDIA_SIGNING_SECRET'));
+    return hash_equals('sha256=' . $digest, $signature);
+}</template><template data-lang="go">package main
+import (
+	&quot;crypto/hmac&quot;
+	&quot;crypto/sha256&quot;
+	&quot;encoding/hex&quot;
+	&quot;os&quot;
+	&quot;strconv&quot;
+	&quot;time&quot;
+)
+func isGenuine(rawBody []byte, timestamp, signature string) bool {
+	sent, err := strconv.ParseInt(timestamp, 10, 64)
+	if err != nil {
+		return false
+	}
+	if age := time.Since(time.Unix(sent, 0)); age &gt; 5*time.Minute || age &lt; -5*time.Minute {
+		return false
+	}
+	mac := hmac.New(sha256.New, []byte(os.Getenv(&quot;LYDIA_SIGNING_SECRET&quot;)))
+	mac.Write([]byte(timestamp + &quot;.&quot;))
+	mac.Write(rawBody)
+	expected := &quot;sha256=&quot; + hex.EncodeToString(mac.Sum(nil))
+	return hmac.Equal([]byte(expected), []byte(signature))
+}</template><template data-lang="java">import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.HexFormat;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+// Java 17 or newer.
+class LydiaSignature {
+    static boolean isGenuine(byte[] rawBody, String timestamp, String signature) throws Exception {
+        if (!timestamp.matches(&quot;\\d{1,12}&quot;)
+                || Math.abs(System.currentTimeMillis() / 1000 - Long.parseLong(timestamp)) &gt; 300) {
+            return false;
+        }
+        byte[] secret = System.getenv(&quot;LYDIA_SIGNING_SECRET&quot;).getBytes(StandardCharsets.UTF_8);
+        Mac mac = Mac.getInstance(&quot;HmacSHA256&quot;);
+        mac.init(new SecretKeySpec(secret, &quot;HmacSHA256&quot;));
+        mac.update((timestamp + &quot;.&quot;).getBytes(StandardCharsets.UTF_8));
+        String expected = &quot;sha256=&quot; + HexFormat.of().formatHex(mac.doFinal(rawBody));
+        return MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8), signature.getBytes(StandardCharsets.UTF_8));
+    }
+}</template><template data-lang="ruby">require &quot;openssl&quot;
+def genuine?(raw_body, timestamp, signature)
+  return false unless timestamp.match?(/\A\d+\z/) &amp;&amp; (Time.now.to_i - timestamp.to_i).abs &lt;= 300
+  digest = OpenSSL::HMAC.hexdigest(&quot;SHA256&quot;, ENV.fetch(&quot;LYDIA_SIGNING_SECRET&quot;), &quot;#{timestamp}.&quot;.b + raw_body.b)
+  OpenSSL.secure_compare(&quot;sha256=#{digest}&quot;, signature)
+end</template></div>
+<p>This works for <b>Connected-app request</b>, which signs with the secret from Manage. If you leave the secret empty there, the call has no signature.</p>
+<h2 id="retries">Retries</h2><table><caption>What each step does with your answer</caption><thead><tr><th scope="col">Your answer</th><th scope="col">Send a webhook</th><th scope="col">Connected-app request</th></tr></thead><tbody><tr><td data-label="Your answer">Any 2xx</td><td data-label="Send a webhook">Delivered</td><td data-label="Connected-app request">Delivered</td></tr><tr><td data-label="Your answer">4xx</td><td data-label="Send a webhook">Failed at once, with no retry</td><td data-label="Connected-app request">Failed at once</td></tr><tr><td data-label="Your answer">5xx, or nothing within 10 seconds</td><td data-label="Send a webhook">Tried again after about 5 seconds, then after about 10 more. After 3 attempts it is marked as failed.</td><td data-label="Connected-app request">Failed at once. Check whether your server did the work before you run it again.</td></tr></tbody></table>
+<h2 id="duplicates">Handle duplicates</h2><p>If your answer gets lost, the same event can arrive twice. The time, the signature and <code>sent_at</code> change with each attempt, and there is no delivery ID, so none of them shows a repeat. Add your own ID to the body, such as a deal or an order number, and skip an ID that you have handled.</p>
+<h2 id="history">Check a delivery</h2><p>In <a href="manage.html">Manage</a>, choose <b>Outgoing webhooks</b> to see the newest <b>Send a webhook</b> deliveries. For a Connected-app request, open the automation run in LydiaCRM.</p>
+<table><caption>Examples from a sandbox</caption><thead><tr><th scope="col">Outcome</th><th scope="col">Detail</th><th scope="col">What it means</th></tr></thead><tbody><tr><td data-label="Outcome">Succeeded</td><td data-label="Detail">Step executed</td><td data-label="What it means">Your server answered with a 2xx status.</td></tr><tr><td data-label="Outcome">Failed</td><td data-label="Detail">the receiving address refused the call (status 400)</td><td data-label="What it means">Your server said no. Fix the address or the body, then run the automation again.</td></tr><tr><td data-label="Outcome">Failed</td><td data-label="Detail">automation webhook:  (status 500)</td><td data-label="What it means">All 3 attempts failed. Look at your server's log.</td></tr></tbody></table>
+<h2 id="problems">Common problems</h2><table><caption>Problems and fixes</caption><thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td data-label="What you see">The signature never matches</td><td data-label="Likely cause">The body was parsed and written out again, or the call came from Send a webhook</td><td data-label="Fix">Use the raw body, and use Connected-app request</td></tr><tr><td data-label="What you see">The signature matches only sometimes</td><td data-label="Likely cause">Your server's clock is off by over 5 minutes</td><td data-label="Fix">Turn on automatic time</td></tr><tr><td data-label="What you see">Nothing arrives</td><td data-label="Likely cause">The automation is off, or its trigger did not fire</td><td data-label="Fix">Open the automation's runs first</td></tr><tr><td data-label="What you see">Blocked as a private network</td><td data-label="Likely cause">The address is not public</td><td data-label="Fix">Use a public https:// address</td></tr><tr><td data-label="What you see">The endpoint did not respond within 10 seconds</td><td data-label="Likely cause">Your server does the work before it answers</td><td data-label="Fix">Save the event, answer, then do the work</td></tr></tbody></table>
+<p>Signatures, retries and outcomes were checked in a private sandbox on 24 December 2026. The hosted sandbox also delivered one signed webhook to a test receiver.</p>
+</main></div>
+<footer class="foot">© LydiaCRM <a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../docs.html">Help Centre</a></footer>
+<dialog id="finder" aria-label="Search the Developers pages"><div class="finder"><label for="finder-input">Search guides and API calls</label><input id="finder-input" type="search" autocomplete="off" placeholder="For example: create a contact"><p role="status" class="muted"></p><ul></ul><form method="dialog"><button class="btn quiet small">Close</button></form></div></dialog>
+<script src="portal-index.js"></script><script src="api-samples.js"></script><script src="portal.js"></script></body></html>
