@@ -72,11 +72,11 @@
   <div role="tabpanel" id="tab-outgoing" aria-labelledby="t-outgoing" hidden>
     <section class="panel"><h2>Endpoint</h2><p id="out-status">Loading…</p>
       <form id="out-form" method="post"><label>Tool <select name="provider"><option value="n8n_webhook">n8n</option><option value="make_webhook">Make</option><option value="custom_webhook">Other</option></select></label><label>Endpoint URL <input name="url" type="url" required placeholder="https://"></label><label>Signing secret (recommended) <input name="signing_secret" type="password" autocomplete="off"></label><button type="submit">Connect endpoint</button> <button type="button" class="quiet" id="out-disconnect">Disconnect</button></form>
-      <p class="muted">The <b>Connected-app request</b> step in an automation posts here and signs with this secret. <a href="outgoing-webhooks.html#signature">How to check the signature</a>.</p>
+      <p class="muted">The <b>Connected-app request</b> step in an automation posts here. That step and <b>Send a webhook</b> both sign with this secret. <a href="outgoing-webhooks.html#signature">How to check the signature</a>.</p>
     </section>
     <h2>Delivery history</h2>
     <p><button type="button" class="quiet" id="out-refresh">Refresh</button></p>
-    <table id="out-table"><caption>The newest “Send a webhook” steps. Look for a Connected-app request in its automation run.</caption><thead><tr><th>When</th><th>Outcome</th><th>Automation</th><th>Detail</th></tr></thead><tbody></tbody></table>
+    <table id="out-table"><caption>The newest “Send a webhook” and “Connected-app request” steps.</caption><thead><tr><th>When</th><th>Outcome</th><th>Automation</th><th>Detail</th></tr></thead><tbody></tbody></table>
   </div>
   
 </section>

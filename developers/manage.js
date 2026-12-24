@@ -3,13 +3,27 @@
 // Security model:
 // - The API host is chosen from a fixed list below, never from the page
 //   address, so a crafted link cannot send a password elsewhere.
-// - The LydiaCRM API allows this site's origin WITHOUT credentials and only on
+// - The LydiaCRM API allows this site's own address (HOME) WITHOUT credentials and only on
 //   the sign-in, key, webhook, branch and Beta control-plane paths. No cookie
 //   crosses; the short-lived access token from sign-in lives in this tab's
 //   memory only and is never stored, logged or put in a URL.
 // - A new key's secret is shown once and cleared from the page on request.
 (() => {
   'use strict';
+
+  // Sign-in works at one address only, and nothing else is published there. A
+  // copy on GitHub Pages shares its origin with other sites, so it only sends
+  // people on. Its form stays switched off, because the code below never runs.
+  const HOME = 'https://developers.lydiacrm.duckdns.org/developers/manage.html';
+  if (/(^|\.)github\.io$/.test(location.hostname)) {
+    const status = document.querySelector('#signin-status');
+    const link = document.createElement('a');
+    link.href = HOME + location.hash;
+    link.textContent = 'Open Manage at its new address';
+    status.replaceChildren('Manage has moved. ', link);
+    location.replace(link.href);
+    return;
+  }
 
   const ENVIRONMENTS = {
     production: { label: 'Your LydiaCRM workspace', api: 'https://lydiacrm.duckdns.org/api/v1', beta: false },
