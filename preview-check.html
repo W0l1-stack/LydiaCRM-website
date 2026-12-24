@@ -35,10 +35,11 @@ async function audit(){const H=844;let faults=0;const bad=(s)=>{faults++;log('FA
   log(w+' px: seven pages measured')}
  state.textContent=faults?'AUDIT END with '+faults+' faults':'AUDIT END, no faults'}
 async function control(){for(const w of [320,1440]){const {W,D}=await frame('index.html',w,800);const a=spill(W,D,D.body).length;const n=D.createElement('div');n.style.setProperty('width',(w+60)+'px');n.style.setProperty('height','20px');D.querySelector('main').append(n);log(w+' before '+a+', planted fault: '+(spill(W,D,D.body)[0]||'MISSED'))}state.textContent='CONTROL END'}
+async function strip(){const w=+q.get('w'),h=+(q.get('h')||880);for(let k=0,y=0;k<(+q.get('n')||3);k++,y+=h-70){const {W,D}=await frame(q.get('strip'),w,h);D.documentElement.style.setProperty('scroll-behavior','auto');W.scrollTo(0,y)}state.textContent=q.get('strip')+' at '+w+' px, top to bottom'}
 async function show(){const h=+(q.get('h')||840),act=q.get('act');for(const w of q.get('w').split(',')){const x=await frame(q.get('show'),+w,h),{W,D}=x;
   if(act==='try'||act==='sim'){D.querySelector('.op:not([hidden]) [data-try]').click();if(act==='sim'){D.getElementById('t-form').requestSubmit()}const b=q.get('at');if(b){await wait(50);D.querySelector(b).scrollIntoView({block:'start',behavior:'instant'})}}
   else if(act==='menu')[...D.querySelectorAll('.top button')].find(b=>/menu/i.test(b.textContent+b.getAttribute('aria-label'))).click();
   else if(act==='search'){D.querySelector('[data-find]').click();const i=[...D.querySelectorAll('dialog')].find(d=>d.open).querySelector('input');i.value='invoice';i.dispatchEvent(new W.Event('input',{bubbles:true}))}
   else if(q.get('at'))D.querySelector(q.get('at')).scrollIntoView({block:'start',behavior:'instant'})}state.textContent=q.get('show')+' '+(act||'')}
-document.title='Preview check';(q.has('control')?control():q.has('show')?show():audit()).catch(e=>{state.textContent='FAILED '+e.message;log(e.stack)});
+document.title='Preview check';(q.has('strip')?strip():q.has('control')?control():q.has('show')?show():audit()).catch(e=>{state.textContent='FAILED '+e.message;log(e.stack)});
 </script></body></html>
