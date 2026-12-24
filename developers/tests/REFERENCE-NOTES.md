@@ -5,6 +5,7 @@
 | To change | Edit | Then |
 | --- | --- | --- |
 | A call: fields, limits, errors, notes | `tools/contracts.cjs` | `node developers/tools/build.cjs` |
+| What a call or a resource is for, and how it works | `tools/explain.cjs`. The build stops if a call or a field has no explanation | the same |
 | The words of a page | `tools/pages.cjs`, or `tools/manage-console.html` for the sign-in console | the same |
 | Code samples | `api-samples.js`, and `tools/verify/` for the signature check | the same |
 | Looks | `portal.css` | nothing |
@@ -35,6 +36,6 @@ jsdom draws nothing. Layout, focus outlines and scrolling still need a look in a
 
 Only patterns were used. The words, code, colours and layout here are LydiaCRM's own.
 
-- Zoho CRM [API directory](https://www.zoho.com/crm/developer/docs/api-directory.html), [Get Records](https://www.zoho.com/crm/developer/docs/api/v8/get-records.html) and [API collection](https://www.zoho.com/crm/developer/docs/api/v8/api-collection.html): a searchable directory of every call, breadcrumbs, and errors with a resolution.
+- Zoho CRM [API directory](https://www.zoho.com/crm/developer/docs/api-directory.html), [Get Records](https://www.zoho.com/crm/developer/docs/api/v8/get-records.html) and [API collection](https://www.zoho.com/crm/developer/docs/api/v8/api-collection.html): a searchable directory of every call, breadcrumbs, a purpose at the top of each call, and errors with a resolution.
 - HubSpot [Developers](https://developers.hubspot.com/docs) and [endpoint page](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/users/get-users): a resource sidebar, the explanation beside the code, and a Try it window that goes from authentication to parameters, code and the answer.
 - HubSpot on [webhooks](https://developers.hubspot.com/blog/unlocking-the-power-of-webhooks-workflow-actions-in-hubspots-new-developer-platform): quick answers, signatures, retries and monitoring.

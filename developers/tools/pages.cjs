@@ -4,7 +4,7 @@
 const fs = require("node:fs"), path = require("node:path");
 
 module.exports = (ctx) => {
-  const { esc, code, codebox, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, article, ops, families, byId, answers, evidence } = ctx;
+  const { esc, code, codebox, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, article, aboutBox, ops, families, about, byId, answers, evidence } = ctx;
   const home = (label) => crumbs(["Developers", "index.html"], [label]);
   const beta = ops.filter((o) => o.stage === "beta"), quick = ops.filter((o) => o.stage !== "beta"), refused = ops.filter((o) => o.refusal);
   const count = (f) => ops.filter((o) => o.family === f).length;
@@ -12,40 +12,61 @@ module.exports = (ctx) => {
   const defs = {};
 
   // ---------------------------------------------------------------- Home
+  // Line icons, drawn for these pages. They repeat the words beside them, so
+  // screen readers skip them.
+  const icon = (d) => `<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+  const icons = {
+    contact: icon('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10.5" r="2.2"/><path d="M5.8 16.2c.6-1.7 1.8-2.4 3.2-2.4s2.6.7 3.2 2.4M15 9.5h3M15 13.5h3"/>'),
+    into: icon('<path d="M12 3v11M7.8 10 12 14.2 16.2 10M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.500V15"/>'),
+    out: icon('<path d="M20.5 3.5 10.6 13.400M20.5 3.500l-6.2 17-3.7-7.1-7.1-3.700z"/>'),
+    key: icon('<circle cx="8" cy="15.5" r="4.5"/><path d="m11.3 12.2 8.2-8.200M16.2 7.300l2.8 2.8"/>'),
+    flask: icon('<path d="M9.5 3h5M10.5 3v6.200L5.2 18a2 2 0 0 0 1.7 3h10.200a2 2 0 0 0 1.7-3l-5.3-8.800V3M7.8 14.500h8.4"/>'),
+    file: icon('<path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.500zM13.5 3v5.500H19M10 12.5 8.2 14.5 10 16.500M14 12.500l1.8 2L14 16.5"/>'),
+    search: icon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'),
+    help: icon('<path d="M20 14.500a2 2 0 0 1-2 2H9l-4.5 4V5.500a2 2 0 0 1 2-2H18a2 2 0 0 1 2 2z"/><path d="M8.5 8.500h7M8.5 12h4.5"/>'),
+  };
   const card = (href, title, text) => `<li><a class="card" href="${href}"><h3>${title}</h3><p>${text}</p></a></li>`;
+  const first = { ...byId.get("get-contacts"), example: { path: {}, query: {} } };
+  // Three fields of the recorded answer, set tight so that it fits a phone.
+  const { name, email, tags } = answers["get-contacts"].data[0];
+  const shown = `{\n  "data": [{\n    "name": ${JSON.stringify(name)},\n    "email": ${JSON.stringify(email)},\n    "tags": ${JSON.stringify(tags)}\n  }],\n  "error": null\n}`;
+  const way = (pic, title, text, links) => `<li class="card way"><span class="pic">${icons[pic]}</span><h3>${title}</h3><p>${text}</p><ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul></li>`;
+  const more = (pic, href, title, text, extra = "") => `<li><a class="card more" href="${href}"${extra}>${icons[pic]}<span><b>${title}</b>${text}</span></a></li>`;
   defs["index.html"] = {
-    title: "Home", description: "Connect your website, tools and automations to LydiaCRM.",
-    body: `<div class="hero"><h1>What do you want to connect?</h1><p>Send new leads into LydiaCRM, read your customer records from another tool, or tell your own system when something happens.</p>
-<p><button type="button" class="btn find" data-find hidden>Search ${ops.length} API calls and guides</button></p>
-<p><a href="quickstart.html">Make your first request</a> or <a href="api-reference.html">browse every call</a></p></div>
-<h2 id="tasks">Start with a task</h2>
+    title: "Home", description: "Connect your website, tools and automations to LydiaCRM.", scripts: ["api-samples.js"],
+    body: `<div class="hero"><div class="pitch"><p class="eyebrow">LydiaCRM API and webhooks</p><h1>Connect LydiaCRM to the tools you already use</h1><p>Read and add contacts from your code, turn website forms into leads, and tell n8n, Make or your own server when something happens.</p>
+<p class="actions"><a class="btn bright" href="quickstart.html">Make your first request</a><a class="btn ghost" href="api-reference.html">Browse all ${ops.length} calls</a></p>
+<p><button type="button" class="btn find" data-find hidden>${icons.search}Search calls and guides</button></p></div>
+<div class="demo">${looseSample(first, "List contacts")}
+${codebox("Answer · 200", shown, { label: "Shortened example answer" })}
+<p class="small">Fake data, shortened. <a href="api-reference.html#get-contacts">See the full answer</a></p></div></div>
+<h2 id="start">Your first answer in three steps</h2>
+<ol class="trio"><li><a href="quickstart.html#key"><b>Create a key</b><span>Sign in to Manage as an owner or admin. The key shows once.</span></a></li><li><a href="quickstart.html#request"><b>Send the request</b><span>Copy the code in one of seven languages. It only reads.</span></a></li><li><a href="quickstart.html#answer"><b>Check the answer</b><span>Status 200 means that it worked. Your contacts are in <code>data</code>.</span></a></li></ol>
+<h2 id="tasks">What do you want to do?</h2>
 <ul class="cards three">
-${card("quickstart.html", "Read your contacts", "Create a key and get your first answer. Reading changes nothing.")}
-${card("quickstart.html#create", "Add a contact from your code", "Send a name, an email address and tags with one request.")}
-${card("incoming-webhooks.html", "Send leads from a website or form", "Get an address that turns a posted form into a contact.")}
-${card("outgoing-webhooks.html", "Tell another system about a change", "Have an automation post to n8n, Make or your own server.")}
-${card("manage.html", "Create or revoke a key", "Sign in as a workspace owner or admin to manage keys and webhooks.")}
-${card("beta.html", "See what is coming", `Read and simulate ${beta.length} Beta calls for deals, tasks, jobs, quotes and more.`)}
+${way("contact", "Read and add contacts", "Use the API from your own code, or from n8n and Make.", [["quickstart.html#request", "Read your contacts"], ["quickstart.html#create", "Add a contact"], ["quickstart.html#tools", "Use n8n or Make"]])}
+${way("into", "Bring leads in", "Give a form one private address. What it posts becomes a contact.", [["incoming-webhooks.html#create", "Create the address"], ["incoming-webhooks.html#send", "Send a test event"], ["incoming-webhooks.html#duplicates", "Stop duplicates"]])}
+${way("out", "Send updates out", "Add a step to an automation, and it posts to your system.", [["outgoing-webhooks.html#choose", "Choose the step"], ["outgoing-webhooks.html#example", "See what arrives"], ["outgoing-webhooks.html#history", "Check a delivery"]])}
 </ul>
-<h2 id="how">How the parts fit together</h2>
-<ol class="flow"><li><b>Your tool</b><span>A website, n8n, Make or your own code</span></li><li><b>API or incoming webhook</b><span>A key or a private address lets it in</span></li><li><b>LydiaCRM</b><span>Contacts, automations and records</span></li><li><b>Outgoing webhook</b><span>An automation step posts the result on</span></li></ol>
-<h2 id="status">What you can use today</h2>
-${table("Availability on 24 December 2026", ["Part", "Status", "What that means"], [
-      [`<a href="api-reference.html#quickstart">${quick.length} Quick Start calls</a>`, '<span class="pill live">Live workspaces</span>', "List, read and create contacts, and list open AI Work."],
-      [`<a href="beta.html">${beta.length} Beta calls</a>`, '<span class="pill beta">Sandbox only</span>', "You can read about them and simulate them here. They are switched off in live workspaces."],
-      ['<a href="incoming-webhooks.html">Incoming webhooks</a>', '<span class="pill live">Live workspaces</span>', "Create an address in Manage, then post JSON to it."],
-      ['<a href="outgoing-webhooks.html">Outgoing webhooks</a>', '<span class="pill live">Live workspaces</span>', "Sent by an automation step. There is no list of account-wide events to subscribe to."],
-    ])}
+<h2 id="status">What works today</h2>
+<ul class="states"><li><span class="pill live">Live workspaces</span><span><a href="api-reference.html#quickstart">${quick.length} Quick Start calls</a>: list, read and create contacts, and list open AI Work.</span></li><li><span class="pill live">Live workspaces</span><span><a href="incoming-webhooks.html">Incoming</a> and <a href="outgoing-webhooks.html">outgoing webhooks</a>. Outgoing ones are sent by automation steps.</span></li><li><span class="pill beta">Sandbox only</span><span><a href="beta.html">${beta.length} Beta calls</a>: read and simulate them here. They are switched off in live workspaces.</span></li></ul>
 <h2 id="resources">Browse the API by resource</h2>
-<ul class="groups">${families.map((f, i) => `<li><a href="api-reference.html#module-${i + 1}">${esc(f)}<span>${count(f)}</span></a></li>`).join("")}</ul>
-<h2 id="files">For your tools</h2><p><a href="lydiacrm-openapi.json" download>Download the OpenAPI file</a> to import all ${ops.length} calls into Postman, Insomnia or a code generator. Add your own address and key there.</p>
-<h2 id="help">Get help</h2><p>Sign in to LydiaCRM and choose <b>Feedback</b> in the top bar. Include the request ID and the time, and leave out keys and customer details. For questions about using LydiaCRM, see the <a href="../docs.html">Help Centre</a>.</p>`,
+<ul class="groups">${families.map((f, i) => `<li><a href="api-reference.html#module-${i + 1}">${esc(f)}<small>${esc(about[f].purpose)}</small><span>${count(f)} calls</span></a></li>`).join("")}</ul>
+<h2 id="more">Keys, files and help</h2>
+<ul class="cards two">
+${more("key", "manage.html", "Manage keys and webhooks", "Create or revoke a key, and see webhook deliveries.")}
+${more("flask", "beta.html#try", "Try a Beta call", "Simulate it in the page. Nothing is sent.")}
+${more("file", "lydiacrm-openapi.json", "Download the OpenAPI file", `Import all ${ops.length} calls into Postman, Insomnia or a code generator.`, " download")}
+${more("help", "../docs.html", "Help Centre", "Guides for using LydiaCRM.")}
+</ul>
+<h2 id="help">Report a problem</h2><p>Sign in to LydiaCRM and choose <b>Feedback</b> in the top bar. Include the request ID and the time, and leave out keys and customer details.</p>`,
   };
 
   // --------------------------------------------------------- Quick Start
   defs["quickstart.html"] = {
     title: "Quick Start", description: "Create a key, read your contacts, then add one.", scripts: ["api-samples.js"],
     body: `${home("Quick Start")}<h1>Make your first request</h1><p class="lead">You need a LydiaCRM workspace where you are an owner or admin. The first request only reads, so it changes nothing.</p>
+${aboutBox([["Purpose", 'To get from no key to a first real answer from your own workspace.'], ["Use it when", 'You connect something to LydiaCRM for the first time, or a connection stopped and you want to test it on its own.'], ["How it works", 'You create a key, send one request with it and check the answer. The same key and address then work in your code, in n8n and in Make.']])}
 <ol class="steps">
 <li><h2 id="key">Create a key</h2><p>Open <a href="manage.html">Manage</a>, sign in and choose <b>API keys</b>. Give the key a name, leave <b>Read contacts</b> ticked and create it.</p><p>The key shows once. Put it in your tool's password store, and never in a web page, a shared document or a chat.</p></li>
 <li><h2 id="settings">Set two values</h2><p>The code reads your address and key from the environment, so neither ends up in a file that you share.</p>
@@ -71,8 +92,8 @@ ${looseSample(byId.get("post-contacts"), "Create a contact")}
   };
 
   // -------------------------------------------------------- API reference
-  const words = (o) => [o.id, o.title, o.path, o.family, o.scope, o.use, o.method].join(" ").toLowerCase();
-  const tree = `<h2>Calls</h2><nav class="tree" aria-label="API calls">${families.map((f) => `<details><summary>${esc(f)}</summary>${ops.filter((o) => o.family === f).map((o) => `<a href="#${o.id}">${verb(o.method)}<span>${esc(o.title)}</span></a>`).join("")}</details>`).join("")}</nav>`;
+  const words = (o) => [o.id, o.title, o.path, o.family, o.scope, o.use, o.purpose, o.method].join(" ").toLowerCase();
+  const tree = `<h2>Calls</h2><nav class="tree" aria-label="API calls">${families.map((f) => `<details><summary><span>${esc(f)}</span><small>${count(f)}</small></summary>${ops.filter((o) => o.family === f).map((o) => `<a href="#${o.id}">${verb(o.method)}<span>${esc(o.title)}</span></a>`).join("")}</details>`).join("")}</nav>`;
   const tester = `<dialog id="tester" aria-labelledby="t-title"><form id="t-form" novalidate>
 <div class="t-head"><h2 id="t-title" tabindex="-1">Try it</h2><button type="button" class="btn quiet small" id="t-close">Close</button></div>
 <div class="t-grid"><div>
@@ -98,11 +119,12 @@ ${codebox("Your request", "", { label: "Code for your request" })}
     title: "API Reference", description: `All ${ops.length} API calls with fields, limits, errors and code in seven languages.`, wide: true, sideExtra: tree,
     csp: { "connect-src": "https://*.app.github.dev http://127.0.0.1:* http://localhost:*" }, scripts: ["api-samples.js", "api-contracts.js", "api-answers.js"], after: ["api-reference.js", "api-tester.js"],
     body: `<section id="operations" class="dir" aria-label="All API calls">${home("API Reference")}<h1>API Reference</h1><p class="lead">Every call with its own fields, limits, errors and code in seven languages. ${quick.length} work in live workspaces and ${beta.length} are Beta, for a sandbox only.</p>
+${aboutBox([["Purpose", 'To look up exactly what each call needs and what it gives back.'], ["Use it when", 'You know what you want to do and need the address, the fields or the code for it.'], ["How it works", 'Search or filter the list, then open a call. Each one starts with its purpose, then lists its fields and errors, with code beside them.']])}
 <p>Addresses start with the one where you sign in to LydiaCRM. New here? <a href="quickstart.html">Make your first request</a>.</p>
-<div class="tools" hidden><label for="api-find">Search<input id="api-find" type="search" autocomplete="off" placeholder="Contact, quote, /jobs…"></label><label for="api-stage">Status<select id="api-stage"><option value="all">All</option><option value="quickstart">Quick Start</option><option value="beta">Beta</option></select></label><label for="api-method">Method<select id="api-method"><option value="all">All</option>${["GET", "POST", "PUT", "PATCH"].map((m) => `<option>${m}</option>`).join("")}</select></label></div>
+<div class="tools" hidden><label for="api-find">Search<input id="api-find" type="search" autocomplete="off" placeholder="Contact, quote, /jobs…"></label><label for="api-stage">Status<select id="api-stage" data-pick="Status"><option value="all">All</option><option value="quickstart">Quick Start</option><option value="beta">Beta</option></select></label><label for="api-method">Method<select id="api-method" data-pick="Method"><option value="all">All</option>${["GET", "POST", "PUT", "PATCH"].map((m) => `<option>${m}</option>`).join("")}</select></label></div>
 <p id="api-count" role="status" class="muted"></p>
 <p id="api-empty" hidden>No call matches. <button type="button" class="btn quiet small" id="api-reset">Clear the filters</button></p>
-${families.map((f, i) => `<section data-group id="module-${i + 1}"><h2>${esc(f)}<span>${count(f)} operations</span></h2><ul>${ops.filter((o) => o.family === f).map((o) => `<li data-op data-stage="${o.stage}" data-method="${o.method}" data-words="${esc(words(o))}"><a href="#${o.id}">${verb(o.method)}<b>${esc(o.title)}</b>${stagePill(o)}<code>${esc(o.path)}</code></a></li>`).join("")}</ul></section>`).join("\n")}</section>
+${families.map((f, i) => `<section data-group id="module-${i + 1}"><h2>${esc(f)}<span>${count(f)} operations</span></h2><p class="about-group"><b>${esc(about[f].purpose)}</b> ${esc(about[f].how)}</p><ul>${ops.filter((o) => o.family === f).map((o) => `<li data-op data-stage="${o.stage}" data-method="${o.method}" data-words="${esc(words(o))}"><a href="#${o.id}">${verb(o.method)}<b>${esc(o.title)}</b>${stagePill(o)}<code>${esc(o.path)}</code><small>${esc(o.purpose)}</small></a></li>`).join("")}</ul></section>`).join("\n")}</section>
 <section id="details" aria-label="API call">${ops.map(article).join("\n")}</section>
 ${tester}`,
   };
@@ -112,12 +134,13 @@ ${tester}`,
   defs["beta.html"] = {
     title: "Beta", description: `What the ${beta.length} Beta calls do, how they were tested and how to send feedback.`,
     body: `${home("Beta")}<h1>Beta API</h1><p class="lead">${beta.length} calls for deals, tasks, requests, jobs, quotes, invoices and automations. Read about them and simulate them here before they open.</p>
+${aboutBox([["Purpose", 'To show what is coming, so that you can plan for it and tell us what is missing.'], ["Use it when", 'The four Quick Start calls are not enough, and you need deals, tasks, jobs or invoices.'], ["How it works", 'Open a call and simulate it. You see the real fields and a recorded answer, and nothing is sent.']])}
 ${note("<p><b>Beta is not open to customers yet.</b> These calls are switched off in live workspaces, and a Quick Start key never reaches them. They run only in a separate sandbox with fake data.</p>", "warn")}
 <div class="actions"><a class="btn" href="api-reference.html#beta">Browse the ${beta.length} Beta calls</a><a class="btn quiet" href="#feedback">Give feedback</a></div>
 <h2 id="try">Three calls to start with</h2><ul class="cards three">
 ${card("api-reference.html#get-pipelines", "List pipelines", "See your sales stages and their IDs, which the deal calls need.")}
 ${card("api-reference.html#post-quotes", "Create a quote", "Draft a priced quote from another system. It is not sent to the customer.")}
-${card("api-reference.html#get-visits-due", "List visits that are due", "Find the work that needs a person this week.")}</ul>
+${card("api-reference.html#get-visits-due", "List repeat visits that could not be booked", "Find the visits in a series that clash and need a person.")}</ul>
 <p>On any call, choose <b>Try it</b>. It starts in Simulate, which sends nothing and shows the example answer.</p>
 <h2 id="keys">How Beta keys differ</h2>${table("Quick Start and Beta keys", ["", "Quick Start", "Beta"], [
       ["Starts with", "<code>lyd_</code>", "<code>lydb_</code>"], ["Works in", "Live workspaces", "A sandbox only"], ["Reaches", `The ${quick.length} Quick Start calls that you tick`, "The exact Beta calls and branches that you tick"], ["Lasts", "Until you revoke it", "1 hour to 7 days"], ["Stops when", "You revoke it", "You revoke or rotate it, it expires, or the workspace opts out"],
@@ -140,6 +163,7 @@ ${codebox("Feedback notes", "Call (method and address):\nWhat I tried to do:\nWh
   defs["incoming-webhooks.html"] = {
     title: "Incoming Webhooks", description: "Post JSON to a private address to create contacts and start automations.", scripts: ["api-samples.js"],
     body: `${home("Incoming Webhooks")}<h1>Incoming webhooks</h1><p class="lead">Give a form, a website or another tool one private address. Whatever it posts becomes a contact and can start an automation.</p>
+${aboutBox([["Purpose", 'To bring leads and events into LydiaCRM the moment that they happen.'], ["Use it when", 'Another tool can post JSON to an address, but you do not want to write API code.'], ["How it works", 'The tool posts to your address. LydiaCRM checks for a repeat, finds or creates the contact, and starts your automation.']])}
 <ol class="flow"><li><b>Your tool</b><span>Posts JSON to the address</span></li><li><b>LydiaCRM</b><span>Checks for a repeat, then finds or creates the contact</span></li><li><b>Your automation</b><span>Starts on Webhook received</span></li></ol>
 <ol class="steps">
 <li><h2 id="create">Create the address</h2><p>Open <a href="manage.html">Manage</a>, sign in and choose <b>Incoming webhooks</b>. Name it after the tool that will use it, then copy the address.</p>${note("<p><b>The address is the password.</b> Anyone who has it can add contacts. Keep it on a server or in your tool, not in the code of a public web page. If it leaks, delete it and create another.</p>", "warn")}</li>
@@ -170,6 +194,7 @@ ${codebox("Same key again · 200", pretty({ data: { duplicate: true, received: t
   defs["outgoing-webhooks.html"] = {
     title: "Outgoing Webhooks", description: "Have an automation post to your system, check the signature and handle retries.", scripts: ["api-samples.js"],
     body: `${home("Outgoing Webhooks")}<h1>Outgoing webhooks</h1><p class="lead">Add a step to an automation, and LydiaCRM posts JSON to n8n, Make or your own server when the automation reaches it.</p>
+${aboutBox([["Purpose", 'To tell another system when something happens in LydiaCRM.'], ["Use it when", 'Your own system must act on a change, such as a won deal, without asking the API again and again.'], ["How it works", 'An automation reaches the step and posts JSON to your address. Your server checks the signature, saves the event and answers.']])}
 ${note("<p>You decide in the automation what sets it off, such as a new tag, a form or a deal that moves. There is no separate list of events to subscribe to.</p>")}
 <h2 id="choose">Choose the step</h2>${table("The two steps that post to your system", ["", "Connected-app request", "Send a webhook"], [
       ["Address", "The endpoint that you connect in Manage", "Typed into the step"], ["Signing secret", "The one that you enter in Manage, so you can check it", "Signed, but you cannot see the secret yet, so you cannot check it"],
@@ -205,6 +230,7 @@ ${table("Examples from a sandbox", ["Outcome", "Detail", "What it means"], [["Su
   defs["manage.html"] = {
     title: "Manage", description: "Sign in to create and revoke API keys and to set up webhooks.", noindex: true, csp: { "connect-src": "https://lydiacrm.duckdns.org" }, scripts: [], after: ["manage.js"],
     body: `${home("Manage")}<h1>Manage keys and webhooks</h1><p class="lead">Sign in as the owner or an admin of a workspace. Keys and webhooks are managed here, and nowhere else.</p>
+${aboutBox([["Purpose", 'To decide which tools can reach your workspace, and to stop one at any time.'], ["Use it when", 'You need a new key or webhook, want to see what arrived, or think that a key has leaked.'], ["How it works", 'You sign in, pick a tab, and create or revoke what you need. A revoked key stops on its next request.']])}
 <noscript><div class="note warn"><p>Turn on JavaScript to sign in. Do not type a password before then.</p></div></noscript>
 ${console_}
 <section aria-label="Help with this page"><h2 id="connect">If sign-in cannot connect</h2><p>Nothing has been created or changed. This page can reach LydiaCRM only from the official Developers site, and only for sign-in, keys, webhooks and branches. Check the address of this page, then try again later. Never type your password into a copy of this page.</p>

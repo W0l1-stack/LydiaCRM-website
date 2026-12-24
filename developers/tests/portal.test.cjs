@@ -89,10 +89,12 @@ const results = [], test = async (name, fn) => { await fn(); results.push(name);
   await test("every call shows its own method, address, permission, fields and errors", () => {
     const { $ } = open("api-reference.html");
     for (const o of ops) {
-      const t = $("#" + o.id + " .text").textContent; for (const x of [o.method, o.path, o.scope, o.use]) assert.ok(t.includes(x), o.id + " " + x);
+      const t = $("#" + o.id + " .text").textContent; for (const x of [o.method, o.path, o.scope, o.use, o.purpose, o.how]) assert.ok(t.includes(x), o.id + " " + x);
       for (const list of [o.pathParams, o.query, o.method === "GET" ? [] : o.body || []]) for (const f of list) { assert.ok(t.includes(f.name + " " + (f.required ? "required" : "optional")), `${o.id}: ${f.name}`); for (const v of f.enum || []) assert.ok(t.includes(v), `${o.id}: ${v}`); if (f.maxLength) assert.ok(t.includes(`Up to ${f.maxLength} characters`)); }
-      assert.match(t, /401 unauthorized/); assert.match(t, /How to fix it/);
+      assert.match(t, /401 unauthorized/); assert.match(t, /How to fix it/); assert.match(o.purpose, /^To /); assert.ok(o.how.length > 40, o.id);
     }
+    assert.equal(new Set(ops.map((o) => o.purpose)).size, 68); assert.equal(new Set(ops.map((o) => o.how)).size, 68);
+    for (const p of ["quickstart", "api-reference", "beta", "incoming-webhooks", "outgoing-webhooks", "manage"]) assert.match(open(p + ".html").$("main .about").textContent, /^Purpose/, p);
     assert.equal(ops.filter((o) => o.refusal).length, 2);
     for (const o of ops.filter((x) => x.refusal)) assert.match($("#" + o.id).textContent, /always gets 403 here, on purpose/);
   });

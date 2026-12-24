@@ -7,7 +7,7 @@
 "use strict";
 const fs = require("node:fs"), path = require("node:path");
 const root = path.resolve(__dirname, "..");
-const { IDS, ops, COMMON_ERRORS, families } = require("./contracts.cjs");
+const { IDS, ops, COMMON_ERRORS, families, about } = require("./contracts.cjs");
 const evidence = require("./evidence/contract-check.json"), answers = require("./evidence/responses.json");
 const Samples = require("../api-samples.js");
 
@@ -60,6 +60,7 @@ const fieldTable = (caption, fields) => table(caption, ["Name", "Type", "Details
 // stays when the checks did not trigger it.
 function fixFor(cause, message) {
   const [, where, field, what] = cause.match(/^(body|query|path) ([\w.[\]]+)(.*)$/) || cause.match(/^(body|query|path) without ([\w.[\]]+)()$/) || [];
+  if (/go together$/.test(message)) return "Send both or leave both out, and keep each one inside its limit.";
   if (/^\w+ without /.test(cause)) return `Send ${cause.replace(/^\w+ without /, "")}.`;
   if (cause === "unknown record") return "Check the ID. A record in another workspace, or in a branch that the key cannot reach, also answers 404.";
   if (cause === "malformed ID") return "Send the full ID, with its dashes.";
@@ -83,6 +84,8 @@ function errorsOf(o) {
   for (const x of shared) common.push(x);
   return { own, common };
 }
+// What something is for, first on every page and every call.
+const aboutBox = (rows) => `<dl class="about">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 const errorTable = (caption, list) => table(caption, ["Status and code", "Message", "How to fix it"], list.map((x) => [`<b>${x.status}</b> ${code(x.code)}`, esc(x.message), esc(x.fix)]));
 
 // ---------------------------------------------------------------- one call
@@ -97,8 +100,9 @@ function article(o) {
   return `<article class="op" id="${o.id}" aria-labelledby="t-${o.id}">
 <div class="text">
 ${crumbs(["Developers", "index.html"], ["API Reference", "#operations"], [o.family, "#module-" + (families.indexOf(o.family) + 1)], [o.title])}
-<header><h2 class="op-title" id="t-${o.id}">${esc(o.title)}</h2><p class="lead">${esc(o.use)}</p>
+<header><h2 class="op-title" id="t-${o.id}">${esc(o.title)}</h2>
 <div class="route">${verb(o.method)}<code>${esc(o.path)}</code><span class="said" role="status"></span><button type="button" class="btn quiet small" data-copy aria-label="Copy path">Copy</button><button type="button" class="btn small" data-try="${o.id}" hidden>Try it</button></div></header>
+${aboutBox([["Purpose", esc(o.purpose)], ["When to use it", esc(o.use)], ["How it works", esc(o.how)]])}
 <dl class="facts"><dt>Status</dt><dd>${stagePill(o)}</dd><dt>Version</dt><dd>v1</dd><dt>Key permission</dt><dd>${code(o.scope)}</dd><dt>Success</dt><dd>${o.refusal ? "None for an API key. A signed-in team member gets 200." : `${o.status} ${o.status === 201 ? "Created" : "OK"}`}</dd></dl>
 ${o.refusal ? note(`<p><b>An API key always gets 403 here, on purpose.</b> ${esc(o.notes[0].replace(/^An API key always gets 403[^.]*\. /, ""))}</p>`, "warn") : ""}
 ${(o.refusal ? o.notes.slice(1) : o.notes).length ? `<h3>Good to know</h3><ul>${(o.refusal ? o.notes.slice(1) : o.notes).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
@@ -136,7 +140,7 @@ ${["portal-index.js", ...scripts, "portal.js", ...after].map((s) => `<script src
 `;
 }
 
-const ctx = { esc, code, codebox, sample, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, fieldTable, errorTable, article, ops, families, contracts, byId, answers, evidence, Samples, IDS };
+const ctx = { esc, code, codebox, sample, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, fieldTable, errorTable, aboutBox, article, ops, families, about, contracts, byId, answers, evidence, Samples, IDS };
 const defs = require("./pages.cjs")(ctx);
 
 // ---------------------------------------------------------------- search
@@ -146,7 +150,7 @@ for (const [file, label] of PAGES) {
   index.push([label, defs[file].description, file]);
   if (file !== "api-reference.html") for (const m of defs[file].body.matchAll(/<h2 id="([\w-]+)">([\s\S]*?)<\/h2>/g)) index.push([plain(m[2]), label, `${file}#${m[1]}`]);
 }
-for (const o of ops) index.push([o.title, `${o.method} ${o.path} · ${o.stage === "beta" ? "Beta" : "Quick Start"} · ${o.use}`, "api-reference.html#" + o.id]);
+for (const o of ops) index.push([o.title, `${o.method} ${o.path} · ${o.stage === "beta" ? "Beta" : "Quick Start"} · ${o.purpose}`, "api-reference.html#" + o.id]);
 
 // ---------------------------------------------------------------- OpenAPI
 function schema(f) {
@@ -176,7 +180,7 @@ function openapi() {
     if (!o.refusal) responses[o.status] = { description: "Success", content: o.binary ? { "application/octet-stream": { schema: { type: "string", format: "binary" } } } : { "application/json": { schema: { $ref: "#/components/schemas/Answer" }, example: answers[o.id] } } };
     for (const [status, list] of Object.entries(errors)) responses[status] = { description: [...new Set(list)].join("; "), content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } };
     (paths[o.path] ||= {})[o.method.toLowerCase()] = {
-      operationId: o.id, summary: o.title, description: [o.use, ...o.notes].join("\n\n"), tags: [o.family], "x-lydia-status": o.refusal ? "team-member-only" : o.stage, "x-lydia-scope": o.scope,
+      operationId: o.id, summary: o.title, description: [o.purpose, o.how, `When to use it: ${o.use}`, ...o.notes].join("\n\n"), tags: [o.family], "x-lydia-status": o.refusal ? "team-member-only" : o.stage, "x-lydia-scope": o.scope,
       security: [{ [o.stage === "beta" ? "BetaKey" : "QuickStartKey"]: [] }],
       ...(o.stage === "beta" && { servers: [{ url: "https://{sandbox}", description: "A Beta sandbox. These calls are not available in live workspaces.", variables: { sandbox: { default: "sandbox.example.test" } } }] }),
       ...((o.pathParams.length || o.query.length) && { parameters: [...o.pathParams.map((p) => ({ name: p.name, in: "path", required: true, schema: schema(p), example: c.example.path[p.name] })), ...o.query.map((q) => ({ name: q.name, in: "query", required: q.required, schema: schema(q) }))] }),
@@ -184,7 +188,7 @@ function openapi() {
       responses,
     };
   }
-  return { openapi: "3.0.3", info: { title: "LydiaCRM API", version: "1.0.0", description: "Four Quick Start operations for live workspaces and 64 Beta operations that work only in a Beta sandbox. Built from the same contracts as the reference pages." }, servers: [{ url: "https://{workspace}", description: "The address where you sign in to LydiaCRM.", variables: { workspace: { default: "workspace.example.test" } } }], tags: families.map((name) => ({ name })), paths, components: { securitySchemes: { QuickStartKey: { type: "http", scheme: "bearer", description: "A key that starts with lyd_." }, BetaKey: { type: "http", scheme: "bearer", description: "A key that starts with lydb_." } }, schemas: { Answer: { type: "object", required: ["data", "error", "meta"], properties: { data: { nullable: true }, error: { nullable: true }, meta: { type: "object", nullable: true } } }, Error: { type: "object", properties: { data: { nullable: true }, error: { type: "object", properties: { code: { type: "string" }, message: { type: "string" } } }, meta: { nullable: true } } } } } };
+  return { openapi: "3.0.3", info: { title: "LydiaCRM API", version: "1.0.0", description: "Four Quick Start operations for live workspaces and 64 Beta operations that work only in a Beta sandbox. Built from the same contracts as the reference pages." }, servers: [{ url: "https://{workspace}", description: "The address where you sign in to LydiaCRM.", variables: { workspace: { default: "workspace.example.test" } } }], tags: families.map((name) => ({ name, description: `${about[name].purpose} ${about[name].how}` })), paths, components: { securitySchemes: { QuickStartKey: { type: "http", scheme: "bearer", description: "A key that starts with lyd_." }, BetaKey: { type: "http", scheme: "bearer", description: "A key that starts with lydb_." } }, schemas: { Answer: { type: "object", required: ["data", "error", "meta"], properties: { data: { nullable: true }, error: { nullable: true }, meta: { type: "object", nullable: true } } }, Error: { type: "object", properties: { data: { nullable: true }, error: { type: "object", properties: { code: { type: "string" }, message: { type: "string" } } }, meta: { nullable: true } } } } } };
 }
 
 // ---------------------------------------------------------------- write
