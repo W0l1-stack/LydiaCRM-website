@@ -355,7 +355,7 @@
     try {
       const conns = await api('GET', '/integrations/connections');
       const hook = conns.find((c) => c.kind === 'automation_webhook');
-      $('#out-status').textContent = hook ? `Connected (${hook.provider.replace('_webhook', '')}${hook.from ? ', ' + hook.from : ''}). ${hook.signed ? 'Calls are signed with your secret.' : 'Calls are not signed. To sign them, connect again with a signing secret.'}` : 'No endpoint connected. Webhook calls are not signed.';
+      $('#out-status').textContent = hook ? `Connected (${hook.provider.replace('_webhook', '')}${hook.from ? ', ' + hook.from : ''}). ${hook.signed ? 'Calls are signed with your secret.' : 'No signing secret is entered, so you cannot check who sent a call. To change that, connect again with one.'}` : 'No endpoint connected, and no signing secret entered.';
       signedNow = Boolean(hook?.signed);
       $('#out-disconnect').hidden = !hook;
       const list = await api('GET', '/webhooks/outbound/deliveries');
@@ -378,14 +378,14 @@
   $('#out-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
-    if (signedNow && !f.get('signing_secret') && !confirm('Connect without a signing secret? Calls will no longer be signed, and a server that checks signatures will refuse them.')) return;
+    if (signedNow && !f.get('signing_secret') && !confirm('Connect without a signing secret? Calls will no longer carry a signature that your server can check, so it may refuse them.')) return;
     try {
       await api('POST', '/integrations/connections', { kind: 'automation_webhook', provider: f.get('provider'), from: 'LydiaCRM Developers', config: { url: f.get('url'), signing_secret: f.get('signing_secret') || '' } });
       e.target.reset(); $('#out-form input[name=signing_secret]').type = 'password'; say('#console-status', 'Endpoint connected.'); loadOutgoing(); loadActivity();
     } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
   $('#out-disconnect').addEventListener('click', async () => {
-    if (!confirm('Disconnect the outgoing endpoint? “Connected-app request” steps will stop delivering, and “Send a webhook” calls will no longer be signed.')) return;
+    if (!confirm('Disconnect the outgoing endpoint? “Connected-app request” steps will stop delivering, and “Send a webhook” calls will no longer be signed with your secret, so a server that checks them may refuse them.')) return;
     try { await api('DELETE', '/integrations/connections/automation_webhook'); loadOutgoing(); loadActivity(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
