@@ -3,13 +3,27 @@
 // Security model:
 // - The API host is chosen from a fixed list below, never from the page
 //   address, so a crafted link cannot send a password elsewhere.
-// - The LydiaCRM API allows this site's origin WITHOUT credentials and only on
+// - The LydiaCRM API allows this site's own address (HOME) WITHOUT credentials and only on
 //   the sign-in, key, webhook, branch and Beta control-plane paths. No cookie
 //   crosses; the short-lived access token from sign-in lives in this tab's
 //   memory only and is never stored, logged or put in a URL.
 // - A new key's secret is shown once and cleared from the page on request.
 (() => {
   'use strict';
+
+  // Sign-in works at one address only, and nothing else is published there. A
+  // copy on GitHub Pages shares its origin with other sites, so it only sends
+  // people on. Its form stays switched off, because the code below never runs.
+  const HOME = 'https://developers.lydiacrm.duckdns.org/developers/manage.html';
+  if (/(^|\.)github\.io$/.test(location.hostname)) {
+    const status = document.querySelector('#signin-status');
+    const link = document.createElement('a');
+    link.href = HOME + location.hash;
+    link.textContent = 'Open Manage at its new address';
+    status.replaceChildren('Manage has moved. ', link);
+    location.replace(link.href);
+    return;
+  }
 
   const ENVIRONMENTS = {
     production: { label: 'Your LydiaCRM workspace', api: 'https://lydiacrm.duckdns.org/api/v1', beta: false },
@@ -140,7 +154,18 @@
     $('#signin').hidden = false;
     say('#signin-status', msg);
   }
-  $('#signout').addEventListener('click', () => signOut('Signed out.'));
+  // Ends the sign-in on the server too, so a copy of it stops working at once.
+  // The page clears first and never waits for the network.
+  async function endSession(msg) {
+    const { env, token } = state;
+    signOut(msg);
+    if (!token) return;
+    const current = generation;
+    let ended = false;
+    try { ended = [204, 401].includes((await fetch(env.api + '/auth/console/logout', { method: 'POST', headers: { Authorization: `Bearer ${token}` }, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' })).status); } catch { /* said below */ }
+    if (!ended && current === generation) say('#signin-status', msg + ' LydiaCRM could not be reached to end this sign-in on the server too. It ends by itself within 30 minutes.', true);
+  }
+  $('#signout').addEventListener('click', () => endSession('Signed out.'));
 
   // ---------------------------------------------------------------- console
   async function loadConsole() {
@@ -149,7 +174,7 @@
     } catch (err) { if (!stale(err)) signOut(readableError(err)); return; }
     const role = state.me?.role;
     if (role !== 'owner' && role !== 'admin') {
-      signOut('Only a workspace owner or admin can manage keys and webhooks.');
+      endSession('Only a workspace owner or admin can manage keys and webhooks.');
       return;
     }
     $('#signin').hidden = true;
@@ -206,7 +231,7 @@
       el('td', {}, k.name), el('td', {}, k.type), el('td', {}, el('code', {}, k.key_prefix + '…')), el('td', {}, k.access),
       el('td', {}, when(k.last_used_at)), el('td', {}, k.active ? 'Active' : k.revoked_at ? 'Revoked' : 'Inactive'),
       el('td', {},
-        k.beta && k.active ? el('button', { type: 'button', class: 'quiet', onclick: () => rotate(k) }, 'Rotate') : '',
+        k.active ? el('button', { type: 'button', class: 'quiet', onclick: () => rotate(k) }, 'Rotate') : '',
         k.active ? el('button', { type: 'button', class: 'danger', onclick: () => revoke(k) }, 'Revoke') : ''),
     )));
     if (!rows.length) body.append(el('tr', {}, el('td', { colspan: 7 }, 'No keys yet.')));
@@ -266,8 +291,8 @@
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
   async function rotate(k) {
-    if (!confirm(`Rotate “${k.name}”? The old key stops now and a new one is shown once.`)) return;
-    try { const key = await api('POST', `/developer/beta/keys/${k.id}/rotate`, { expires_in_hours: 168 }); showSecret(key.secret); loadKeys(); }
+    if (!confirm(`Rotate “${k.name}”? The old key stops now and a new one is shown once. To switch over without a gap, make a second key first and revoke this one later.`)) return;
+    try { const key = k.beta ? await api('POST', `/developer/beta/keys/${k.id}/rotate`, { expires_in_hours: 168 }) : await api('POST', `/api-keys/${k.id}/rotate`); showSecret(key.secret); say('#console-status', `Rotated ${k.name}. The old key no longer works.`); loadKeys(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
 
