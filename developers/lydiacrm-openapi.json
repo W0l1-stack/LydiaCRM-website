@@ -11438,7 +11438,7 @@
       "put": {
         "operationId": "put-invoices-id",
         "summary": "Update an invoice draft",
-        "description": "To change an invoice that has not been sent.\n\nYou send the whole draft again as you want it. LydiaCRM works out the totals once more and answers with the new draft.\n\nWhen to use it: Correct a bill before a person sends it.\n\nThis replaces the draft. Fields that you leave out are cleared, and the usual tax rate is not added again.",
+        "description": "To change an invoice that has not been sent.\n\nThe draft that you send takes the place of the saved one. It keeps its number, and the answer shows the new totals.\n\nWhen to use it: Correct a bill before a person sends it.\n\nThis replaces the draft. Fields that you leave out are cleared, and the usual tax rate is not added again.",
         "tags": [
           "Quotes and invoices"
         ],
