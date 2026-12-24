@@ -54,7 +54,7 @@ ${way("out", "Send updates out", "Add a step to an automation, and it posts to y
 <ul class="groups">${families.map((f, i) => `<li><a href="api-reference.html#module-${i + 1}">${esc(f)}<small>${esc(about[f].purpose)}</small><span>${count(f)} calls</span></a></li>`).join("")}</ul>
 <h2 id="more">Keys, files and help</h2>
 <ul class="cards two">
-${more("key", "manage.html", "Manage keys and webhooks", "Create or revoke a key, and see webhook deliveries.")}
+${more("key", "manage.html", "Manage keys and webhooks", "Create, rotate or revoke a key, and see webhook deliveries.")}
 ${more("flask", "beta.html#try", "Try a Beta call", "Simulate it in the page. Nothing is sent.")}
 ${more("file", "lydiacrm-openapi.json", "Download the OpenAPI file", `Import all ${ops.length} calls into Postman, Insomnia or a code generator.`, " download")}
 ${more("help", "../docs.html", "Help Centre", "Guides for using LydiaCRM.")}
@@ -68,7 +68,7 @@ ${more("help", "../docs.html", "Help Centre", "Guides for using LydiaCRM.")}
     body: `${home("Quick Start")}<h1>Make your first request</h1><p class="lead">You need a LydiaCRM workspace where you are an owner or admin. The first request only reads, so it changes nothing.</p>
 ${aboutBox([["Purpose", 'To get from no key to a first real answer from your own workspace.'], ["Use it when", 'You connect something to LydiaCRM for the first time, or a connection stopped and you want to test it on its own.'], ["How it works", 'You create a key, send one request with it and check the answer. The same key and address then work in your code, in n8n and in Make.']])}
 <ol class="steps">
-<li><h2 id="key">Create a key</h2><p>Open <a href="manage.html">Manage</a>, sign in and choose <b>API keys</b>. Give the key a name, leave <b>Read contacts</b> ticked and create it.</p><p>The key shows once. Put it in your tool's password store, and never in a web page, a shared document or a chat.</p></li>
+<li><h2 id="key">Create a key</h2><p>Open <a href="manage.html">Manage</a>, sign in and choose <b>API keys</b>. Manage needs two-step sign-in, which you turn on in LydiaCRM under Settings, Account. Give the key a name, leave <b>Read contacts</b> ticked and create it.</p><p>The key shows once. Put it in your tool's password store, and never in a web page, a shared document or a chat.</p></li>
 <li><h2 id="settings">Set two values</h2><p>The code reads your address and key from the environment, so neither ends up in a file that you share.</p>
 ${codebox("Terminal", 'export LYDIA_BASE_URL="https://your-lydiacrm-address"\nread -rs LYDIA_API_KEY && export LYDIA_API_KEY')}
 <p><code>LYDIA_BASE_URL</code> is the address where you sign in to LydiaCRM, with no slash at the end. After the second line, paste the key and press Enter. It does not show on the screen.</p></li>
@@ -143,13 +143,13 @@ ${card("api-reference.html#post-quotes", "Create a quote", "Draft a priced quote
 ${card("api-reference.html#get-visits-due", "List repeat visits that could not be booked", "Find the visits in a series that clash and need a person.")}</ul>
 <p>On any call, choose <b>Try it</b>. It starts in Simulate, which sends nothing and shows the example answer.</p>
 <h2 id="keys">How Beta keys differ</h2>${table("Quick Start and Beta keys", ["", "Quick Start", "Beta"], [
-      ["Starts with", "<code>lyd_</code>", "<code>lydb_</code>"], ["Works in", "Live workspaces", "A sandbox only"], ["Reaches", `The ${quick.length} Quick Start calls that you tick`, "The exact Beta calls and branches that you tick"], ["Lasts", "Until you revoke it", "1 hour to 7 days"], ["Stops when", "You revoke it", "You revoke or rotate it, it expires, or the workspace opts out"],
+      ["Starts with", "<code>lyd_</code>", "<code>lydb_</code>"], ["Works in", "Live workspaces", "A sandbox only"], ["Reaches", `The ${quick.length} Quick Start calls that you tick`, "The exact Beta calls and branches that you tick"], ["Lasts", "Until you revoke it", "1 hour to 7 days"], ["Stops when", "You revoke or rotate it", "You revoke or rotate it, it expires, or the workspace opts out"],
     ])}
 <h2 id="refusals">Two calls that refuse on purpose</h2><p>${refused.map((o) => link(o.id)).join(" and ")} always answer 403 to an API key. A visit is proof that work was done, so a signed-in team member records it. The reference still describes both calls, so that you can plan around them.</p>
 <h2 id="evidence">What has been tested</h2>${table("Test runs with fake data", ["Where", "Result"], [
       ["Hosted sandbox, over its public address, 24 December 2026", "62 of 64 Beta calls passed, and the other two refused as designed. All 4 Quick Start calls and all 22 key and sign-in checks passed. One signed webhook arrived."],
       ["Private sandbox, 24 December 2026", `All ${s.operations} examples in the reference answered as written, and so did ${s.validation_checks + s.rule_checks} checks of wrong or missing values.`],
-      ["n8n workflows for all calls", "Not done yet. n8n reached the sandbox and was refused without a key, as it should be."],
+      ["n8n workflows for all 68 calls, against the hosted sandbox, 24 December 2026", "66 calls answered as expected, and the two that refuse on purpose did. None failed. One signed webhook arrived in n8n."],
       ["Try it from this website to the hosted sandbox", "Not done yet. The sandbox does not accept requests from this site."],
     ])}
 <h2 id="feedback">Give feedback</h2><p>Sign in to LydiaCRM and choose <b>Feedback</b> in the top bar. On a phone, look for the speech bubble with a plus sign. Choose <b>Bug</b>, <b>Idea</b> or <b>Other</b>, paste the notes below and send them. Nothing on this page is sent for you.</p>
@@ -197,30 +197,30 @@ ${codebox("Same key again · 200", pretty({ data: { duplicate: true, received: t
 ${aboutBox([["Purpose", 'To tell another system when something happens in LydiaCRM.'], ["Use it when", 'Your own system must act on a change, such as a won deal, without asking the API again and again.'], ["How it works", 'An automation reaches the step and posts JSON to your address. Your server checks the signature, saves the event and answers.']])}
 ${note("<p>You decide in the automation what sets it off, such as a new tag, a form or a deal that moves. There is no separate list of events to subscribe to.</p>")}
 <h2 id="choose">Choose the step</h2>${table("The two steps that post to your system", ["", "Connected-app request", "Send a webhook"], [
-      ["Address", "The endpoint that you connect in Manage", "Typed into the step"], ["Signing secret", "The one that you enter in Manage, so you can check it", "Signed, but you cannot see the secret yet, so you cannot check it"],
-      ["Body", "The fields that you choose in the step", "The contact, or your own JSON"], ["If your server fails", "Sent once. Check your server before you run it again.", "Sent up to 3 times"], ["Shown in Delivery history", "Not yet. Look at the automation run.", "Yes"],
+      ["Address", "The endpoint that you connect in Manage", "Typed into the step"], ["Signing secret", "The one that you enter in Manage", "The one that you enter in Manage. Without one there, LydiaCRM signs with a secret of its own that you cannot check."],
+      ["Body", "The fields that you choose in the step", "The contact, or your own JSON"], ["If your server fails", "Sent once. Check your server before you run it again.", "Sent up to 3 times"], ["Shown in Delivery history", "Yes", "Yes"],
     ])}
-<p>Use <b>Connected-app request</b> when you must be sure that a call came from LydiaCRM. Use <b>Send a webhook</b> when you want retries.</p>
+<p>Use <b>Send a webhook</b> when you want retries. Use <b>Connected-app request</b> when a repeat would do harm, because it is sent once. Enter a signing secret in Manage first, so that you can check calls from both.</p>
 <ol class="steps">
 <li><h2 id="connect">Connect your endpoint</h2><p>Open <a href="manage.html">Manage</a>, sign in and choose <b>Outgoing webhooks</b>. Enter an <code>https://</code> address that you control and a long random signing secret. Keep the same secret on your server as <code>LYDIA_SIGNING_SECRET</code>.</p>${codebox("Make a signing secret", "openssl rand -hex 32")}<p>In n8n, use the address of a <b>Webhook</b> node. In Make, use a <b>Custom webhook</b>. Addresses on a private network are refused.</p></li>
 <li><h2 id="step">Add the step</h2><p>In LydiaCRM, open an automation, add <b>Connected-app request</b> and pick your connection. Use made-up contacts while you test.</p></li>
 <li><h2 id="receive">Answer quickly</h2><p>Check the signature, save the event, and answer with any 2xx status within 10 seconds. Do slow work afterwards.</p></li>
 </ol>
 <h2 id="example">What arrives</h2>
-${codebox("Headers", "Content-Type: application/json\nUser-Agent: Lydia-CRM-Webhook/1\nX-Lydia-Timestamp: 1798104920\nX-Lydia-Signature: sha256=<64 hexadecimal characters>")}
+${codebox("Headers", "Content-Type: application/json\nUser-Agent: Lydia-CRM-Webhook/1\nX-Lydia-Timestamp: 1798104920\nX-Lydia-Signature: sha256=<64 hexadecimal characters>\nX-Lydia-Event-Id: evt_22222222222242228222222222222222\nX-Lydia-Delivery-Attempt: 1")}
 ${codebox("Body of Send a webhook", pretty(sent))}
-<p>This is a shortened copy of a real call from a sandbox. <code>contact</code> holds the whole contact, plus the trigger and what set it off. The body of a Connected-app request is the object that you build in the step, with nothing added.</p>
+<p>This is a shortened copy of a real call from a sandbox. <code>contact</code> holds the whole contact, plus the trigger and what set it off. The last two headers come with Send a webhook only. The body of a Connected-app request is the object that you build in the step, with nothing added.</p>
 <h2 id="signature">Check the signature</h2><p>The signature is an HMAC-SHA256 of the timestamp, a full stop and the raw body. Use the body exactly as it arrived, before anything parses it. Refuse a call that is more than 5 minutes old, so that a copied call cannot be sent again later.</p>
 ${languages("Check that a call is genuine", verify)}
-<p>This works for <b>Connected-app request</b>, which signs with the secret from Manage. If you leave the secret empty there, the call has no signature.</p>
+<p>This works for both steps once you have entered a signing secret in Manage. If you leave it empty, Send a webhook still carries a signature, but LydiaCRM made it with a secret of its own, so you cannot check it. A Connected-app request then has none.</p>
 <h2 id="retries">Retries</h2>${table("What each step does with your answer", ["Your answer", "Send a webhook", "Connected-app request"], [
       ["Any 2xx", "Delivered", "Delivered"], ["4xx", "Failed at once, with no retry", "Failed at once"], ["5xx, or nothing within 10 seconds", "Tried again after about 5 seconds, then after about 10 more. After 3 attempts it is marked as failed.", "Failed at once. Check whether your server did the work before you run it again."],
     ])}
-<h2 id="duplicates">Handle duplicates</h2><p>If your answer gets lost, the same event can arrive twice. The time, the signature and <code>sent_at</code> change with each attempt, and there is no delivery ID, so none of them shows a repeat. Add your own ID to the body, such as a deal or an order number, and skip an ID that you have handled.</p>
-<h2 id="history">Check a delivery</h2><p>In <a href="manage.html">Manage</a>, choose <b>Outgoing webhooks</b> to see the newest <b>Send a webhook</b> deliveries. For a Connected-app request, open the automation run in LydiaCRM.</p>
-${table("Examples from a sandbox", ["Outcome", "Detail", "What it means"], [["Succeeded", "Step executed", "Your server answered with a 2xx status."], ["Failed", "the receiving address refused the call (status 400)", "Your server said no. Fix the address or the body, then run the automation again."], ["Failed", "automation webhook:  (status 500)", "All 3 attempts failed. Look at your server's log."]])}
+<h2 id="duplicates">Handle duplicates</h2><p>If your answer gets lost, the same event can arrive twice. For Send a webhook, <code>X-Lydia-Event-Id</code> stays the same on every attempt, so save it and skip an ID that you have handled. The signature does not cover this header. <code>X-Lydia-Delivery-Attempt</code> counts the attempts. A Connected-app request is sent once and has no event ID, so add your own to its body, such as an order number.</p>
+<h2 id="history">Check a delivery</h2><p>In <a href="manage.html">Manage</a>, choose <b>Outgoing webhooks</b> to see the newest deliveries of both steps. For the other steps of the same run, open the automation in LydiaCRM.</p>
+${table("Examples from a sandbox", ["Outcome", "Detail", "What it means"], [["Succeeded", "Step executed", "Your server answered with a 2xx status."], ["Failed", "the receiving address refused the call (status 400)", "Your server said no. Fix the address or the body, then run the automation again."], ["Failed", "the receiving address had a server error (status 500); server errors are retried up to 3 times", "All 3 attempts failed. Look at your server's log."]])}
 <h2 id="problems">Common problems</h2>${table("Problems and fixes", ["What you see", "Likely cause", "Fix"], [
-      ["The signature never matches", "The body was parsed and written out again, or the call came from Send a webhook", "Use the raw body, and use Connected-app request"], ["The signature matches only sometimes", "Your server's clock is off by over 5 minutes", "Turn on automatic time"], ["Nothing arrives", "The automation is off, or its trigger did not fire", "Open the automation's runs first"], ["Blocked as a private network", "The address is not public", "Use a public https:// address"], ["The endpoint did not respond within 10 seconds", "Your server does the work before it answers", "Save the event, answer, then do the work"],
+      ["The signature never matches", "The body was parsed and written out again, or no signing secret is entered in Manage", "Use the raw body, and enter the same secret in Manage and on your server"], ["The signature matches only sometimes", "Your server's clock is off by over 5 minutes", "Turn on automatic time"], ["Nothing arrives", "The automation is off, or its trigger did not fire", "Open the automation's runs first"], ["Blocked as a private network", "The address is not public", "Use a public https:// address"], ["The endpoint did not respond within 10 seconds", "Your server does the work before it answers", "Save the event, answer, then do the work"],
     ])}
 <p>Signatures, retries and outcomes were checked in a private sandbox on 24 December 2026. The hosted sandbox also delivered one signed webhook to a test receiver.</p>`,
   };
@@ -229,12 +229,12 @@ ${table("Examples from a sandbox", ["Outcome", "Detail", "What it means"], [["Su
   const console_ = fs.readFileSync(path.join(__dirname, "manage-console.html"), "utf8");
   defs["manage.html"] = {
     title: "Manage", description: "Sign in to create and revoke API keys and to set up webhooks.", noindex: true, csp: { "connect-src": "https://lydiacrm.duckdns.org" }, scripts: [], after: ["manage.js"],
-    body: `${home("Manage")}<h1>Manage keys and webhooks</h1><p class="lead">Sign in as the owner or an admin of a workspace. Keys and webhooks are managed here, and nowhere else.</p>
-${aboutBox([["Purpose", 'To decide which tools can reach your workspace, and to stop one at any time.'], ["Use it when", 'You need a new key or webhook, want to see what arrived, or think that a key has leaked.'], ["How it works", 'You sign in, pick a tab, and create or revoke what you need. A revoked key stops on its next request.']])}
+    body: `${home("Manage")}<h1>Manage keys and webhooks</h1><p class="lead">Sign in as the owner or an admin of a workspace, with two-step sign-in turned on. Keys and webhooks are managed here, and nowhere else.</p>
+${aboutBox([["Purpose", 'To decide which tools can reach your workspace, and to stop one at any time.'], ["Use it when", 'You need a new key or webhook, want to see what arrived, or think that a key has leaked.'], ["How it works", 'You sign in, pick a tab, and create, rotate or revoke what you need. A revoked or rotated key stops on its next request.']])}
 <noscript><div class="note warn"><p>Turn on JavaScript to sign in. Do not type a password before then.</p></div></noscript>
 ${console_}
 <section aria-label="Help with this page"><h2 id="connect">If sign-in cannot connect</h2><p>Nothing has been created or changed. This page can reach LydiaCRM only from the official Developers site, and only for sign-in, keys, webhooks and branches. Check the address of this page, then try again later. Never type your password into a copy of this page.</p>
-<h2 id="safety">How this page protects you</h2><ul><li>Two-step sign-in works here as it does in LydiaCRM.</li><li>Your sign-in stays in this tab's memory. Closing the tab or signing out removes it from here.</li><li>A key shows once, right after you create it.</li><li>Revoking a key stops it on its next request.</li></ul></section>`,
+<h2 id="safety">How this page protects you</h2><ul><li>Two-step sign-in is required here, even if your LydiaCRM sign-in does not ask for it. Turn on <b>Multi-factor sign-in</b> in LydiaCRM under Settings, Account.</li><li>Your sign-in only opens keys and webhooks, and ends after 30 minutes. Signing out ends it at once.</li><li>It stays in this tab's memory. Closing the tab removes it from here, but only signing out ends it before the 30 minutes are over.</li><li>A key shows once, right after you create or rotate it.</li><li>Revoking or rotating a key stops the old one on its next request.</li><li><b>Changes</b> lists who created, rotated or revoked a key, or changed a webhook, and when.</li></ul></section>`,
   };
   return defs;
 };

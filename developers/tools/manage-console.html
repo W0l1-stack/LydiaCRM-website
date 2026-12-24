@@ -13,7 +13,7 @@
     <label>Code from your authenticator app <input name="code" inputmode="numeric" autocomplete="one-time-code" required></label>
     <button type="submit" disabled>Continue</button>
   </form>
-  <p class="muted">Your sign-in stays in this tab only. Signing out here removes it from the page, and LydiaCRM ends it when it expires.</p>
+  <p class="muted">Your sign-in stays in this tab only. Signing out ends it at once, and it ends by itself after 30 minutes.</p>
   <p id="signin-status" role="status" aria-live="polite"></p>
 </section>
 
@@ -23,6 +23,7 @@
     <button role="tab" type="button" aria-selected="true" aria-controls="tab-keys" id="t-keys">API keys</button>
     <button role="tab" type="button" aria-selected="false" aria-controls="tab-incoming" id="t-incoming">Incoming webhooks</button>
     <button role="tab" type="button" aria-selected="false" aria-controls="tab-outgoing" id="t-outgoing">Outgoing webhooks</button>
+    <button role="tab" type="button" aria-selected="false" aria-controls="tab-activity" id="t-activity">Changes</button>
   </div>
 
   <p id="console-status" role="status" aria-live="polite"></p>
@@ -59,7 +60,7 @@
       <button type="button" id="enroll-on">Opt in with the selected branches</button> <button type="button" class="quiet" id="enroll-off">Opt out</button>
     </section>
     <h2>Keys</h2>
-    <table id="keys-table"><caption>Keys for this workspace. Revoking stops a key at once.</caption><thead><tr><th>Name</th><th>Type</th><th>Starts with</th><th>Access</th><th>Last used</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table>
+    <table id="keys-table"><caption>Keys for this workspace. Revoking or rotating stops a key at once.</caption><thead><tr><th>Name</th><th>Type</th><th>Starts with</th><th>Access</th><th>Last used</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table>
     <details id="beta-events" hidden><summary>Recent Beta decisions</summary><table><caption>The newest calls with a Beta key</caption><thead><tr><th>When</th><th>Operation</th><th>Outcome</th><th>Reason</th><th>Request ID</th></tr></thead><tbody></tbody></table></details>
   </div>
 
@@ -71,12 +72,18 @@
 
   <div role="tabpanel" id="tab-outgoing" aria-labelledby="t-outgoing" hidden>
     <section class="panel"><h2>Endpoint</h2><p id="out-status">Loading…</p>
-      <form id="out-form" method="post"><label>Tool <select name="provider"><option value="n8n_webhook">n8n</option><option value="make_webhook">Make</option><option value="custom_webhook">Other</option></select></label><label>Endpoint URL <input name="url" type="url" required placeholder="https://"></label><label>Signing secret (recommended) <input name="signing_secret" type="password" autocomplete="off"></label><button type="submit">Connect endpoint</button> <button type="button" class="quiet" id="out-disconnect">Disconnect</button></form>
-      <p class="muted">The <b>Connected-app request</b> step in an automation posts here and signs with this secret. <a href="outgoing-webhooks.html#signature">How to check the signature</a>.</p>
+      <form id="out-form" method="post"><label>Tool <select name="provider"><option value="n8n_webhook">n8n</option><option value="make_webhook">Make</option><option value="custom_webhook">Other</option></select></label><label>Endpoint URL <input name="url" type="url" required placeholder="https://"></label><label>Signing secret (recommended) <input name="signing_secret" type="password" autocomplete="off"></label><button type="button" class="quiet" id="make-secret">Make a secret</button><button type="submit">Connect endpoint</button> <button type="button" class="quiet" id="out-disconnect">Disconnect</button></form>
+      <p class="muted">The <b>Connected-app request</b> step in an automation posts here. That step and <b>Send a webhook</b> both sign with this secret. Without one, you cannot check who sent a call. <a href="outgoing-webhooks.html#signature">How to check the signature</a>.</p>
     </section>
     <h2>Delivery history</h2>
     <p><button type="button" class="quiet" id="out-refresh">Refresh</button></p>
-    <table id="out-table"><caption>The newest “Send a webhook” steps. Look for a Connected-app request in its automation run.</caption><thead><tr><th>When</th><th>Outcome</th><th>Automation</th><th>Detail</th></tr></thead><tbody></tbody></table>
+    <table id="out-table"><caption>The newest “Send a webhook” and “Connected-app request” steps.</caption><thead><tr><th>When</th><th>Outcome</th><th>Automation</th><th>Detail</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div role="tabpanel" id="tab-activity" aria-labelledby="t-activity" hidden>
+    <h2>Changes</h2>
+    <p><button type="button" class="quiet" id="activity-refresh">Refresh</button></p>
+    <table id="activity-table"><caption>Who changed a key or a webhook. Keys and secrets are never in this list.</caption><thead><tr><th>When</th><th>Who</th><th>Change</th><th>Item</th></tr></thead><tbody></tbody></table>
   </div>
   
 </section>

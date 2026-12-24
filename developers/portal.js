@@ -16,10 +16,12 @@
   }
 
   // ---------------------------------------------------------------- copy
+  const clearing = new WeakMap();
   async function copy(text, said) {
     try { await navigator.clipboard.writeText(text); said.textContent = "Copied"; }
     catch { said.textContent = "Could not copy. Select the text instead."; }
-    setTimeout(() => { said.textContent = ""; }, 4000);
+    // A second copy starts its own four seconds, so an older timer can't clear it.
+    clearTimeout(clearing.get(said)); clearing.set(said, setTimeout(() => { said.textContent = ""; }, 4000));
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-copy]"); if (!b) return;

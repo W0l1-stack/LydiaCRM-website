@@ -38,7 +38,7 @@ const aborts=[]; class AbortMock{constructor(){this.signal={};} abort(){aborts.p
 let resolve; const fakeFetch=()=>new Promise(r=>resolve=r);
 const hooks={};
 const code=SOURCE.replace(/\}\)\(\);\s*$/, "Object.assign(hooks,{state,api,signOut});})();");
-new Function("document","Node","AbortController","fetch","hooks",code)(doc,NodeMock,AbortMock,fakeFetch,hooks);
+new Function("document","Node","AbortController","fetch","hooks","location",code)(doc,NodeMock,AbortMock,fakeFetch,hooks,{hostname:"developers.lydiacrm.duckdns.org",hash:""});
 if(get("#signin-form button").disabled)throw Error("form not enabled after setup");
 Object.assign(hooks.state,{env:{api:"https://example.test"},token:"fake",me:{email:"a"},branches:[1],betaOps:[1],enrollment:{}});
 for(const sel of ["#keys-table tbody","#hooks-table tbody","#deliveries tbody","#out-table tbody","#beta-events tbody","#enroll-branches","#who","#secret-value"]) get(sel).textContent="private";
