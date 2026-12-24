@@ -390,7 +390,7 @@
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
   // ---------------------------------------------------------------- changes
-  const CHANGES = { key_created: 'Created a key', key_rotated: 'Rotated a key', key_revoked: 'Revoked a key', incoming_created: 'Created an incoming webhook', incoming_deleted: 'Deleted an incoming webhook', endpoint_connected: 'Connected the outgoing endpoint', endpoint_disconnected: 'Disconnected the outgoing endpoint' };
+  const CHANGES = { key_created: 'Created a key', key_rotated: 'Rotated a key', key_revoked: 'Revoked a key', incoming_created: 'Created an incoming webhook', incoming_deleted: 'Deleted an incoming webhook', endpoint_connected: 'Connected the outgoing endpoint', endpoint_disconnected: 'Disconnected the outgoing endpoint', beta_on: 'Opted in to Beta', beta_off: 'Opted out of Beta', beta_key_created: 'Created a Beta key', beta_key_rotated: 'Rotated a Beta key', beta_key_revoked: 'Revoked a Beta key' };
   async function loadActivity() {
     try {
       const list = await api('GET', '/developer/activity');
