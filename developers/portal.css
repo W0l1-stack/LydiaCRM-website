@@ -9,6 +9,7 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:1rem;top:-6rem;background:#fff;padding:.6rem 1rem;z-index:30}.skip:focus{top:.6rem}
 h1,h2,h3,h4{color:var(--navy);line-height:1.25;margin:0}
+h1,h2{text-wrap:balance}
 h1{font-size:clamp(1.7rem,6vw,2.5rem);letter-spacing:-.02em}
 h2{font-size:1.35rem;margin-top:2.4rem}h3{font-size:1.08rem;margin-top:1.6rem}h4{font-size:.95rem;margin-top:1.2rem}
 p{margin:.7rem 0}ul,ol{padding-left:1.3rem;margin:.7rem 0}li{margin:.3rem 0}
@@ -86,6 +87,7 @@ details{margin:.6rem 0}summary{cursor:pointer;color:var(--blue);font-weight:650;
 .codebar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem .6rem .5rem .9rem;background:#1b3560}
 .codebar .name{font-weight:650;font-size:.88rem;flex:1;min-width:6rem}
 .codebar select,.codebar button{font:inherit;font-size:.86rem;min-height:36px;border-radius:6px;border:1px solid #5f7bab;background:#fff;color:var(--navy);padding:.2rem .55rem}
+.codebar .said:empty{margin-left:-.5rem}
 .codebar button{cursor:pointer;font-weight:650}
 .codebar :focus-visible,.codebox pre:focus-visible{outline-color:#9cc0ff}
 .codebox pre{margin:0;padding:.95rem;overflow:auto;max-height:32rem;tab-size:4}
@@ -110,7 +112,6 @@ textarea{min-height:15rem;font:.85rem/1.5 var(--mono);width:100%;resize:vertical
 .hero h1{color:#fff;max-width:20ch}.hero .pitch>p{max-width:36rem;font-size:1.05rem}
 .hero .eyebrow{margin:0 0 .5rem;font-size:.82rem;font-weight:700;color:#b9d0ff}
 .hero .find{text-align:left;font-size:.98rem;width:100%;max-width:27rem;justify-content:flex-start;background:rgba(255,255,255,.1);color:#fff;border-color:#8fa9dc;font-weight:500;white-space:normal}
-.hero .find::before{content:"";flex:none;width:.8rem;height:.8rem;border:2px solid currentColor;border-radius:50%;margin-right:.3rem;box-shadow:.42rem .42rem 0 -.29rem currentColor}
 .hero .find:hover{background:rgba(255,255,255,.18)}
 .hero .bright{background:#fff;color:var(--blue-dark);border-color:#fff}.hero .bright:hover{background:#dfe9ff}
 .hero .ghost{background:transparent;border-color:#8fa9dc}.hero .ghost:hover{background:rgba(255,255,255,.12)}
@@ -118,7 +119,8 @@ textarea{min-height:15rem;font:.85rem/1.5 var(--mono);width:100%;resize:vertical
 .hero a:not(.btn){color:#cfe0ff}
 .demo{min-width:0;margin-top:1.4rem}.demo .codebox{background:#0b1c3a;border:1px solid #3a5a97;margin:0 0 .7rem}.demo .codebar{background:#17305c}.demo .small{margin:.2rem 0 0;font-size:.86rem;color:#cfdcf5}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
-.icon{display:block;flex:none}
+@media(max-width:619px){.hero .actions .btn{width:100%}}
+.icon{display:block;flex:none}.find .icon{width:1.2rem;height:1.2rem;margin-right:.2rem}
 .trio{counter-reset:trio;list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .trio li{counter-increment:trio;margin:0}.trio li+li{border-top:1px solid var(--line)}
 .trio a{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:0 .85rem;padding:.9rem 1.1rem;text-decoration:none;color:var(--muted);height:100%;align-content:start}
