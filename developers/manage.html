@@ -1,29 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Manage API Keys &amp; Webhooks · LydiaCRM Developers</title><link rel="stylesheet" href="developers.css"><link rel="stylesheet" href="manage.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="../index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="140"></a><a class="header-current" href="index.html">Developers</a><a class="help" href="../docs.html">Help Centre</a></header><div class="layout"><nav aria-label="Developer documentation"><a href="index.html">Overview</a><a href="quickstart.html">API quickstart</a><a href="api-reference.html">API reference</a><a href="beta.html">Beta preview</a><a href="incoming-webhooks.html">Incoming webhooks</a><a href="outgoing-webhooks.html">Outgoing webhooks</a><a href="manage.html" aria-current="page">Manage API Keys &amp; Webhooks</a></nav><main id="main">
-<p class="eyebrow">SIGNED-IN CONSOLE</p>
-<h1>Manage API Keys &amp; Webhooks</h1>
-<p class="lead">Create, rotate and revoke API keys, and set up and monitor webhooks for one LydiaCRM workspace. Sign in with that workspace's owner or admin account.</p>
-
+<!-- Built by tools/build.cjs. Edit tools/pages.cjs or tools/contracts.cjs, then build again. -->
+<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://lydiacrm.duckdns.org; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="description" content="Sign in to create and revoke API keys and to set up webhooks."><title>Manage · LydiaCRM Developers</title><link rel="stylesheet" href="portal.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><button type="button" class="btn quiet icon-btn menu" aria-expanded="false" aria-controls="side" hidden>Menu</button><a class="brand" href="../index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="112"></a><a class="area" href="index.html">Developers</a><span class="grow"></span><button type="button" class="btn quiet small" data-find hidden>Search</button><a class="help" href="../docs.html">Help Centre</a></header>
+<div class="shell"><div class="side" id="side"><h2>Developers</h2><nav aria-label="Developer documentation"><a href="index.html">Home</a><a href="quickstart.html">Quick Start</a><a href="api-reference.html">API Reference</a><a href="beta.html">Beta</a><a href="incoming-webhooks.html">Incoming Webhooks</a><a href="outgoing-webhooks.html">Outgoing Webhooks</a><a href="manage.html" aria-current="page">Manage</a></nav></div>
+<main class="content prose-page" id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Developers</a></li><li aria-current="page">Manage</li></ol></nav><h1>Manage keys and webhooks</h1><p class="lead">Sign in as the owner or an admin of a workspace. Keys and webhooks are managed here, and nowhere else.</p>
+<dl class="about"><div><dt>Purpose</dt><dd>To decide which tools can reach your workspace, and to stop one at any time.</dd></div><div><dt>Use it when</dt><dd>You need a new key or webhook, want to see what arrived, or think that a key has leaked.</dd></div><div><dt>How it works</dt><dd>You sign in, pick a tab, and create or revoke what you need. A revoked key stops on its next request.</dd></div></dl>
+<noscript><div class="note warn"><p>Turn on JavaScript to sign in. Do not type a password before then.</p></div></noscript>
 <section id="signin" aria-labelledby="signin-title" class="panel">
   <h2 id="signin-title">Sign in</h2>
-  <form id="signin-form" autocomplete="on">
+  <form id="signin-form" method="post" autocomplete="on">
     <fieldset class="env"><legend>Workspace</legend>
       <label><input type="radio" name="env" value="production" checked> Your LydiaCRM workspace</label>
-      <label><input type="radio" name="env" value="sandbox"> Beta sandbox (synthetic data, separate account)</label>
+      <label><input type="radio" name="env" value="sandbox" disabled> Beta sandbox (not connected yet)</label>
     </fieldset>
     <label>Email <input name="email" type="email" autocomplete="username" required></label>
     <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-    <button type="submit">Sign in</button>
+    <button type="submit" disabled>Sign in</button>
   </form>
-  <form id="mfa-form" hidden>
+  <form id="mfa-form" method="post" hidden>
     <label>Code from your authenticator app <input name="code" inputmode="numeric" autocomplete="one-time-code" required></label>
-    <button type="submit">Continue</button>
+    <button type="submit" disabled>Continue</button>
   </form>
-  <p class="note">Your sign-in stays in this browser tab only and ends when you close it or sign out. Keys are shown once and are never put in a link or this page's address.</p>
+  <p class="muted">Your sign-in stays in this tab only. Signing out here removes it from the page, and LydiaCRM ends it when it expires.</p>
   <p id="signin-status" role="status" aria-live="polite"></p>
 </section>
-
 <section id="console" hidden aria-label="Workspace console">
   <div class="whoami"><span id="who"></span> <button type="button" id="signout" class="quiet">Sign out</button></div>
   <div class="tabs" role="tablist" aria-label="Console sections">
@@ -31,9 +33,9 @@
     <button role="tab" type="button" aria-selected="false" aria-controls="tab-incoming" id="t-incoming">Incoming webhooks</button>
     <button role="tab" type="button" aria-selected="false" aria-controls="tab-outgoing" id="t-outgoing">Outgoing webhooks</button>
   </div>
-
+  <p id="console-status" role="status" aria-live="polite"></p>
   <div role="tabpanel" id="tab-keys" aria-labelledby="t-keys">
-    <form id="key-form" class="panel">
+    <form id="key-form" method="post" class="panel">
       <h2>Create an API key</h2>
       <fieldset class="kind" id="kind-field"><legend>Key type</legend>
         <label><input type="radio" name="kind" value="standard" checked> Quick Start key (live workspace, stable operations)</label>
@@ -46,7 +48,7 @@
         <label><input type="checkbox" name="scope" value="ai-work:read"> Read open AI Work</label>
       </fieldset>
       <div id="beta-fields" hidden>
-        <p class="notice" id="beta-enroll-note"></p>
+        <p class="muted" id="beta-enroll-note"></p>
         <label>Expires after (hours, 1–168) <input name="hours" type="number" min="1" max="168" value="24"></label>
         <fieldset id="beta-branches"><legend>Branches this key may reach</legend></fieldset>
         <fieldset id="beta-ops"><legend>Beta operations</legend><p><button type="button" class="quiet" id="ops-all">Select all</button> <button type="button" class="quiet" id="ops-none">Clear</button></p></fieldset>
@@ -65,25 +67,28 @@
       <button type="button" id="enroll-on">Opt in with the selected branches</button> <button type="button" class="quiet" id="enroll-off">Opt out</button>
     </section>
     <h2>Keys</h2>
-    <div class="scroll"><table id="keys-table"><caption>Keys for this workspace. Revoking stops a key at once.</caption><thead><tr><th>Name</th><th>Type</th><th>Starts with</th><th>Access</th><th>Last used</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table></div>
-    <details id="beta-events" hidden><summary>Recent Beta decisions</summary><div class="scroll"><table><thead><tr><th>When</th><th>Operation</th><th>Outcome</th><th>Reason</th><th>Request ID</th></tr></thead><tbody></tbody></table></div></details>
+    <table id="keys-table"><caption>Keys for this workspace. Revoking stops a key at once.</caption><thead><tr><th>Name</th><th>Type</th><th>Starts with</th><th>Access</th><th>Last used</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table>
+    <details id="beta-events" hidden><summary>Recent Beta decisions</summary><table><caption>The newest calls with a Beta key</caption><thead><tr><th>When</th><th>Operation</th><th>Outcome</th><th>Reason</th><th>Request ID</th></tr></thead><tbody></tbody></table></details>
   </div>
-
   <div role="tabpanel" id="tab-incoming" aria-labelledby="t-incoming" hidden>
-    <form id="hook-form" class="panel"><h2>Create an incoming webhook</h2><label>Name <input name="name" maxlength="80" placeholder="e.g. Website contact form"></label><button type="submit">Create webhook</button></form>
-    <div class="scroll"><table id="hooks-table"><caption>Anything that posts to an address can create or update contacts and start “Webhook received” automations.</caption><thead><tr><th>Name</th><th>Address</th><th>Received</th><th>Last received</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table></div>
-    <section class="panel" id="deliveries" hidden><h2 id="deliveries-title">Delivery history</h2><div class="scroll"><table><thead><tr><th>Received</th><th>Size</th><th>Retry key</th><th>Matched a contact</th></tr></thead><tbody></tbody></table></div></section>
+    <form id="hook-form" method="post" class="panel"><h2>Create an incoming webhook</h2><label>Name <input name="name" maxlength="80" placeholder="e.g. Website contact form"></label><button type="submit">Create webhook</button></form>
+    <table id="hooks-table"><caption>Anything that posts to an address can create or update contacts and start “Webhook received” automations.</caption><thead><tr><th>Name</th><th>Address</th><th>Received</th><th>Last received</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table>
+    <section class="panel" id="deliveries" hidden><h2 id="deliveries-title">Delivery history</h2><table><caption>The newest posts to this address</caption><thead><tr><th>Received</th><th>Size</th><th>Retry key</th><th>Matched a contact</th></tr></thead><tbody></tbody></table></section>
   </div>
-
   <div role="tabpanel" id="tab-outgoing" aria-labelledby="t-outgoing" hidden>
     <section class="panel"><h2>Endpoint</h2><p id="out-status">Loading…</p>
-      <form id="out-form"><label>Tool <select name="provider"><option value="n8n_webhook">n8n</option><option value="make_webhook">Make</option><option value="custom_webhook">Other</option></select></label><label>Endpoint URL <input name="url" type="url" required placeholder="https://"></label><label>Signing secret (optional) <input name="signing_secret" type="password" autocomplete="off"></label><button type="submit">Connect endpoint</button> <button type="button" class="quiet" id="out-disconnect">Disconnect</button></form>
-      <p class="note">LydiaCRM posts to this endpoint when an automation reaches a “Send webhook” step. Add a signing secret so your endpoint can check each request came from LydiaCRM.</p>
+      <form id="out-form" method="post"><label>Tool <select name="provider"><option value="n8n_webhook">n8n</option><option value="make_webhook">Make</option><option value="custom_webhook">Other</option></select></label><label>Endpoint URL <input name="url" type="url" required placeholder="https://"></label><label>Signing secret (recommended) <input name="signing_secret" type="password" autocomplete="off"></label><button type="submit">Connect endpoint</button> <button type="button" class="quiet" id="out-disconnect">Disconnect</button></form>
+      <p class="muted">The <b>Connected-app request</b> step in an automation posts here and signs with this secret. <a href="outgoing-webhooks.html#signature">How to check the signature</a>.</p>
     </section>
     <h2>Delivery history</h2>
-    <div class="scroll"><table id="out-table"><caption>Newest “Send webhook” steps in this workspace's automations.</caption><thead><tr><th>When</th><th>Outcome</th><th>Automation</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+    <p><button type="button" class="quiet" id="out-refresh">Refresh</button></p>
+    <table id="out-table"><caption>The newest “Send a webhook” steps. Look for a Connected-app request in its automation run.</caption><thead><tr><th>When</th><th>Outcome</th><th>Automation</th><th>Detail</th></tr></thead><tbody></tbody></table>
   </div>
-  <p id="console-status" role="status" aria-live="polite"></p>
+  
 </section>
-</main></div><footer>© LydiaCRM · <a href="../security.html">Security</a> · <a href="../privacy.html">Privacy</a></footer>
-<script src="manage.js"></script></body></html>
+<section aria-label="Help with this page"><h2 id="connect">If sign-in cannot connect</h2><p>Nothing has been created or changed. This page can reach LydiaCRM only from the official Developers site, and only for sign-in, keys, webhooks and branches. Check the address of this page, then try again later. Never type your password into a copy of this page.</p>
+<h2 id="safety">How this page protects you</h2><ul><li>Two-step sign-in works here as it does in LydiaCRM.</li><li>Your sign-in stays in this tab's memory. Closing the tab or signing out removes it from here.</li><li>A key shows once, right after you create it.</li><li>Revoking a key stops it on its next request.</li></ul></section>
+</main></div>
+<footer class="foot">© LydiaCRM <a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../docs.html">Help Centre</a></footer>
+<dialog id="finder" aria-label="Search the Developers pages"><div class="finder"><label for="finder-input">Search guides and API calls</label><input id="finder-input" type="search" autocomplete="off" placeholder="For example: create a contact"><p role="status" class="muted"></p><ul></ul><form method="dialog"><button class="btn quiet small">Close</button></form></div></dialog>
+<script src="portal-index.js"></script><script src="portal.js"></script><script src="manage.js"></script></body></html>

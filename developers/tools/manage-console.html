@@ -1,0 +1,82 @@
+<section id="signin" aria-labelledby="signin-title" class="panel">
+  <h2 id="signin-title">Sign in</h2>
+  <form id="signin-form" method="post" autocomplete="on">
+    <fieldset class="env"><legend>Workspace</legend>
+      <label><input type="radio" name="env" value="production" checked> Your LydiaCRM workspace</label>
+      <label><input type="radio" name="env" value="sandbox" disabled> Beta sandbox (not connected yet)</label>
+    </fieldset>
+    <label>Email <input name="email" type="email" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit" disabled>Sign in</button>
+  </form>
+  <form id="mfa-form" method="post" hidden>
+    <label>Code from your authenticator app <input name="code" inputmode="numeric" autocomplete="one-time-code" required></label>
+    <button type="submit" disabled>Continue</button>
+  </form>
+  <p class="muted">Your sign-in stays in this tab only. Signing out here removes it from the page, and LydiaCRM ends it when it expires.</p>
+  <p id="signin-status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="console" hidden aria-label="Workspace console">
+  <div class="whoami"><span id="who"></span> <button type="button" id="signout" class="quiet">Sign out</button></div>
+  <div class="tabs" role="tablist" aria-label="Console sections">
+    <button role="tab" type="button" aria-selected="true" aria-controls="tab-keys" id="t-keys">API keys</button>
+    <button role="tab" type="button" aria-selected="false" aria-controls="tab-incoming" id="t-incoming">Incoming webhooks</button>
+    <button role="tab" type="button" aria-selected="false" aria-controls="tab-outgoing" id="t-outgoing">Outgoing webhooks</button>
+  </div>
+
+  <p id="console-status" role="status" aria-live="polite"></p>
+  <div role="tabpanel" id="tab-keys" aria-labelledby="t-keys">
+    <form id="key-form" method="post" class="panel">
+      <h2>Create an API key</h2>
+      <fieldset class="kind" id="kind-field"><legend>Key type</legend>
+        <label><input type="radio" name="kind" value="standard" checked> Quick Start key (live workspace, stable operations)</label>
+        <label id="beta-kind"><input type="radio" name="kind" value="beta"> Beta sandbox key (sandbox only, expires within 7 days)</label>
+      </fieldset>
+      <label>Name <input name="name" maxlength="80" required placeholder="e.g. Make scenario: new leads"></label>
+      <fieldset id="standard-scopes"><legend>Permissions</legend>
+        <label><input type="checkbox" name="scope" value="contacts:read" checked> Read contacts</label>
+        <label><input type="checkbox" name="scope" value="contacts:write"> Create contacts</label>
+        <label><input type="checkbox" name="scope" value="ai-work:read"> Read open AI Work</label>
+      </fieldset>
+      <div id="beta-fields" hidden>
+        <p class="muted" id="beta-enroll-note"></p>
+        <label>Expires after (hours, 1–168) <input name="hours" type="number" min="1" max="168" value="24"></label>
+        <fieldset id="beta-branches"><legend>Branches this key may reach</legend></fieldset>
+        <fieldset id="beta-ops"><legend>Beta operations</legend><p><button type="button" class="quiet" id="ops-all">Select all</button> <button type="button" class="quiet" id="ops-none">Clear</button></p></fieldset>
+      </div>
+      <button type="submit">Create key</button>
+    </form>
+    <div id="secret" class="panel secret" hidden aria-live="polite">
+      <h2>Copy this key now</h2>
+      <p>It won't be shown again. Store it in your tool's credential store, for example a Make keychain or an n8n credential.</p>
+      <code id="secret-value"></code> <button type="button" id="copy-secret">Copy</button> <button type="button" class="quiet" id="hide-secret">I've stored it</button>
+    </div>
+    <section class="panel" id="beta-enrollment" hidden>
+      <h2>Beta opt-in for this sandbox workspace</h2>
+      <p>Beta keys work only while this workspace is opted in. Opting out stops every Beta key on its next request; opting in again starts fresh and does not bring old keys back.</p>
+      <div id="enroll-branches"></div>
+      <button type="button" id="enroll-on">Opt in with the selected branches</button> <button type="button" class="quiet" id="enroll-off">Opt out</button>
+    </section>
+    <h2>Keys</h2>
+    <table id="keys-table"><caption>Keys for this workspace. Revoking stops a key at once.</caption><thead><tr><th>Name</th><th>Type</th><th>Starts with</th><th>Access</th><th>Last used</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table>
+    <details id="beta-events" hidden><summary>Recent Beta decisions</summary><table><caption>The newest calls with a Beta key</caption><thead><tr><th>When</th><th>Operation</th><th>Outcome</th><th>Reason</th><th>Request ID</th></tr></thead><tbody></tbody></table></details>
+  </div>
+
+  <div role="tabpanel" id="tab-incoming" aria-labelledby="t-incoming" hidden>
+    <form id="hook-form" method="post" class="panel"><h2>Create an incoming webhook</h2><label>Name <input name="name" maxlength="80" placeholder="e.g. Website contact form"></label><button type="submit">Create webhook</button></form>
+    <table id="hooks-table"><caption>Anything that posts to an address can create or update contacts and start “Webhook received” automations.</caption><thead><tr><th>Name</th><th>Address</th><th>Received</th><th>Last received</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table>
+    <section class="panel" id="deliveries" hidden><h2 id="deliveries-title">Delivery history</h2><table><caption>The newest posts to this address</caption><thead><tr><th>Received</th><th>Size</th><th>Retry key</th><th>Matched a contact</th></tr></thead><tbody></tbody></table></section>
+  </div>
+
+  <div role="tabpanel" id="tab-outgoing" aria-labelledby="t-outgoing" hidden>
+    <section class="panel"><h2>Endpoint</h2><p id="out-status">Loading…</p>
+      <form id="out-form" method="post"><label>Tool <select name="provider"><option value="n8n_webhook">n8n</option><option value="make_webhook">Make</option><option value="custom_webhook">Other</option></select></label><label>Endpoint URL <input name="url" type="url" required placeholder="https://"></label><label>Signing secret (recommended) <input name="signing_secret" type="password" autocomplete="off"></label><button type="submit">Connect endpoint</button> <button type="button" class="quiet" id="out-disconnect">Disconnect</button></form>
+      <p class="muted">The <b>Connected-app request</b> step in an automation posts here and signs with this secret. <a href="outgoing-webhooks.html#signature">How to check the signature</a>.</p>
+    </section>
+    <h2>Delivery history</h2>
+    <p><button type="button" class="quiet" id="out-refresh">Refresh</button></p>
+    <table id="out-table"><caption>The newest “Send a webhook” steps. Look for a Connected-app request in its automation run.</caption><thead><tr><th>When</th><th>Outcome</th><th>Automation</th><th>Detail</th></tr></thead><tbody></tbody></table>
+  </div>
+  
+</section>
