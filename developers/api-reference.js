@@ -10,7 +10,10 @@
   const legacy = { "list-contacts": "get-contacts", "read-contact": "get-contacts-id", "create-contact": "post-contacts", "read-ai-work": "get-ai-work" };
   const title = document.title;
 
+  // The drop-downs show what the filters hold, also when a link or Clear set them.
+  const sync = () => [stage, method].forEach((s) => s.dispatchEvent(new Event("lydia-sync")));
   function filter() {
+    sync();
     const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean); let total = 0;
     for (const g of groups) {
       let n = 0;

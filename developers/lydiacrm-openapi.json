@@ -18,31 +18,40 @@
   ],
   "tags": [
     {
-      "name": "Contacts, tags and sites"
+      "name": "Contacts, tags and sites",
+      "description": "To keep the people you serve, and the places where you serve them, the same in every tool. A contact is a person or a company. A tag groups contacts. A service site is an address where you work for one of them."
     },
     {
-      "name": "Pipeline and deals"
+      "name": "Pipeline and deals",
+      "description": "To track each sale from the first talk to won or lost. A pipeline is an ordered list of stages. A deal belongs to one contact and sits in one stage."
     },
     {
-      "name": "Tasks"
+      "name": "Tasks",
+      "description": "To give your team follow-ups, and to see which ones are late. A task can have an owner and a due time. It can link to a record, such as a contact or a job, and wait on other tasks."
     },
     {
-      "name": "Work and AI Work"
+      "name": "Work and AI Work",
+      "description": "To show what needs a person, and what Lydia suggests, outside LydiaCRM. The Action Center lists what needs attention. AI Work holds Lydia's suggestions, with the reason for each. These calls only read."
     },
     {
-      "name": "Requests and support"
+      "name": "Requests and support",
+      "description": "To handle what customers ask for, from the first message to an answer. A service request asks for work, such as a quote or a visit. A support ticket tracks a problem until it is solved."
     },
     {
-      "name": "Forms and bookings"
+      "name": "Forms and bookings",
+      "description": "To read what customers send and book. A submission is one filled-in form. An appointment type is something that people can book. These calls only read."
     },
     {
-      "name": "Jobs and visits"
+      "name": "Jobs and visits",
+      "description": "To plan work and send the right person to it. A job is the work that you agreed to do. A visit is one trip to do it, with a start, an end and a person."
     },
     {
-      "name": "Quotes and invoices"
+      "name": "Quotes and invoices",
+      "description": "To prepare prices and bills, and to follow what is owed. The API makes drafts only. A team member checks and sends each one from LydiaCRM."
     },
     {
-      "name": "Automation visibility"
+      "name": "Automation visibility",
+      "description": "To check that your automations run, and to find out why one stopped. An automation is a set of steps that a trigger starts. A run is one contact's way through those steps. These calls only read."
     }
   ],
   "paths": {
@@ -50,7 +59,7 @@
       "get": {
         "operationId": "get-contacts",
         "summary": "List contacts",
-        "description": "Find contacts, or sync them to another tool a page at a time.\n\nPaging starts only when you send limit, offset or lifecycle. Without any of them the answer holds every contact, archived ones included, newest first.\n\nmeta.count is the number returned. In paged answers meta.total is the number that match.",
+        "description": "To get the contacts in your workspace, all of them or only those that match a filter.\n\nEach contact comes back whole, with its tags, custom fields and address. Filters work together, so tag and source find contacts that match both. Reading changes nothing.\n\nWhen to use it: Find contacts, or sync them to another tool a page at a time.\n\nPaging starts only when you send limit, offset or lifecycle. Without any of them the answer holds every contact, archived ones included, newest first.\n\nmeta.count is the number returned. In paged answers meta.total is the number that match.",
         "tags": [
           "Contacts, tags and sites"
         ],
@@ -322,7 +331,7 @@
       "post": {
         "operationId": "post-contacts",
         "summary": "Create a contact",
-        "description": "Add a lead from a form, a spreadsheet or another CRM.\n\nCreating a contact can start automations with the New contact trigger.\n\nLydiaCRM does not merge duplicates on this call. Search by email first if your source can repeat.",
+        "description": "To add one new contact to your workspace.\n\nOnly name is required. LydiaCRM saves the contact and answers with the full record. Keep its id, because the calls that read or change the contact need it.\n\nWhen to use it: Add a lead from a form, a spreadsheet or another CRM.\n\nCreating a contact can start automations with the New contact trigger.\n\nLydiaCRM does not merge duplicates on this call. Search by email first if your source can repeat.",
         "tags": [
           "Contacts, tags and sites"
         ],
@@ -400,26 +409,32 @@
                     "properties": {
                       "line1": {
                         "type": "string",
+                        "description": "First address line.",
                         "maxLength": 200
                       },
                       "line2": {
                         "type": "string",
+                        "description": "Second address line.",
                         "maxLength": 200
                       },
                       "line3": {
                         "type": "string",
+                        "description": "Third address line.",
                         "maxLength": 200
                       },
                       "city": {
                         "type": "string",
+                        "description": "Town or city.",
                         "maxLength": 100
                       },
                       "region": {
                         "type": "string",
+                        "description": "State, province or county.",
                         "maxLength": 100
                       },
                       "postal_code": {
                         "type": "string",
+                        "description": "Postal or ZIP code.",
                         "maxLength": 20
                       },
                       "country": {
@@ -573,7 +588,7 @@
       "get": {
         "operationId": "get-contacts-id",
         "summary": "Read one contact",
-        "description": "Load the full record before you change it.",
+        "description": "To get everything that is saved about one contact.\n\nYou send the contact's ID and get the same full record that the list returns. An ID that is not in your workspace answers 404.\n\nWhen to use it: Load the full record before you change it.",
         "tags": [
           "Contacts, tags and sites"
         ],
@@ -713,7 +728,7 @@
       "put": {
         "operationId": "put-contacts-id",
         "summary": "Update a contact",
-        "description": "Replace a contact's details with the version you hold.\n\nThis replaces the contact. Read it first, change what you need and send the whole record back.\n\nAdding or removing a tag can start automations that wait for it.",
+        "description": "To change the details of one contact.\n\nThe record that you send takes the place of the saved one. The answer is the contact as it now stands, with a new updated_at.\n\nWhen to use it: Replace a contact's details with the version you hold.\n\nThis replaces the contact. Read it first, change what you need and send the whole record back.\n\nAdding or removing a tag can start automations that wait for it.",
         "tags": [
           "Contacts, tags and sites"
         ],
@@ -815,26 +830,32 @@
                     "properties": {
                       "line1": {
                         "type": "string",
+                        "description": "First address line.",
                         "maxLength": 200
                       },
                       "line2": {
                         "type": "string",
+                        "description": "Second address line.",
                         "maxLength": 200
                       },
                       "line3": {
                         "type": "string",
+                        "description": "Third address line.",
                         "maxLength": 200
                       },
                       "city": {
                         "type": "string",
+                        "description": "Town or city.",
                         "maxLength": 100
                       },
                       "region": {
                         "type": "string",
+                        "description": "State, province or county.",
                         "maxLength": 100
                       },
                       "postal_code": {
                         "type": "string",
+                        "description": "Postal or ZIP code.",
                         "maxLength": 20
                       },
                       "country": {
@@ -999,7 +1020,7 @@
       "get": {
         "operationId": "get-contacts-id-timeline",
         "summary": "Read a contact's timeline",
-        "description": "Show what has happened with a customer, newest first.\n\nEntry types are message, deal, appointment, visit, form, call, webhook, quote, invoice and job.",
+        "description": "To get the history of one contact in a single list.\n\nLydiaCRM gathers messages, deals, visits, quotes and other events and puts the newest first. Each entry has a type, a time and a short detail. ref_id points to the record behind it.\n\nWhen to use it: Show what has happened with a customer, newest first.\n\nEntry types are message, deal, appointment, visit, form, call, webhook, quote, invoice and job.",
         "tags": [
           "Contacts, tags and sites"
         ],
@@ -1142,7 +1163,7 @@
       "get": {
         "operationId": "get-properties",
         "summary": "List service sites",
-        "description": "Find the addresses where you do work for a customer.",
+        "description": "To get the service sites of one contact or one organization.\n\nSay whose sites you want with contact_id or organization_id. Each site comes with its address, time zone and access notes. Archived sites stay out unless you ask for them.\n\nWhen to use it: Find the addresses where you do work for a customer.",
         "tags": [
           "Contacts, tags and sites"
         ],
@@ -1288,7 +1309,7 @@
       "post": {
         "operationId": "post-properties",
         "summary": "Create a service site",
-        "description": "Save an address before you book a job there.",
+        "description": "To add a place where you do work for a customer.\n\nA site belongs to one contact or one organization. Give it a short label and a first address line. The answer holds the site's id, which a job or a visit can use as property_id.\n\nWhen to use it: Save an address before you book a job there.",
         "tags": [
           "Contacts, tags and sites"
         ],
@@ -1344,6 +1365,7 @@
                   },
                   "city": {
                     "type": "string",
+                    "description": "Town or city.",
                     "maxLength": 100
                   },
                   "region": {
@@ -1353,6 +1375,7 @@
                   },
                   "postal_code": {
                     "type": "string",
+                    "description": "Postal or ZIP code.",
                     "maxLength": 20
                   },
                   "country": {
@@ -1520,7 +1543,7 @@
       "put": {
         "operationId": "put-properties-id",
         "summary": "Update a service site",
-        "description": "Correct an address, or archive a site that you no longer visit.\n\nOptional address fields that you leave out are cleared.\n\nThe owner cannot be changed. contact_id and organization_id are ignored here.",
+        "description": "To change the address or access notes of one site, or to archive it.\n\nThe site keeps its ID and its owner. Archiving takes it out of the usual list without deleting it.\n\nWhen to use it: Correct an address, or archive a site that you no longer visit.\n\nOptional address fields that you leave out are cleared.\n\nThe owner cannot be changed. contact_id and organization_id are ignored here.",
         "tags": [
           "Contacts, tags and sites"
         ],
@@ -1579,6 +1602,7 @@
                   },
                   "city": {
                     "type": "string",
+                    "description": "Town or city.",
                     "maxLength": 100
                   },
                   "region": {
@@ -1588,6 +1612,7 @@
                   },
                   "postal_code": {
                     "type": "string",
+                    "description": "Postal or ZIP code.",
                     "maxLength": 20
                   },
                   "country": {
@@ -1749,7 +1774,7 @@
       "get": {
         "operationId": "get-tags",
         "summary": "List tags",
-        "description": "Fill a tag picker, or check how often each tag is used.\n\nThis list has no paging or filters.",
+        "description": "To get every tag in your workspace.\n\nEach tag comes with its name, colour and description. usage_count says how many contacts carry it.\n\nWhen to use it: Fill a tag picker, or check how often each tag is used.\n\nThis list has no paging or filters.",
         "tags": [
           "Contacts, tags and sites"
         ],
@@ -1853,7 +1878,7 @@
       "get": {
         "operationId": "get-pipelines",
         "summary": "List pipelines",
-        "description": "Get the pipeline and stage IDs that deals need.\n\nThis list has no paging or filters.",
+        "description": "To get all your pipelines with their stages.\n\nEach stage has an id, a name, an order and a type. Copy the pipeline's id and a stage's id from here when you create or move a deal.\n\nWhen to use it: Get the pipeline and stage IDs that deals need.\n\nThis list has no paging or filters.",
         "tags": [
           "Pipeline and deals"
         ],
@@ -1959,7 +1984,7 @@
       "post": {
         "operationId": "post-pipelines",
         "summary": "Create a pipeline",
-        "description": "Set up a sales process with its own stages.",
+        "description": "To add a new pipeline.\n\nYou send a name and the list of stages. The answer holds the IDs that new deals need. The number of pipelines depends on the workspace's plan.\n\nWhen to use it: Set up a sales process with its own stages.",
         "tags": [
           "Pipeline and deals"
         ],
@@ -2160,7 +2185,7 @@
       "get": {
         "operationId": "get-pipelines-id",
         "summary": "Read a pipeline",
-        "description": "Check the current stages before you move a deal.",
+        "description": "To get one pipeline and its stages.\n\nYou send the pipeline's ID and get its name and the stages it has now, with their order and type.\n\nWhen to use it: Check the current stages before you move a deal.",
         "tags": [
           "Pipeline and deals"
         ],
@@ -2295,7 +2320,7 @@
       "put": {
         "operationId": "put-pipelines-id",
         "summary": "Update a pipeline",
-        "description": "Rename a pipeline, or add and reorder its stages.\n\nstages replaces the whole list. Keep the id of every stage that still holds deals.",
+        "description": "To change a pipeline's name or its stages.\n\nYou send the name and the full list of stages as you want them. The answer is the pipeline as saved.\n\nWhen to use it: Rename a pipeline, or add and reorder its stages.\n\nstages replaces the whole list. Keep the id of every stage that still holds deals.",
         "tags": [
           "Pipeline and deals"
         ],
@@ -2525,7 +2550,7 @@
       "get": {
         "operationId": "get-deals",
         "summary": "List deals",
-        "description": "Report on a pipeline, or find one customer's deals.\n\nThis list has no paging. Filter it to keep the answer small.",
+        "description": "To get your deals, all of them or only those that match a filter.\n\nEach deal shows its contact, pipeline, stage, value and owner. Stages come as IDs, so read the pipeline as well when you need their names.\n\nWhen to use it: Report on a pipeline, or find one customer's deals.\n\nThis list has no paging. Filter it to keep the answer small.",
         "tags": [
           "Pipeline and deals"
         ],
@@ -2678,7 +2703,7 @@
       "post": {
         "operationId": "post-deals",
         "summary": "Create a deal",
-        "description": "Open an opportunity for a contact.\n\nCreating a deal can start automations with the New deal trigger.",
+        "description": "To add a deal to a pipeline.\n\nYou name the deal and say which contact, pipeline and stage it belongs to. Value, owner and closing date are optional. The answer is the saved deal with its id.\n\nWhen to use it: Open an opportunity for a contact.\n\nCreating a deal can start automations with the New deal trigger.",
         "tags": [
           "Pipeline and deals"
         ],
@@ -2865,7 +2890,7 @@
       "get": {
         "operationId": "get-deals-id",
         "summary": "Read one deal",
-        "description": "Load a deal before you change it.",
+        "description": "To get the details of one deal.\n\nYou send the deal's ID and get its value, probability, stage, owner, notes and dates.\n\nWhen to use it: Load a deal before you change it.",
         "tags": [
           "Pipeline and deals"
         ],
@@ -2995,7 +3020,7 @@
       "put": {
         "operationId": "put-deals-id",
         "summary": "Update or move a deal",
-        "description": "Move a deal to another stage, or change its value.\n\nThis replaces the deal. Optional fields that you leave out are cleared.\n\nA move to another stage can start automations for deal moved, won or lost.",
+        "description": "To change a deal, or to move it to another stage.\n\nTo move a deal, send it back with a new stage_id. The answer is the deal as it now stands.\n\nWhen to use it: Move a deal to another stage, or change its value.\n\nThis replaces the deal. Optional fields that you leave out are cleared.\n\nA move to another stage can start automations for deal moved, won or lost.",
         "tags": [
           "Pipeline and deals"
         ],
@@ -3205,7 +3230,7 @@
       "get": {
         "operationId": "get-tasks",
         "summary": "List tasks",
-        "description": "Show open work, or find tasks that are overdue.\n\nmeta holds total, limit, offset and counts for each view.",
+        "description": "To get your team's tasks, all of them or only those that match a filter.\n\nEach task shows its status, priority, due time and owner, and the name of the record it is about. waiting_on_count says how many tasks must finish before it.\n\nWhen to use it: Show open work, or find tasks that are overdue.\n\nmeta holds total, limit, offset and counts for each view.",
         "tags": [
           "Tasks"
         ],
@@ -3429,7 +3454,7 @@
       "post": {
         "operationId": "post-tasks",
         "summary": "Create a task",
-        "description": "Ask someone to follow up on a contact, deal or job.",
+        "description": "To add a task.\n\nOnly title is required. You can add a due time, an owner and the record that the task is about. The owner is told in LydiaCRM.\n\nWhen to use it: Ask someone to follow up on a contact, deal or job.",
         "tags": [
           "Tasks"
         ],
@@ -3487,6 +3512,7 @@
                       "high",
                       "urgent"
                     ],
+                    "description": "How urgent the task is.",
                     "default": "normal"
                   },
                   "due_at": {
@@ -3652,7 +3678,7 @@
       "get": {
         "operationId": "get-tasks-id",
         "summary": "Read one task",
-        "description": "Check a task's status and what it waits on.",
+        "description": "To get the details of one task.\n\nYou send the task's ID and get its text, status, priority, owner, dates and linked record.\n\nWhen to use it: Check a task's status and what it waits on.",
         "tags": [
           "Tasks"
         ],
@@ -3790,7 +3816,7 @@
       "put": {
         "operationId": "put-tasks-id",
         "summary": "Update a task",
-        "description": "Change a task's title, detail, priority or due date.\n\nstatus and assignee_user_id are ignored here. Use the two calls below for them.",
+        "description": "To change what a task says, how urgent it is or when it is due.\n\nThe task keeps its status and its owner. The answer is the task as it now stands.\n\nWhen to use it: Change a task's title, detail, priority or due date.\n\nstatus and assignee_user_id are ignored here. Use the two calls below for them.",
         "tags": [
           "Tasks"
         ],
@@ -4019,7 +4045,7 @@
       "put": {
         "operationId": "put-tasks-id-status",
         "summary": "Change a task's status",
-        "description": "Start, finish or cancel a task.\n\nA blocked task can go to open, in_progress or cancelled. A done or cancelled task cannot change again.\n\nSending the status that the task already has changes nothing and answers 200.",
+        "description": "To move a task from one status to the next.\n\nYou send one value, status. A task that waits on unfinished tasks cannot be marked done, and answers 409. completed_at in the answer shows when a task was finished.\n\nWhen to use it: Start, finish or cancel a task.\n\nA blocked task can go to open, in_progress or cancelled. A done or cancelled task cannot change again.\n\nSending the status that the task already has changes nothing and answers 200.",
         "tags": [
           "Tasks"
         ],
@@ -4209,7 +4235,7 @@
       "put": {
         "operationId": "put-tasks-id-assignee",
         "summary": "Assign a task",
-        "description": "Give a task to a team member, or unassign it.",
+        "description": "To choose who does a task.\n\nSend a team member's ID to give them the task, or null to take the owner away. The new owner is told in LydiaCRM.\n\nWhen to use it: Give a task to a team member, or unassign it.",
         "tags": [
           "Tasks"
         ],
@@ -4380,7 +4406,7 @@
       "get": {
         "operationId": "get-tasks-id-dependencies",
         "summary": "List what a task waits on",
-        "description": "See which tasks must finish first.",
+        "description": "To get the list of tasks that one task waits on.\n\nEach row links two tasks: task_id waits, and depends_on_task_id must finish first. An empty list means that nothing holds the task up.\n\nWhen to use it: See which tasks must finish first.",
         "tags": [
           "Tasks"
         ],
@@ -4505,7 +4531,7 @@
       "post": {
         "operationId": "post-tasks-id-dependencies",
         "summary": "Add a dependency",
-        "description": "Hold a task until another one is done.",
+        "description": "To make one task wait for another.\n\nThe task in the address waits, and the one that you send must finish first. LydiaCRM refuses a loop, where two tasks would wait on each other.\n\nWhen to use it: Hold a task until another one is done.",
         "tags": [
           "Tasks"
         ],
@@ -4673,7 +4699,7 @@
       "get": {
         "operationId": "get-action-center",
         "summary": "Read the Action Center",
-        "description": "Show what needs a person's attention today.\n\nseverity runs from 1 to 3.\n\nunavailable names any source that could not be read, so an empty list is not a promise that nothing is wrong.",
+        "description": "To get the list of things that need a person now.\n\nEach item says what it is about, how serious it is and what to do next, with a link into LydiaCRM. as_of is the time of the reading. counts gives the number of items of each kind.\n\nWhen to use it: Show what needs a person's attention today.\n\nseverity runs from 1 to 3.\n\nunavailable names any source that could not be read, so an empty list is not a promise that nothing is wrong.",
         "tags": [
           "Work and AI Work"
         ],
@@ -4780,7 +4806,7 @@
       "get": {
         "operationId": "get-ai-work",
         "summary": "Read open AI Work",
-        "description": "Bring Lydia's open suggestions into another dashboard.\n\nThe answer groups recommendations, escalations, overdue_tasks, conflicts and operational_evidence.",
+        "description": "To get the suggestions and warnings that Lydia has open now.\n\nEach recommendation has a title, a reason, the facts that it is based on and what will happen if a person approves it. This call shows suggestions. It cannot approve one.\n\nWhen to use it: Bring Lydia's open suggestions into another dashboard.\n\nThe answer groups recommendations, escalations, overdue_tasks, conflicts and operational_evidence.",
         "tags": [
           "Work and AI Work"
         ],
@@ -4918,7 +4944,7 @@
       "get": {
         "operationId": "get-ai-work-history",
         "summary": "Read AI Work history",
-        "description": "Review what was approved or declined, and by whom.",
+        "description": "To get the AI Work that people have already decided on.\n\nThe answer lists past items under items. It is empty until someone approves or declines a suggestion.\n\nWhen to use it: Review what was approved or declined, and by whom.",
         "tags": [
           "Work and AI Work"
         ],
@@ -5017,7 +5043,7 @@
       "get": {
         "operationId": "get-ai-work-id",
         "summary": "Read one AI Work item",
-        "description": "See the reason and evidence behind a suggestion.",
+        "description": "To get one of Lydia's suggestions with its full reasoning.\n\nchain shows what Lydia observed and what it made of it. will_do says what happens after an approval, and requires_approval says whether a person must agree first.\n\nWhen to use it: See the reason and evidence behind a suggestion.",
         "tags": [
           "Work and AI Work"
         ],
@@ -5175,7 +5201,7 @@
       "get": {
         "operationId": "get-service-requests",
         "summary": "List service requests",
-        "description": "Find new requests that need a quote or a visit.\n\nReturns the newest 200 at most. There is no paging.",
+        "description": "To get the work that customers have asked for.\n\nEach request shows the customer, the site, what they need and when it suits them. quote_id and job_id fill in once a quote or a job comes from the request.\n\nWhen to use it: Find new requests that need a quote or a visit.\n\nReturns the newest 200 at most. There is no paging.",
         "tags": [
           "Requests and support"
         ],
@@ -5306,7 +5332,7 @@
       "get": {
         "operationId": "get-service-requests-id",
         "summary": "Read one service request",
-        "description": "Open the details before you quote.",
+        "description": "To get the details of one service request.\n\nYou send the request's ID and get the description, the preferred time, the status and the form entry that it came from, if there was one.\n\nWhen to use it: Open the details before you quote.",
         "tags": [
           "Requests and support"
         ],
@@ -5428,7 +5454,7 @@
       "put": {
         "operationId": "put-service-requests-id",
         "summary": "Change a request's status",
-        "description": "Mark a request quoted, scheduled, declined or closed.",
+        "description": "To record how far a request has come.\n\nYou send one value, status. It only sets the label, so scheduled does not book a visit and quoted does not create a quote.\n\nWhen to use it: Mark a request quoted, scheduled, declined or closed.",
         "tags": [
           "Requests and support"
         ],
@@ -5601,7 +5627,7 @@
       "get": {
         "operationId": "get-tickets",
         "summary": "List support tickets",
-        "description": "Watch the queue, or find tickets that are late.",
+        "description": "To get your support tickets, the open ones unless you ask for others.\n\nEach ticket shows the customer, subject, priority, status and owner. first_response_due and resolution_due are its targets, and breached_at shows when one was missed.\n\nWhen to use it: Watch the queue, or find tickets that are late.",
         "tags": [
           "Requests and support"
         ],
@@ -5652,7 +5678,8 @@
                 "normal",
                 "high",
                 "urgent"
-              ]
+              ],
+              "description": "Only tickets with this priority."
             }
           },
           {
@@ -5667,6 +5694,7 @@
                 "newest",
                 "oldest"
               ],
+              "description": "Order of the list.",
               "default": "urgency"
             }
           },
@@ -5839,7 +5867,7 @@
       "post": {
         "operationId": "post-tickets",
         "summary": "Create a support ticket",
-        "description": "Log a problem for a customer.\n\nWhen the conversation already has a live ticket, that ticket comes back with 201 and no second one is made.",
+        "description": "To open a support ticket for a customer.\n\nA contact and a subject are enough. LydiaCRM gives the ticket a number, tells the owner if you name one, and can start automations that wait for a new ticket.\n\nWhen to use it: Log a problem for a customer.\n\nWhen the conversation already has a live ticket, that ticket comes back with 201 and no second one is made.",
         "tags": [
           "Requests and support"
         ],
@@ -5886,6 +5914,7 @@
                       "high",
                       "urgent"
                     ],
+                    "description": "How urgent the ticket is.",
                     "default": "normal"
                   },
                   "assigned_to": {
@@ -6039,7 +6068,7 @@
       "get": {
         "operationId": "get-tickets-id",
         "summary": "Read one ticket",
-        "description": "See a ticket with its events, conversation, jobs and open invoices.",
+        "description": "To get one ticket with everything around it.\n\nticket is the ticket itself, and events is its history. The answer also brings the customer, the conversation, their jobs and their open invoices, so that one call fills a support screen.\n\nWhen to use it: See a ticket with its events, conversation, jobs and open invoices.",
         "tags": [
           "Requests and support"
         ],
@@ -6193,7 +6222,7 @@
       "patch": {
         "operationId": "patch-tickets-id",
         "summary": "Update a ticket",
-        "description": "Change only the fields that you send.",
+        "description": "To change a ticket's status, priority or owner.\n\nFields that you leave out stay as they are. Every change goes into the ticket's history. Resolving a ticket can start automations that wait for it.\n\nWhen to use it: Change only the fields that you send.",
         "tags": [
           "Requests and support"
         ],
@@ -6242,7 +6271,8 @@
                       "pending",
                       "resolved",
                       "closed"
-                    ]
+                    ],
+                    "description": "The new status."
                   },
                   "priority": {
                     "type": "string",
@@ -6251,7 +6281,8 @@
                       "normal",
                       "high",
                       "urgent"
-                    ]
+                    ],
+                    "description": "The new priority."
                   },
                   "assigned_to": {
                     "type": "string",
@@ -6392,7 +6423,7 @@
       "post": {
         "operationId": "post-forms-id-submissions-submission-request",
         "summary": "Turn a submission into a request",
-        "description": "Start work from a form that a customer filled in.\n\nAnswers 200 instead of 201, with the existing request, when the submission already has one. It is safe to repeat.\n\nThis call rejects any field other than description.",
+        "description": "To make a service request out of a form that a customer sent.\n\nYou name the form and the submission in the address and describe the work in the body. The answer holds the request's id, and created says whether it is new.\n\nWhen to use it: Start work from a form that a customer filled in.\n\nAnswers 200 instead of 201, with the existing request, when the submission already has one. It is safe to repeat.\n\nThis call rejects any field other than description.",
         "tags": [
           "Requests and support"
         ],
@@ -6558,7 +6589,7 @@
       "get": {
         "operationId": "get-forms",
         "summary": "List forms",
-        "description": "Find the form whose submissions you want.\n\nThis list has no paging or filters.",
+        "description": "To get all your forms with their fields.\n\nEach form lists its fields with a name, a label, a type and whether an answer is required. submission_count says how many entries it has.\n\nWhen to use it: Find the form whose submissions you want.\n\nThis list has no paging or filters.",
         "tags": [
           "Forms and bookings"
         ],
@@ -6668,7 +6699,7 @@
       "get": {
         "operationId": "get-forms-id",
         "summary": "Read one form",
-        "description": "Get the field names that submissions use.",
+        "description": "To get one form with its fields.\n\nYou send the form's ID and get its fields and settings. The name of each field is the key that its answers use in a submission.\n\nWhen to use it: Get the field names that submissions use.",
         "tags": [
           "Forms and bookings"
         ],
@@ -6807,7 +6838,7 @@
       "get": {
         "operationId": "get-forms-id-submissions",
         "summary": "List form submissions",
-        "description": "Copy answers to a spreadsheet or another tool.\n\nvalues holds the answers under the form's own field names. They are personal data, so store them with care.",
+        "description": "To get what people have sent through one form.\n\nEach entry shows when it arrived, the contact that it belongs to and the answers. request_id is there when the entry has become a service request.\n\nWhen to use it: Copy answers to a spreadsheet or another tool.\n\nvalues holds the answers under the form's own field names. They are personal data, so store them with care.",
         "tags": [
           "Forms and bookings"
         ],
@@ -6986,7 +7017,7 @@
       "get": {
         "operationId": "get-appointment-types",
         "summary": "List appointment types",
-        "description": "Show what customers can book.\n\nThis list has no paging or filters.",
+        "description": "To get the kinds of appointment that you offer.\n\nEach type shows its name, length, description and opening hours. is_active says whether customers can book it now.\n\nWhen to use it: Show what customers can book.\n\nThis list has no paging or filters.",
         "tags": [
           "Forms and bookings"
         ],
@@ -7106,7 +7137,7 @@
       "get": {
         "operationId": "get-appointments",
         "summary": "List appointments",
-        "description": "Copy bookings to another calendar.\n\nSorted by start time, earliest first. This list has no paging or filters.\n\nThe answer holds only the branches that the key can reach.",
+        "description": "To get the appointments in your calendar.\n\nEach appointment shows who booked, when it starts and ends, its status and who is responsible. job_id is there when it belongs to a job.\n\nWhen to use it: Copy bookings to another calendar.\n\nSorted by start time, earliest first. This list has no paging or filters.\n\nThe answer holds only the branches that the key can reach.",
         "tags": [
           "Forms and bookings"
         ],
@@ -7212,7 +7243,7 @@
       "get": {
         "operationId": "get-jobs",
         "summary": "List jobs",
-        "description": "Find work by status, customer or next visit.\n\nAmounts in job answers read 0 for an API key, and line items have no prices. Use the quote and invoice calls for amounts.",
+        "description": "To get your jobs, all of them or only those that match a filter.\n\nEach job shows its number, customer, site, status and assignee, and how many visits are planned. Filters work together.\n\nWhen to use it: Find work by status, customer or next visit.\n\nAmounts in job answers read 0 for an API key, and line items have no prices. Use the quote and invoice calls for amounts.",
         "tags": [
           "Jobs and visits"
         ],
@@ -7255,7 +7286,8 @@
                 "on_hold",
                 "completed",
                 "cancelled"
-              ]
+              ],
+              "description": "Only jobs at this point: being done, on hold, finished or cancelled."
             }
           },
           {
@@ -7268,7 +7300,8 @@
                 "one_time",
                 "recurring",
                 "unclassified"
-              ]
+              ],
+              "description": "Only one-time jobs, repeating jobs or jobs without a type."
             }
           },
           {
@@ -7386,6 +7419,7 @@
                 "title",
                 "updated"
               ],
+              "description": "Order of the list.",
               "default": "newest"
             }
           },
@@ -7565,7 +7599,7 @@
       "post": {
         "operationId": "post-jobs",
         "summary": "Create a job",
-        "description": "Turn an order from another system into scheduled work.\n\nThe job starts in the first branch that the key can reach.\n\nSend external_source and external_ref to make a repeat safe: the second call answers 409.",
+        "description": "To add a job for a customer.\n\nYou send the customer, a title, a currency and the lines of work. LydiaCRM gives the job a number and can start automations that wait for a new job. No visit is booked yet. Use Schedule a visit for that.\n\nWhen to use it: Turn an order from another system into scheduled work.\n\nThe job starts in the first branch that the key can reach.\n\nSend external_source and external_ref to make a repeat safe: the second call answers 409.",
         "tags": [
           "Jobs and visits"
         ],
@@ -7677,7 +7711,8 @@
                       "one_time",
                       "recurring",
                       "unclassified"
-                    ]
+                    ],
+                    "description": "Whether the work happens once or repeats."
                   },
                   "tax_rate_id": {
                     "type": "string",
@@ -7907,7 +7942,7 @@
       "get": {
         "operationId": "get-jobs-id",
         "summary": "Read one job",
-        "description": "See a job with its visits.\n\nFor an API key, amounts read 0, billing is null and line items have no prices. Use the quote and invoice calls for amounts.",
+        "description": "To get one job with its visits.\n\njob holds the customer, the site, the instructions and the lines of work. The visits come beside it, each with its time, person and status.\n\nWhen to use it: See a job with its visits.\n\nFor an API key, amounts read 0, billing is null and line items have no prices. Use the quote and invoice calls for amounts.",
         "tags": [
           "Jobs and visits"
         ],
@@ -8081,7 +8116,7 @@
       "put": {
         "operationId": "put-jobs-id",
         "summary": "Update a job",
-        "description": "Change a job's title, instructions or site.",
+        "description": "To change what a job is called, where it is or what the team should know.\n\nThe customer, the assignee, the lines of work and the visits stay as they are. A finished or cancelled job cannot be changed.\n\nWhen to use it: Change a job's title, instructions or site.",
         "tags": [
           "Jobs and visits"
         ],
@@ -8338,7 +8373,7 @@
       "get": {
         "operationId": "get-jobs-id-dispatch-eligibility",
         "summary": "Check who can do a job",
-        "description": "Check skills and documents before you book a visit.",
+        "description": "To find out who is allowed to do a job.\n\nLydiaCRM compares what the job requires with what each person holds. required lists the requirements, and met says yes or no for each person. Nothing is booked.\n\nWhen to use it: Check skills and documents before you book a visit.",
         "tags": [
           "Jobs and visits"
         ],
@@ -8487,7 +8522,7 @@
       "post": {
         "operationId": "post-jobs-id-visits",
         "summary": "Schedule a visit",
-        "description": "Book one visit or a repeating series.\n\nSuccess is 200, not 201. Check saved in the answer.\n\nsaved: false with clashes means that nothing was booked. Choose another time, or send confirm_clashes: true.",
+        "description": "To put a job in the calendar, once or as a series.\n\nYou send a start, an end and who goes. LydiaCRM looks for clashes first, then saves the visit. A booked visit can start automations that wait for one.\n\nWhen to use it: Book one visit or a repeating series.\n\nSuccess is 200, not 201. Check saved in the answer.\n\nsaved: false with clashes means that nothing was booked. Choose another time, or send confirm_clashes: true.",
         "tags": [
           "Jobs and visits"
         ],
@@ -8584,7 +8619,8 @@
                           "month",
                           "quarter",
                           "year"
-                        ]
+                        ],
+                        "description": "How often the visit repeats."
                       },
                       "count": {
                         "type": "integer",
@@ -8757,7 +8793,7 @@
       "get": {
         "operationId": "get-visits-unassigned",
         "summary": "List unassigned visits",
-        "description": "Find visits that still need a person.\n\nlimit_reached: true means that there are more visits than the answer holds.",
+        "description": "To get the planned visits that have nobody to do them.\n\nThe answer covers the next 14 days unless you change days. Take a visit's id from here and use Move or reassign a visit to give it a person.\n\nWhen to use it: Find visits that still need a person.\n\nlimit_reached: true means that there are more visits than the answer holds.",
         "tags": [
           "Jobs and visits"
         ],
@@ -8879,7 +8915,7 @@
       "get": {
         "operationId": "get-visits-due",
         "summary": "List repeat visits that could not be booked",
-        "description": "Find visits in a series that clash and need a decision.",
+        "description": "To get the visits in a repeating series that LydiaCRM could not book.\n\nEach row names the job, the site and the clash that stopped the booking. A person then picks another time in LydiaCRM.\n\nWhen to use it: Find visits in a series that clash and need a decision.",
         "tags": [
           "Jobs and visits"
         ],
@@ -8998,7 +9034,7 @@
       "put": {
         "operationId": "put-visits-id",
         "summary": "Move or reassign a visit",
-        "description": "Change when a visit happens or who does it.\n\nOnly a scheduled visit can move.\n\nsaved: false with clashes means that nothing changed.",
+        "description": "To give a visit a new time or another person.\n\nYou send the start and the end again, even when only the person changes. LydiaCRM looks for clashes before it saves. A change of person can start automations that wait for it.\n\nWhen to use it: Change when a visit happens or who does it.\n\nOnly a scheduled visit can move.\n\nsaved: false with clashes means that nothing changed.",
         "tags": [
           "Jobs and visits"
         ],
@@ -9226,7 +9262,7 @@
       "post": {
         "operationId": "post-visits-id-complete",
         "summary": "Complete a visit",
-        "description": "Shown so that you can plan for it. Only a team member can do this.\n\nAn API key always gets 403, whatever its scopes. A person who was there confirms the work, so that the record and the invoice can be trusted.\n\nThe body is the one that the LydiaCRM app sends for a signed-in team member.",
+        "description": "To record that a visit was done, with notes and photos.\n\nIn LydiaCRM, the person who was there does this when the work is finished.\n\nWhen to use it: Shown so that you can plan for it. Only a team member can do this.\n\nAn API key always gets 403, whatever its scopes. A person who was there confirms the work, so that the record and the invoice can be trusted.\n\nThe body is the one that the LydiaCRM app sends for a signed-in team member.",
         "tags": [
           "Jobs and visits"
         ],
@@ -9352,7 +9388,7 @@
       "put": {
         "operationId": "put-visits-id-notes",
         "summary": "Edit a visit's notes",
-        "description": "Shown so that you can plan for it. Only a team member can do this.\n\nAn API key always gets 403, whatever its scopes. Completion notes are a team member's own account of the work.",
+        "description": "To correct the notes of a visit that is already complete.\n\nIn LydiaCRM, a team member does this, and the change goes into the job's history.\n\nWhen to use it: Shown so that you can plan for it. Only a team member can do this.\n\nAn API key always gets 403, whatever its scopes. Completion notes are a team member's own account of the work.",
         "tags": [
           "Jobs and visits"
         ],
@@ -9465,7 +9501,7 @@
       "get": {
         "operationId": "get-quotes",
         "summary": "List quotes",
-        "description": "Follow up quotes that wait for an answer.",
+        "description": "To get your quotes, all of them or only those that match a filter.\n\nEach quote shows its number, customer, status, lines and total. Amounts whose names end in _minor are in the smallest unit, so 12000 is 120.00 USD.\n\nWhen to use it: Follow up quotes that wait for an answer.",
         "tags": [
           "Quotes and invoices"
         ],
@@ -9501,7 +9537,8 @@
                 "declined",
                 "expired",
                 "superseded"
-              ]
+              ],
+              "description": "Only quotes with this status. awaiting means sent, with no answer yet."
             }
           },
           {
@@ -9546,6 +9583,7 @@
                 "customer",
                 "expiry"
               ],
+              "description": "Order of the list.",
               "default": "newest"
             }
           },
@@ -9712,7 +9750,7 @@
       "post": {
         "operationId": "post-quotes",
         "summary": "Create a quote draft",
-        "description": "Prepare a price for a person to check and send.\n\nThis makes a draft. Nothing is sent to the customer. A team member sends it from LydiaCRM.",
+        "description": "To prepare a quote for a customer.\n\nYou send the customer, a currency and 1 to 100 priced lines. LydiaCRM works out the discount, tax and total, and gives the quote a number.\n\nWhen to use it: Prepare a price for a person to check and send.\n\nThis makes a draft. Nothing is sent to the customer. A team member sends it from LydiaCRM.",
         "tags": [
           "Quotes and invoices"
         ],
@@ -10023,7 +10061,7 @@
       "get": {
         "operationId": "get-quotes-id",
         "summary": "Read one quote",
-        "description": "See a quote with its history.",
+        "description": "To get one quote with its history.\n\nquote holds the lines, totals and dates, and whether the customer accepted or declined. The history of the quote comes beside it.\n\nWhen to use it: See a quote with its history.",
         "tags": [
           "Quotes and invoices"
         ],
@@ -10212,7 +10250,7 @@
       "put": {
         "operationId": "put-quotes-id",
         "summary": "Update a quote draft",
-        "description": "Change the lines before a person sends it.\n\nThis replaces the draft. Fields that you leave out are cleared.",
+        "description": "To change a quote that has not been sent.\n\nYou send the whole draft again as you want it. LydiaCRM works out the totals once more and answers with the new draft.\n\nWhen to use it: Change the lines before a person sends it.\n\nThis replaces the draft. Fields that you leave out are cleared.",
         "tags": [
           "Quotes and invoices"
         ],
@@ -10545,7 +10583,7 @@
       "get": {
         "operationId": "get-quotes-id-acceptance-evidence",
         "summary": "Download acceptance evidence",
-        "description": "Keep the customer's signed acceptance with your own records.\n\nSuccess is the file itself, with its own content type, not a JSON envelope.\n\nA quote that was never accepted with evidence answers 404. That is the normal answer for a draft.",
+        "description": "To get the file that proves a customer accepted a quote.\n\nYou send the quote's ID and get the saved file. In a list of quotes, has_acceptance_evidence shows which ones have a file.\n\nWhen to use it: Keep the customer's signed acceptance with your own records.\n\nSuccess is the file itself, with its own content type, not a JSON envelope.\n\nA quote that was never accepted with evidence answers 404. That is the normal answer for a draft.",
         "tags": [
           "Quotes and invoices"
         ],
@@ -10649,7 +10687,7 @@
       "get": {
         "operationId": "get-invoices",
         "summary": "List invoices",
-        "description": "Reconcile payments, or find what is overdue.",
+        "description": "To get your invoices, all of them or only those that match a filter.\n\nEach invoice shows its number, customer, total and due date, with what was paid and refunded. status is about sending, and payment_status is about money.\n\nWhen to use it: Reconcile payments, or find what is overdue.",
         "tags": [
           "Quotes and invoices"
         ],
@@ -10682,7 +10720,8 @@
                 "draft",
                 "sent",
                 "void"
-              ]
+              ],
+              "description": "Only invoices with this status."
             }
           },
           {
@@ -10696,7 +10735,8 @@
                 "partially_paid",
                 "paid",
                 "refunded"
-              ]
+              ],
+              "description": "Only invoices that are paid this far."
             }
           },
           {
@@ -10759,6 +10799,7 @@
                 "due",
                 "customer"
               ],
+              "description": "Order of the list.",
               "default": "newest"
             }
           },
@@ -10916,7 +10957,7 @@
       "post": {
         "operationId": "post-invoices",
         "summary": "Create an invoice draft",
-        "description": "Prepare a bill for a person to check and send.\n\nThis makes a draft. Nothing is owed and nothing is sent until a team member sends it.\n\nThe workspace's usual tax rate is added when you send no tax.",
+        "description": "To prepare an invoice for a customer.\n\nYou send the customer, a currency and 1 to 100 priced lines. LydiaCRM works out the discount, tax and total, and gives the invoice a number.\n\nWhen to use it: Prepare a bill for a person to check and send.\n\nThis makes a draft. Nothing is owed and nothing is sent until a team member sends it.\n\nThe workspace's usual tax rate is added when you send no tax.",
         "tags": [
           "Quotes and invoices"
         ],
@@ -11213,7 +11254,7 @@
       "get": {
         "operationId": "get-invoices-id",
         "summary": "Read one invoice",
-        "description": "See an invoice with its payments and history.",
+        "description": "To get one invoice with its payments and history.\n\ninvoice holds the lines, totals and due date. The payments and the history come beside it, so that you can see how the balance came about.\n\nWhen to use it: See an invoice with its payments and history.",
         "tags": [
           "Quotes and invoices"
         ],
@@ -11397,7 +11438,7 @@
       "put": {
         "operationId": "put-invoices-id",
         "summary": "Update an invoice draft",
-        "description": "Correct a bill before a person sends it.\n\nThis replaces the draft. Fields that you leave out are cleared, and the usual tax rate is not added again.",
+        "description": "To change an invoice that has not been sent.\n\nYou send the whole draft again as you want it. LydiaCRM works out the totals once more and answers with the new draft.\n\nWhen to use it: Correct a bill before a person sends it.\n\nThis replaces the draft. Fields that you leave out are cleared, and the usual tax rate is not added again.",
         "tags": [
           "Quotes and invoices"
         ],
@@ -11717,7 +11758,7 @@
       "get": {
         "operationId": "get-jobs-ready-to-invoice",
         "summary": "List work that is ready to bill",
-        "description": "Find finished work that has no invoice yet.\n\nSend the IDs and amounts from this answer to the generate call.\n\nexceptions lists work that cannot be billed yet, with the reason.",
+        "description": "To get finished work that has not been billed yet.\n\nThe answer groups the work by customer, with the amount for each. totals_by_currency adds it up, and one currency is never mixed with another.\n\nWhen to use it: Find finished work that has no invoice yet.\n\nSend the IDs and amounts from this answer to the generate call.\n\nexceptions lists work that cannot be billed yet, with the reason.",
         "tags": [
           "Quotes and invoices"
         ],
@@ -11890,7 +11931,7 @@
       "post": {
         "operationId": "post-jobs-ready-to-invoice-generate",
         "summary": "Create invoice drafts for finished work",
-        "description": "Bill the items that you picked from the ready list.\n\n200 does not mean that every item was billed. Read outcomes: each one is drafted, skipped or failed, with a reason.\n\nThe drafts are not sent. A team member sends them.",
+        "description": "To turn finished work into invoice drafts.\n\nYou send up to 200 items from the ready list. Each one is handled on its own, so one that fails does not stop the others. invoice_id names each new draft.\n\nWhen to use it: Bill the items that you picked from the ready list.\n\n200 does not mean that every item was billed. Read outcomes: each one is drafted, skipped or failed, with a reason.\n\nThe drafts are not sent. A team member sends them.",
         "tags": [
           "Quotes and invoices"
         ],
@@ -12096,7 +12137,7 @@
       "get": {
         "operationId": "get-automations",
         "summary": "List automations",
-        "description": "See which workflows are switched on.\n\nThis list has no paging or filters.\n\nThe API reads automations. It cannot create, change or start one.",
+        "description": "To get all your automations.\n\nEach one shows its name, its triggers, its steps and whether it is on. version goes up when its triggers or steps change.\n\nWhen to use it: See which workflows are switched on.\n\nThis list has no paging or filters.\n\nThe API reads automations. It cannot create, change or start one.",
         "tags": [
           "Automation visibility"
         ],
@@ -12225,7 +12266,7 @@
       "get": {
         "operationId": "get-automations-id",
         "summary": "Read one automation",
-        "description": "Check a workflow's triggers and steps.",
+        "description": "To get one automation with its triggers and steps.\n\nYou send the automation's ID and get what starts it, what it does and when a contact leaves it. Use it to understand the steps in a run.\n\nWhen to use it: Check a workflow's triggers and steps.",
         "tags": [
           "Automation visibility"
         ],
@@ -12383,7 +12424,7 @@
       "get": {
         "operationId": "get-automations-id-runs",
         "summary": "List an automation's runs",
-        "description": "Find runs that failed or are still going.\n\n50 runs a page. Keep sending meta.next_cursor as cursor until it is missing.",
+        "description": "To get the runs of one automation, newest first.\n\nEach run shows the contact, why it entered, its status and how many steps failed. exit_reason says why a run ended.\n\nWhen to use it: Find runs that failed or are still going.\n\n50 runs a page. Keep sending meta.next_cursor as cursor until it is missing.",
         "tags": [
           "Automation visibility"
         ],
@@ -12591,7 +12632,7 @@
       "get": {
         "operationId": "get-automations-runs-run-id",
         "summary": "Read one run",
-        "description": "See each step of a run and why it stopped.",
+        "description": "To get one run, step by step.\n\nEach step shows its status, when it ran, what went in and what came out. Look at the detail of the step that failed first.\n\nWhen to use it: See each step of a run and why it stopped.",
         "tags": [
           "Automation visibility"
         ],
