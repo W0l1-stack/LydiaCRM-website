@@ -54,7 +54,7 @@ ${way("out", "Send updates out", "Add a step to an automation, and it posts to y
 <ul class="groups">${families.map((f, i) => `<li><a href="api-reference.html#module-${i + 1}">${esc(f)}<small>${esc(about[f].purpose)}</small><span>${count(f)} calls</span></a></li>`).join("")}</ul>
 <h2 id="more">Keys, files and help</h2>
 <ul class="cards two">
-${more("key", "manage.html", "Manage keys and webhooks", "Create or revoke a key, and see webhook deliveries.")}
+${more("key", "manage.html", "Manage keys and webhooks", "Create, rotate or revoke a key, and see webhook deliveries.")}
 ${more("flask", "beta.html#try", "Try a Beta call", "Simulate it in the page. Nothing is sent.")}
 ${more("file", "lydiacrm-openapi.json", "Download the OpenAPI file", `Import all ${ops.length} calls into Postman, Insomnia or a code generator.`, " download")}
 ${more("help", "../docs.html", "Help Centre", "Guides for using LydiaCRM.")}
@@ -143,13 +143,13 @@ ${card("api-reference.html#post-quotes", "Create a quote", "Draft a priced quote
 ${card("api-reference.html#get-visits-due", "List repeat visits that could not be booked", "Find the visits in a series that clash and need a person.")}</ul>
 <p>On any call, choose <b>Try it</b>. It starts in Simulate, which sends nothing and shows the example answer.</p>
 <h2 id="keys">How Beta keys differ</h2>${table("Quick Start and Beta keys", ["", "Quick Start", "Beta"], [
-      ["Starts with", "<code>lyd_</code>", "<code>lydb_</code>"], ["Works in", "Live workspaces", "A sandbox only"], ["Reaches", `The ${quick.length} Quick Start calls that you tick`, "The exact Beta calls and branches that you tick"], ["Lasts", "Until you revoke it", "1 hour to 7 days"], ["Stops when", "You revoke it", "You revoke or rotate it, it expires, or the workspace opts out"],
+      ["Starts with", "<code>lyd_</code>", "<code>lydb_</code>"], ["Works in", "Live workspaces", "A sandbox only"], ["Reaches", `The ${quick.length} Quick Start calls that you tick`, "The exact Beta calls and branches that you tick"], ["Lasts", "Until you revoke it", "1 hour to 7 days"], ["Stops when", "You revoke or rotate it", "You revoke or rotate it, it expires, or the workspace opts out"],
     ])}
 <h2 id="refusals">Two calls that refuse on purpose</h2><p>${refused.map((o) => link(o.id)).join(" and ")} always answer 403 to an API key. A visit is proof that work was done, so a signed-in team member records it. The reference still describes both calls, so that you can plan around them.</p>
 <h2 id="evidence">What has been tested</h2>${table("Test runs with fake data", ["Where", "Result"], [
       ["Hosted sandbox, over its public address, 24 December 2026", "62 of 64 Beta calls passed, and the other two refused as designed. All 4 Quick Start calls and all 22 key and sign-in checks passed. One signed webhook arrived."],
       ["Private sandbox, 24 December 2026", `All ${s.operations} examples in the reference answered as written, and so did ${s.validation_checks + s.rule_checks} checks of wrong or missing values.`],
-      ["n8n workflows for all calls", "Not done yet. n8n reached the sandbox and was refused without a key, as it should be."],
+      ["n8n workflows for all 68 calls, against the hosted sandbox, 24 December 2026", "66 calls answered as expected, and the two that refuse on purpose did. None failed. One signed webhook arrived in n8n."],
       ["Try it from this website to the hosted sandbox", "Not done yet. The sandbox does not accept requests from this site."],
     ])}
 <h2 id="feedback">Give feedback</h2><p>Sign in to LydiaCRM and choose <b>Feedback</b> in the top bar. On a phone, look for the speech bubble with a plus sign. Choose <b>Bug</b>, <b>Idea</b> or <b>Other</b>, paste the notes below and send them. Nothing on this page is sent for you.</p>
@@ -230,11 +230,11 @@ ${table("Examples from a sandbox", ["Outcome", "Detail", "What it means"], [["Su
   defs["manage.html"] = {
     title: "Manage", description: "Sign in to create and revoke API keys and to set up webhooks.", noindex: true, csp: { "connect-src": "https://lydiacrm.duckdns.org" }, scripts: [], after: ["manage.js"],
     body: `${home("Manage")}<h1>Manage keys and webhooks</h1><p class="lead">Sign in as the owner or an admin of a workspace. Keys and webhooks are managed here, and nowhere else.</p>
-${aboutBox([["Purpose", 'To decide which tools can reach your workspace, and to stop one at any time.'], ["Use it when", 'You need a new key or webhook, want to see what arrived, or think that a key has leaked.'], ["How it works", 'You sign in, pick a tab, and create or revoke what you need. A revoked key stops on its next request.']])}
+${aboutBox([["Purpose", 'To decide which tools can reach your workspace, and to stop one at any time.'], ["Use it when", 'You need a new key or webhook, want to see what arrived, or think that a key has leaked.'], ["How it works", 'You sign in, pick a tab, and create, rotate or revoke what you need. A revoked or rotated key stops on its next request.']])}
 <noscript><div class="note warn"><p>Turn on JavaScript to sign in. Do not type a password before then.</p></div></noscript>
 ${console_}
 <section aria-label="Help with this page"><h2 id="connect">If sign-in cannot connect</h2><p>Nothing has been created or changed. This page can reach LydiaCRM only from the official Developers site, and only for sign-in, keys, webhooks and branches. Check the address of this page, then try again later. Never type your password into a copy of this page.</p>
-<h2 id="safety">How this page protects you</h2><ul><li>Two-step sign-in works here as it does in LydiaCRM.</li><li>Your sign-in stays in this tab's memory. Closing the tab or signing out removes it from here.</li><li>A key shows once, right after you create it.</li><li>Revoking a key stops it on its next request.</li></ul></section>`,
+<h2 id="safety">How this page protects you</h2><ul><li>Two-step sign-in works here as it does in LydiaCRM.</li><li>Your sign-in only opens keys and webhooks, and ends after 30 minutes. Signing out ends it at once.</li><li>It stays in this tab's memory. Closing the tab removes it from here, but only signing out ends it before the 30 minutes are over.</li><li>A key shows once, right after you create or rotate it.</li><li>Revoking or rotating a key stops the old one on its next request.</li></ul></section>`,
   };
   return defs;
 };

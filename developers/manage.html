@@ -6,7 +6,7 @@
 <div class="shell"><div class="side" id="side"><h2>Developers</h2><nav aria-label="Developer documentation"><a href="index.html">Home</a><a href="quickstart.html">Quick Start</a><a href="api-reference.html">API Reference</a><a href="beta.html">Beta</a><a href="incoming-webhooks.html">Incoming Webhooks</a><a href="outgoing-webhooks.html">Outgoing Webhooks</a><a href="manage.html" aria-current="page">Manage</a></nav></div>
 <main class="content prose-page" id="main" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Developers</a></li><li aria-current="page">Manage</li></ol></nav><h1>Manage keys and webhooks</h1><p class="lead">Sign in as the owner or an admin of a workspace. Keys and webhooks are managed here, and nowhere else.</p>
-<dl class="about"><div><dt>Purpose</dt><dd>To decide which tools can reach your workspace, and to stop one at any time.</dd></div><div><dt>Use it when</dt><dd>You need a new key or webhook, want to see what arrived, or think that a key has leaked.</dd></div><div><dt>How it works</dt><dd>You sign in, pick a tab, and create or revoke what you need. A revoked key stops on its next request.</dd></div></dl>
+<dl class="about"><div><dt>Purpose</dt><dd>To decide which tools can reach your workspace, and to stop one at any time.</dd></div><div><dt>Use it when</dt><dd>You need a new key or webhook, want to see what arrived, or think that a key has leaked.</dd></div><div><dt>How it works</dt><dd>You sign in, pick a tab, and create, rotate or revoke what you need. A revoked or rotated key stops on its next request.</dd></div></dl>
 <noscript><div class="note warn"><p>Turn on JavaScript to sign in. Do not type a password before then.</p></div></noscript>
 <section id="signin" aria-labelledby="signin-title" class="panel">
   <h2 id="signin-title">Sign in</h2>
@@ -67,7 +67,7 @@
       <button type="button" id="enroll-on">Opt in with the selected branches</button> <button type="button" class="quiet" id="enroll-off">Opt out</button>
     </section>
     <h2>Keys</h2>
-    <table id="keys-table"><caption>Keys for this workspace. Revoking stops a key at once.</caption><thead><tr><th>Name</th><th>Type</th><th>Starts with</th><th>Access</th><th>Last used</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table>
+    <table id="keys-table"><caption>Keys for this workspace. Revoking or rotating stops a key at once.</caption><thead><tr><th>Name</th><th>Type</th><th>Starts with</th><th>Access</th><th>Last used</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table>
     <details id="beta-events" hidden><summary>Recent Beta decisions</summary><table><caption>The newest calls with a Beta key</caption><thead><tr><th>When</th><th>Operation</th><th>Outcome</th><th>Reason</th><th>Request ID</th></tr></thead><tbody></tbody></table></details>
   </div>
   <div role="tabpanel" id="tab-incoming" aria-labelledby="t-incoming" hidden>
@@ -87,7 +87,7 @@
   
 </section>
 <section aria-label="Help with this page"><h2 id="connect">If sign-in cannot connect</h2><p>Nothing has been created or changed. This page can reach LydiaCRM only from the official Developers site, and only for sign-in, keys, webhooks and branches. Check the address of this page, then try again later. Never type your password into a copy of this page.</p>
-<h2 id="safety">How this page protects you</h2><ul><li>Two-step sign-in works here as it does in LydiaCRM.</li><li>Your sign-in stays in this tab's memory. Closing the tab or signing out removes it from here.</li><li>A key shows once, right after you create it.</li><li>Revoking a key stops it on its next request.</li></ul></section>
+<h2 id="safety">How this page protects you</h2><ul><li>Two-step sign-in works here as it does in LydiaCRM.</li><li>Your sign-in only opens keys and webhooks, and ends after 30 minutes. Signing out ends it at once.</li><li>It stays in this tab's memory. Closing the tab removes it from here, but only signing out ends it before the 30 minutes are over.</li><li>A key shows once, right after you create or rotate it.</li><li>Revoking or rotating a key stops the old one on its next request.</li></ul></section>
 </main></div>
 <footer class="foot">© LydiaCRM <a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../docs.html">Help Centre</a></footer>
 <dialog id="finder" aria-label="Search the Developers pages"><div class="finder"><label for="finder-input">Search guides and API calls</label><input id="finder-input" type="search" autocomplete="off" placeholder="For example: create a contact"><p role="status" class="muted"></p><ul></ul><form method="dialog"><button class="btn quiet small">Close</button></form></div></dialog>
