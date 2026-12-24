@@ -52,7 +52,8 @@
     list.style.minWidth = at.width + "px"; list.style.maxHeight = "";
     const size = list.getBoundingClientRect(), below = innerHeight - at.bottom - gap - edge, above = at.top - gap - edge, up = size.height > below && above > below;
     list.style.maxHeight = Math.max(120, up ? above : below) + "px";
-    list.style.left = Math.max(edge, Math.min(at.left, width - size.width - edge)) + "px";
+    const frame = button.closest(".codebox")?.getBoundingClientRect().right ?? width - edge;
+    list.style.left = Math.max(edge, at.left + size.width > frame ? at.right - size.width : at.left) + "px";
     list.style.top = (up ? Math.max(edge, at.top - gap - Math.min(size.height, above)) : at.bottom + gap) + "px";
     button.setAttribute("aria-expanded", "true"); list.focus({ preventScroll: true }); point($("[aria-selected=true]", list) || list.firstChild);
   }

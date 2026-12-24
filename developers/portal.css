@@ -98,6 +98,7 @@ select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/s
 main button.pick:not(.btn),.codebar button.pick{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin:0;padding:.35rem .8rem;border:1px solid #6d80a0;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-weight:500;text-align:left;cursor:pointer}
 main .codebar button.pick:not(.btn),.codebar button.pick{min-height:36px;padding:.2rem .6rem .2rem .3rem;font-size:.86rem;font-weight:650;color:var(--navy);border-color:#5f7bab}
 main button.pick:not(.btn):hover,.pick[aria-expanded=true]{background:var(--wash)!important}
+@media(max-width:479px){.codebar{gap:.4rem;padding-right:.5rem}.codebar .name{min-width:4rem}.codebar .pick b{display:none}main .codebar button.pick:not(.btn),.codebar button.pick{padding-left:.65rem}}
 .pick span{flex:1}.pick::after{transform:translateY(-.12rem) rotate(45deg);width:.45rem;height:.45rem}
 .pick[aria-expanded=true]::after{transform:translateY(.12rem) rotate(225deg)}
 .pick b,.pick-list b{flex:none;display:grid;place-items:center;min-width:1.8rem;height:1.45rem;padding:0 .25rem;border-radius:5px;background:var(--navy);color:#fff;font:700 .7rem/1 var(--mono)}
