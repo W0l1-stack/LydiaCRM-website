@@ -5,7 +5,7 @@
 <header class="top"><button type="button" class="btn quiet icon-btn menu" aria-expanded="false" aria-controls="side" hidden>Menu</button><a class="brand" href="../index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="112"></a><a class="area" href="index.html">Developers</a><span class="grow"></span><button type="button" class="btn quiet small" data-find hidden>Search</button><a class="help" href="../docs.html">Help Centre</a></header>
 <div class="shell"><div class="side" id="side"><h2>Developers</h2><nav aria-label="Developer documentation"><a href="index.html">Home</a><a href="quickstart.html">Quick Start</a><a href="api-reference.html">API Reference</a><a href="beta.html">Beta</a><a href="incoming-webhooks.html">Incoming Webhooks</a><a href="outgoing-webhooks.html">Outgoing Webhooks</a><a href="manage.html" aria-current="page">Manage</a></nav></div>
 <main class="content prose-page" id="main" tabindex="-1">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Developers</a></li><li aria-current="page">Manage</li></ol></nav><h1>Manage keys and webhooks</h1><p class="lead">Sign in as the owner or an admin of a workspace. Keys and webhooks are managed here, and nowhere else.</p>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Developers</a></li><li aria-current="page">Manage</li></ol></nav><h1>Manage keys and webhooks</h1><p class="lead">Sign in as the owner or an admin of a workspace, with two-step sign-in turned on. Keys and webhooks are managed here, and nowhere else.</p>
 <dl class="about"><div><dt>Purpose</dt><dd>To decide which tools can reach your workspace, and to stop one at any time.</dd></div><div><dt>Use it when</dt><dd>You need a new key or webhook, want to see what arrived, or think that a key has leaked.</dd></div><div><dt>How it works</dt><dd>You sign in, pick a tab, and create, rotate or revoke what you need. A revoked or rotated key stops on its next request.</dd></div></dl>
 <noscript><div class="note warn"><p>Turn on JavaScript to sign in. Do not type a password before then.</p></div></noscript>
 <section id="signin" aria-labelledby="signin-title" class="panel">
@@ -23,7 +23,7 @@
     <label>Code from your authenticator app <input name="code" inputmode="numeric" autocomplete="one-time-code" required></label>
     <button type="submit" disabled>Continue</button>
   </form>
-  <p class="muted">Your sign-in stays in this tab only. Signing out here removes it from the page, and LydiaCRM ends it when it expires.</p>
+  <p class="muted">Your sign-in stays in this tab only. Signing out ends it at once, and it ends by itself after 30 minutes.</p>
   <p id="signin-status" role="status" aria-live="polite"></p>
 </section>
 <section id="console" hidden aria-label="Workspace console">
@@ -32,6 +32,7 @@
     <button role="tab" type="button" aria-selected="true" aria-controls="tab-keys" id="t-keys">API keys</button>
     <button role="tab" type="button" aria-selected="false" aria-controls="tab-incoming" id="t-incoming">Incoming webhooks</button>
     <button role="tab" type="button" aria-selected="false" aria-controls="tab-outgoing" id="t-outgoing">Outgoing webhooks</button>
+    <button role="tab" type="button" aria-selected="false" aria-controls="tab-activity" id="t-activity">Changes</button>
   </div>
   <p id="console-status" role="status" aria-live="polite"></p>
   <div role="tabpanel" id="tab-keys" aria-labelledby="t-keys">
@@ -77,17 +78,22 @@
   </div>
   <div role="tabpanel" id="tab-outgoing" aria-labelledby="t-outgoing" hidden>
     <section class="panel"><h2>Endpoint</h2><p id="out-status">Loading…</p>
-      <form id="out-form" method="post"><label>Tool <select name="provider"><option value="n8n_webhook">n8n</option><option value="make_webhook">Make</option><option value="custom_webhook">Other</option></select></label><label>Endpoint URL <input name="url" type="url" required placeholder="https://"></label><label>Signing secret (recommended) <input name="signing_secret" type="password" autocomplete="off"></label><button type="submit">Connect endpoint</button> <button type="button" class="quiet" id="out-disconnect">Disconnect</button></form>
-      <p class="muted">The <b>Connected-app request</b> step in an automation posts here. That step and <b>Send a webhook</b> both sign with this secret. <a href="outgoing-webhooks.html#signature">How to check the signature</a>.</p>
+      <form id="out-form" method="post"><label>Tool <select name="provider"><option value="n8n_webhook">n8n</option><option value="make_webhook">Make</option><option value="custom_webhook">Other</option></select></label><label>Endpoint URL <input name="url" type="url" required placeholder="https://"></label><label>Signing secret (recommended) <input name="signing_secret" type="password" autocomplete="off"></label><button type="button" class="quiet" id="make-secret">Make a secret</button><button type="submit">Connect endpoint</button> <button type="button" class="quiet" id="out-disconnect">Disconnect</button></form>
+      <p class="muted">The <b>Connected-app request</b> step in an automation posts here. That step and <b>Send a webhook</b> both sign with this secret. Without one, neither is signed. <a href="outgoing-webhooks.html#signature">How to check the signature</a>.</p>
     </section>
     <h2>Delivery history</h2>
     <p><button type="button" class="quiet" id="out-refresh">Refresh</button></p>
     <table id="out-table"><caption>The newest “Send a webhook” and “Connected-app request” steps.</caption><thead><tr><th>When</th><th>Outcome</th><th>Automation</th><th>Detail</th></tr></thead><tbody></tbody></table>
   </div>
+  <div role="tabpanel" id="tab-activity" aria-labelledby="t-activity" hidden>
+    <h2>Changes</h2>
+    <p><button type="button" class="quiet" id="activity-refresh">Refresh</button></p>
+    <table id="activity-table"><caption>Who changed a key or a webhook. Keys and secrets are never in this list.</caption><thead><tr><th>When</th><th>Who</th><th>Change</th><th>Item</th></tr></thead><tbody></tbody></table>
+  </div>
   
 </section>
 <section aria-label="Help with this page"><h2 id="connect">If sign-in cannot connect</h2><p>Nothing has been created or changed. This page can reach LydiaCRM only from the official Developers site, and only for sign-in, keys, webhooks and branches. Check the address of this page, then try again later. Never type your password into a copy of this page.</p>
-<h2 id="safety">How this page protects you</h2><ul><li>Two-step sign-in works here as it does in LydiaCRM.</li><li>Your sign-in only opens keys and webhooks, and ends after 30 minutes. Signing out ends it at once.</li><li>It stays in this tab's memory. Closing the tab removes it from here, but only signing out ends it before the 30 minutes are over.</li><li>A key shows once, right after you create or rotate it.</li><li>Revoking or rotating a key stops the old one on its next request.</li></ul></section>
+<h2 id="safety">How this page protects you</h2><ul><li>Two-step sign-in is required here, even if your LydiaCRM sign-in does not ask for it. Turn on <b>Multi-factor sign-in</b> in LydiaCRM under Settings, Account.</li><li>Your sign-in only opens keys and webhooks, and ends after 30 minutes. Signing out ends it at once.</li><li>It stays in this tab's memory. Closing the tab removes it from here, but only signing out ends it before the 30 minutes are over.</li><li>A key shows once, right after you create or rotate it.</li><li>Revoking or rotating a key stops the old one on its next request.</li><li><b>Changes</b> lists who created, rotated or revoked a key, or changed a webhook, and when.</li></ul></section>
 </main></div>
 <footer class="foot">© LydiaCRM <a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../docs.html">Help Centre</a></footer>
 <dialog id="finder" aria-label="Search the Developers pages"><div class="finder"><label for="finder-input">Search guides and API calls</label><input id="finder-input" type="search" autocomplete="off" placeholder="For example: create a contact"><p role="status" class="muted"></p><ul></ul><form method="dialog"><button class="btn quiet small">Close</button></form></div></dialog>

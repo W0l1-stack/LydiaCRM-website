@@ -70,11 +70,17 @@
     try { json = await res.json(); } catch { /* empty */ }
     if (current !== generation) throw new ObsoleteSession();
     if (res.status === 401 && auth) { signOut('Your sign-in ended. Please sign in again.'); throw new ObsoleteSession(); }
-    if (!res.ok) throw new Error(json?.error?.message || `Request failed (${res.status})`);
+    if (!res.ok) throw Object.assign(new Error(json?.error?.message || `Request failed (${res.status})`), { code: json?.error?.code });
     return json?.data;
   }
 
   // ---------------------------------------------------------------- sign-in
+  // A key outlives the sign-in that made it, so this site always asks for a
+  // second step. LydiaCRM itself keeps its own rule.
+  function askForSecondStep() {
+    say('#signin-status', '', true);
+    $('#signin-status').append('Your password is right, but Developers also needs two-step sign-in, and yours is not set up yet. ', el('a', { href: new URL('/settings?section=account', state.env.api).href }, 'Turn on Multi-factor sign-in in LydiaCRM'), ' under Settings, Account, then sign in here again. You need an authenticator app on your phone.');
+  }
   let pendingChallenge = null;
   async function signedIn(tokens) {
     if (!tokens?.access_token) throw new Error('Sign-in did not return an access token.');
@@ -100,7 +106,7 @@
     try {
       const data = await api('POST', '/auth/login', { email: form.get('email'), password: form.get('password') }, { auth: false });
       if (data?.mfa) {
-        if (data.mfa.step !== 'verify') { say('#signin-status', 'Finish setting up two-step sign-in in the LydiaCRM app first, then sign in here.', true); return; }
+        if (data.mfa.step !== 'verify') { askForSecondStep(); return; }
         pendingChallenge = data.mfa.challenge;
         $('#mfa-form').hidden = false;
         $('#mfa-form input').focus();
@@ -108,7 +114,7 @@
         return;
       }
       await signedIn(data.tokens);
-    } catch (err) { if (!stale(err)) say('#signin-status', readableError(err), true); }
+    } catch (err) { if (err.code === 'mfa_setup_required') askForSecondStep(); else if (!stale(err)) say('#signin-status', readableError(err), true); }
     finally { if (current === generation) $('#signin-form button').disabled = false; }
   });
 
@@ -131,6 +137,7 @@
     pendingChallenge = null;
     hideSecret();
     ['#signin-form', '#mfa-form', '#key-form', '#hook-form', '#out-form'].forEach((selector) => $(selector).reset());
+    $('#out-form input[name=signing_secret]').type = 'password';
     $('#signin-form button').disabled = false;
     $('#mfa-form button').disabled = false;
     $('#mfa-form').hidden = true;
@@ -140,7 +147,7 @@
     $('#out-disconnect').hidden = true;
     $('#deliveries-title').textContent = 'Delivery history';
     $('#deliveries').hidden = true;
-    ['#keys-table tbody', '#hooks-table tbody', '#out-table tbody', '#deliveries tbody', '#beta-events tbody', '#enroll-branches'].forEach((selector) => $(selector).replaceChildren());
+    ['#keys-table tbody', '#hooks-table tbody', '#out-table tbody', '#deliveries tbody', '#activity-table tbody', '#beta-events tbody', '#enroll-branches'].forEach((selector) => $(selector).replaceChildren());
     $('#beta-enroll-note').textContent = '';
     $('#beta-branches').replaceChildren($('#beta-branches legend'));
     $('#beta-ops').replaceChildren($('#beta-ops legend'), $('#beta-ops > p'));
@@ -185,13 +192,14 @@
     $('#beta-events').hidden = !state.env.beta;
     const wanted = tabs.find((t) => t.id === 't-' + location.hash.slice(1));
     if (wanted) openTab(wanted);
-    await Promise.all([loadKeys(), loadHooks(), loadOutgoing()]);
+    await Promise.all([loadKeys(), loadHooks(), loadOutgoing(), loadActivity()]);
   }
 
   // Tabs: one tab stop, arrow keys move, and #keys, #incoming or #outgoing in
   // the address opens that tab after sign-in.
   const tabs = $$('[role=tab]');
   function openTab(tab, focus) {
+    if (tab.getAttribute('aria-selected') !== 'true') say('#console-status', '');
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
@@ -282,17 +290,18 @@
       showSecret(key.secret);
       e.target.querySelector('input[name=name]').value = '';
       loadKeys();
+      loadActivity();
     } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
 
   async function revoke(k) {
     if (!confirm(`Revoke “${k.name}”? Anything using it stops working at once.`)) return;
-    try { await api('DELETE', k.beta ? `/developer/beta/keys/${k.id}` : `/api-keys/${k.id}`); say('#console-status', `Revoked ${k.name}.`); loadKeys(); }
+    try { await api('DELETE', k.beta ? `/developer/beta/keys/${k.id}` : `/api-keys/${k.id}`); say('#console-status', `Revoked ${k.name}.`); loadKeys(); loadActivity(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
   async function rotate(k) {
     if (!confirm(`Rotate “${k.name}”? The old key stops now and a new one is shown once. To switch over without a gap, make a second key first and revoke this one later.`)) return;
-    try { const key = k.beta ? await api('POST', `/developer/beta/keys/${k.id}/rotate`, { expires_in_hours: 168 }) : await api('POST', `/api-keys/${k.id}/rotate`); showSecret(key.secret); say('#console-status', `Rotated ${k.name}. The old key no longer works.`); loadKeys(); }
+    try { const key = k.beta ? await api('POST', `/developer/beta/keys/${k.id}/rotate`, { expires_in_hours: 168 }) : await api('POST', `/api-keys/${k.id}/rotate`); showSecret(key.secret); say('#console-status', `Rotated ${k.name}. The old key no longer works.`); loadKeys(); loadActivity(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
 
@@ -323,12 +332,12 @@
   }
   $('#hook-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    try { await api('POST', '/webhooks/inbound', { name: new FormData(e.target).get('name') || 'Incoming webhook' }); e.target.reset(); loadHooks(); }
+    try { await api('POST', '/webhooks/inbound', { name: new FormData(e.target).get('name') || 'Incoming webhook' }); e.target.reset(); loadHooks(); loadActivity(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
   async function deleteHook(h) {
     if (!confirm(`Delete “${h.name}”? Anything posting to it stops working at once.`)) return;
-    try { await api('DELETE', `/webhooks/inbound/${h.id}`); loadHooks(); $('#deliveries').hidden = true; }
+    try { await api('DELETE', `/webhooks/inbound/${h.id}`); loadHooks(); loadActivity(); $('#deliveries').hidden = true; }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
   async function loadDeliveries(h) {
@@ -346,7 +355,8 @@
     try {
       const conns = await api('GET', '/integrations/connections');
       const hook = conns.find((c) => c.kind === 'automation_webhook');
-      $('#out-status').textContent = hook ? `Connected (${hook.provider.replace('_webhook', '')}${hook.from ? ', ' + hook.from : ''}).` : 'No endpoint connected.';
+      $('#out-status').textContent = hook ? `Connected (${hook.provider.replace('_webhook', '')}${hook.from ? ', ' + hook.from : ''}). ${hook.signed ? 'Calls are signed with your secret.' : 'Calls are not signed. To sign them, connect again with a signing secret.'}` : 'No endpoint connected. Webhook calls are not signed.';
+      signedNow = Boolean(hook?.signed);
       $('#out-disconnect').hidden = !hook;
       const list = await api('GET', '/webhooks/outbound/deliveries');
       fillRows('#out-table', list.map((d) => el('tr', {}, el('td', {}, when(d.occurred_at)), el('td', {}, d.status), el('td', {}, d.automation_name || '—'), el('td', {}, d.detail || ''))));
@@ -355,19 +365,42 @@
     } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
   $('#out-refresh').addEventListener('click', async () => { say('#console-status', 'Refreshing…'); if (await loadOutgoing()) say('#console-status', 'Delivery history is up to date.'); });
+  let signedNow = false;
+  // Made in this tab, shown so that it can be copied, and gone after connecting.
+  $('#make-secret').addEventListener('click', () => {
+    const field = $('#out-form input[name=signing_secret]');
+    field.type = 'text';
+    field.value = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    field.focus();
+    field.select();
+    say('#console-status', 'Copy this secret to your server, then connect. It is not shown again.');
+  });
   $('#out-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
+    if (signedNow && !f.get('signing_secret') && !confirm('Connect without a signing secret? Calls will no longer be signed, and a server that checks signatures will refuse them.')) return;
     try {
       await api('POST', '/integrations/connections', { kind: 'automation_webhook', provider: f.get('provider'), from: 'LydiaCRM Developers', config: { url: f.get('url'), signing_secret: f.get('signing_secret') || '' } });
-      e.target.reset(); say('#console-status', 'Endpoint connected.'); loadOutgoing();
+      e.target.reset(); $('#out-form input[name=signing_secret]').type = 'password'; say('#console-status', 'Endpoint connected.'); loadOutgoing(); loadActivity();
     } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
   $('#out-disconnect').addEventListener('click', async () => {
-    if (!confirm('Disconnect the outgoing endpoint? “Connected-app request” steps will stop delivering.')) return;
-    try { await api('DELETE', '/integrations/connections/automation_webhook'); loadOutgoing(); }
+    if (!confirm('Disconnect the outgoing endpoint? “Connected-app request” steps will stop delivering, and “Send a webhook” calls will no longer be signed.')) return;
+    try { await api('DELETE', '/integrations/connections/automation_webhook'); loadOutgoing(); loadActivity(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
+  // ---------------------------------------------------------------- changes
+  const CHANGES = { key_created: 'Created a key', key_rotated: 'Rotated a key', key_revoked: 'Revoked a key', incoming_created: 'Created an incoming webhook', incoming_deleted: 'Deleted an incoming webhook', endpoint_connected: 'Connected the outgoing endpoint', endpoint_disconnected: 'Disconnected the outgoing endpoint' };
+  async function loadActivity() {
+    try {
+      const list = await api('GET', '/developer/activity');
+      fillRows('#activity-table', list.map((d) => el('tr', {}, el('td', {}, when(d.occurred_at)), el('td', {}, d.actor || 'Unknown'), el('td', {}, CHANGES[d.action] || d.action), el('td', {}, d.subject))));
+      if (!list.length) $('#activity-table tbody').append(el('tr', {}, el('td', { colspan: 4 }, 'No changes recorded yet.')));
+      return true;
+    } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
+  }
+  $('#activity-refresh').addEventListener('click', async () => { say('#console-status', 'Refreshing…'); if (await loadActivity()) say('#console-status', 'The list of changes is up to date.'); });
+
   // Keep the static forms inert until every handler has been installed.
   $('#signin-form button').disabled = false;
   $('#mfa-form button').disabled = false;
