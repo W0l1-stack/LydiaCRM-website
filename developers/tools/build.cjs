@@ -28,7 +28,7 @@ const byId = new Map(contracts.map((c) => [c.id, c]));
 // ---------------------------------------------------------------- parts
 const PAGES = [["index.html", "Home"], ["quickstart.html", "Quick Start"], ["api-reference.html", "API Reference"], ["beta.html", "Beta"], ["incoming-webhooks.html", "Incoming Webhooks"], ["outgoing-webhooks.html", "Outgoing Webhooks"], ["manage.html", "Manage"]];
 const verb = (m) => `<span class="verb ${m.toLowerCase()}">${m}</span>`;
-const stagePill = (o) => (o.refusal ? '<span class="pill stop">Team member only</span>' : o.stage === "beta" ? '<span class="pill beta">Beta, sandbox only</span>' : '<span class="pill live">Quick Start</span>');
+const stagePill = (o) => (o.refusal ? '<span class="pill stop">Team member only</span>' : o.stage === "beta" ? '<span class="pill beta">Beta</span>' : '<span class="pill live">Quick Start</span>');
 const codebox = (name, text, { label = name, attrs = "", templates = "" } = {}) => `<div class="codebox"${attrs}><div class="codebar"><span class="name">${esc(name)}</span><span class="said" role="status"></span><button type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="${esc(label)}"><code>${esc(text)}</code></pre>${templates}</div>`;
 const sample = (id, name = "Request") => codebox(name, Samples.build(byId.get(id), "curl", byId.get(id).example), { label: "Code sample", attrs: ` data-sample="${id}"` });
 // A sample for a page that does not load every contract.
@@ -92,7 +92,7 @@ const errorTable = (caption, list) => table(caption, ["Status and code", "Messag
 function article(o) {
   const c = byId.get(o.id), answer = answers[o.id], { own, common } = errorsOf(o);
   const headers = [
-    ["Authorization", true, "string", `Bearer, a space, then ${o.stage === "beta" ? "a Beta sandbox key, which starts with <code>lydb_</code>" : "a Quick Start key, which starts with <code>lyd_</code>"}.`],
+    ["Authorization", true, "string", `Bearer, a space, then ${o.stage === "beta" ? "a Beta key, which starts with <code>lydb_</code>" : "a Quick Start key, which starts with <code>lyd_</code>"}.`],
     ...(c.body ? [["Content-Type", true, "string", "<code>application/json</code>"]] : []),
     ...(o.stage === "beta" ? [["X-Request-Id", false, "string", "Your own ID for this request, 8 to 64 letters, digits, dots, dashes or underscores. The answer carries it back. Leave it out and the answer brings a new one."]] : []),
   ];
@@ -150,6 +150,7 @@ for (const [file, label] of PAGES) {
   index.push([label, defs[file].description, file]);
   if (file !== "api-reference.html") for (const m of defs[file].body.matchAll(/<h2 id="([\w-]+)">([\s\S]*?)<\/h2>/g)) index.push([plain(m[2]), label, `${file}#${m[1]}`]);
 }
+index.push(["Rotate or revoke a key", "Manage", "manage.html#safety"], ["Opt in to Beta", "Beta", "beta.html#start"], ["Make a Beta key", "Beta", "beta.html#start"]);
 for (const o of ops) index.push([o.title, `${o.method} ${o.path} · ${o.stage === "beta" ? "Beta" : "Quick Start"} · ${o.purpose}`, "api-reference.html#" + o.id]);
 
 // ---------------------------------------------------------------- OpenAPI
@@ -182,13 +183,12 @@ function openapi() {
     (paths[o.path] ||= {})[o.method.toLowerCase()] = {
       operationId: o.id, summary: o.title, description: [o.purpose, o.how, `When to use it: ${o.use}`, ...o.notes].join("\n\n"), tags: [o.family], "x-lydia-status": o.refusal ? "team-member-only" : o.stage, "x-lydia-scope": o.scope,
       security: [{ [o.stage === "beta" ? "BetaKey" : "QuickStartKey"]: [] }],
-      ...(o.stage === "beta" && { servers: [{ url: "https://{sandbox}", description: "A Beta sandbox. These calls are not available in live workspaces.", variables: { sandbox: { default: "sandbox.example.test" } } }] }),
       ...((o.pathParams.length || o.query.length) && { parameters: [...o.pathParams.map((p) => ({ name: p.name, in: "path", required: true, schema: schema(p), example: c.example.path[p.name] })), ...o.query.map((q) => ({ name: q.name, in: "query", required: q.required, schema: schema(q) }))] }),
       ...(c.body && { requestBody: { required: true, content: { "application/json": { schema: objectSchema(o.body), example: c.example.body } } } }),
       responses,
     };
   }
-  return { openapi: "3.0.3", info: { title: "LydiaCRM API", version: "1.0.0", description: "Four Quick Start operations for live workspaces and 64 Beta operations that work only in a Beta sandbox. Built from the same contracts as the reference pages." }, servers: [{ url: "https://{workspace}", description: "The address where you sign in to LydiaCRM.", variables: { workspace: { default: "workspace.example.test" } } }], tags: families.map((name) => ({ name, description: `${about[name].purpose} ${about[name].how}` })), paths, components: { securitySchemes: { QuickStartKey: { type: "http", scheme: "bearer", description: "A key that starts with lyd_." }, BetaKey: { type: "http", scheme: "bearer", description: "A key that starts with lydb_." } }, schemas: { Answer: { type: "object", required: ["data", "error", "meta"], properties: { data: { nullable: true }, error: { nullable: true }, meta: { type: "object", nullable: true } } }, Error: { type: "object", properties: { data: { nullable: true }, error: { type: "object", properties: { code: { type: "string" }, message: { type: "string" } } }, meta: { nullable: true } } } } } };
+  return { openapi: "3.0.3", info: { title: "LydiaCRM API", version: "1.0.0", description: "Four Quick Start operations and 64 Beta operations. Beta works in a workspace whose owner or admin has opted in, with a Beta key. Built from the same contracts as the reference pages." }, servers: [{ url: "https://{workspace}", description: "The address where you sign in to LydiaCRM.", variables: { workspace: { default: "workspace.example.test" } } }], tags: families.map((name) => ({ name, description: `${about[name].purpose} ${about[name].how}` })), paths, components: { securitySchemes: { QuickStartKey: { type: "http", scheme: "bearer", description: "A key that starts with lyd_." }, BetaKey: { type: "http", scheme: "bearer", description: "A key that starts with lydb_." } }, schemas: { Answer: { type: "object", required: ["data", "error", "meta"], properties: { data: { nullable: true }, error: { nullable: true }, meta: { type: "object", nullable: true } } }, Error: { type: "object", properties: { data: { nullable: true }, error: { type: "object", properties: { code: { type: "string" }, message: { type: "string" } } }, meta: { nullable: true } } } } } };
 }
 
 // ---------------------------------------------------------------- write

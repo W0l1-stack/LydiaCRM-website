@@ -25,7 +25,7 @@ function syntax() {
       assert.doesNotMatch(code, /lydb?_[A-Za-z0-9]{8}|undefined|\$contact|\{id\}/, `${op.id} ${lang}`);
       if (op.method === "GET") assert.doesNotMatch(code, /Content-Type/, `${op.id} ${lang}: a GET has no body`);
       else if (op.body) assert.match(code, /Content-Type|json=/, `${op.id} ${lang}: a body names its type`);
-      if (op.stage === "beta") assert.match(code, /sandbox only|always gets 403/, `${op.id} ${lang}`);
+      if (op.stage === "beta") assert.match(code, /workspace opts in|always gets 403/, `${op.id} ${lang}`);
       const file = path.join(dir, lang, op.id + "." + ext[lang]);
       fs.writeFileSync(file, lang === "java" ? code.replace("public class Main", "class Main_" + op.id.replace(/-/g, "_")) : code);
       files[lang].push(file);

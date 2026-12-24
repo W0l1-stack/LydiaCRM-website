@@ -26,9 +26,9 @@
   }
 
   const ENVIRONMENTS = {
-    production: { label: 'Your LydiaCRM workspace', api: 'https://lydiacrm.duckdns.org/api/v1', beta: false },
+    production: { label: 'Your LydiaCRM workspace', api: 'https://lydiacrm.duckdns.org/api/v1' },
     // Filled in once the isolated Beta sandbox has its HTTPS address.
-    sandbox: { label: 'Beta sandbox', api: '', beta: true },
+    sandbox: { label: 'Beta sandbox', api: '' },
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -70,7 +70,7 @@
     try { json = await res.json(); } catch { /* empty */ }
     if (current !== generation) throw new ObsoleteSession();
     if (res.status === 401 && auth) { signOut('Your sign-in ended. Please sign in again.'); throw new ObsoleteSession(); }
-    if (!res.ok) throw Object.assign(new Error(json?.error?.message || `Request failed (${res.status})`), { code: json?.error?.code });
+    if (!res.ok) throw Object.assign(new Error(json?.error?.message || `Request failed (${res.status})`), { code: json?.error?.code, status: res.status });
     return json?.data;
   }
 
@@ -187,9 +187,6 @@
     $('#signin').hidden = true;
     $('#console').hidden = false;
     $('#who').textContent = `${state.me.email} · ${role} · ${state.env.label}`;
-    $('#beta-kind').hidden = !state.env.beta;
-    $('#beta-enrollment').hidden = !state.env.beta;
-    $('#beta-events').hidden = !state.env.beta;
     const wanted = tabs.find((t) => t.id === 't-' + location.hash.slice(1));
     if (wanted) openTab(wanted);
     await Promise.all([loadKeys(), loadHooks(), loadOutgoing(), loadActivity()]);
@@ -210,7 +207,7 @@
   }
   tabs.forEach((tab, i) => {
     tab.tabIndex = i ? -1 : 0;
-    tab.addEventListener('click', () => openTab(tab));
+    tab.addEventListener('click', () => { openTab(tab); if (tab.id === 't-incoming' && state.token) loadHooks(); });
     tab.addEventListener('keydown', (e) => {
       const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (to === undefined) return;
@@ -225,12 +222,14 @@
     try {
       const keys = await api('GET', '/api-keys');
       for (const k of keys) rows.push({ ...k, type: 'Quick Start', access: (k.scopes || []).join(', '), active: !k.revoked_at && (!k.expires_at || new Date(k.expires_at) > new Date()), beta: false });
-      if (state.env.beta) {
-        const beta = await api('GET', '/developer/beta');
+      // A server without Beta answers 404, and then nothing about it is shown.
+      const beta = await api('GET', '/developer/beta').catch((err) => { if (err.status === 404) return null; throw err; });
+      ['#beta-kind', '#beta-enrollment', '#beta-events'].forEach((sel) => { $(sel).hidden = !beta; });
+      if (beta) {
         state.betaOps = beta.operations; state.enrollment = beta.enrollment;
-        state.branches = await api('GET', '/branches');
+        state.branches = (await api('GET', '/branches')).filter((b) => !b.archived);
         renderBetaControls();
-        for (const k of beta.keys) rows.push({ ...k, type: 'Beta sandbox', access: `${k.operations.length} operation${k.operations.length === 1 ? '' : 's'} · until ${when(k.expires_at)}`, beta: true });
+        for (const k of beta.keys) rows.push({ ...k, type: 'Beta', access: `${k.operations.length} call${k.operations.length === 1 ? '' : 's'} · until ${when(k.expires_at)}`, beta: true });
         loadEvents();
       }
     } catch (err) { if (stale(err)) return; say('#console-status', readableError(err), true); }
@@ -248,9 +247,10 @@
   function renderBetaControls() {
     const en = state.enrollment;
     const branchBoxes = (name, selected) => state.branches.map((b) => el('label', {}, el('input', { type: 'checkbox', name, value: b.id, checked: selected.includes(b.id) }), ` ${b.name}`));
-    $('#enroll-branches').replaceChildren(el('p', {}, en.enabled ? 'This workspace is opted in.' : 'This workspace is not opted in.'), ...branchBoxes('enroll-branch', en.branch_ids || []));
-    $('#beta-enroll-note').textContent = en.enabled ? 'Beta keys reach only the operations and branches you choose here, and stop when you opt out.' : 'Opt this sandbox workspace in below before creating a Beta key.';
+    $('#enroll-branches').replaceChildren(el('p', {}, (en.enabled ? 'This workspace is opted in.' : 'This workspace is not opted in.') + (en.paused ? ' Beta is paused for everyone right now. Your keys work again when it resumes.' : '') + (state.branches.length ? '' : ' It has no branches, so a Beta key reaches the whole workspace. If you add a branch later, opt in again to choose.')), ...branchBoxes('enroll-branch', en.branch_ids || []));
+    $('#beta-enroll-note').textContent = en.paused ? 'Beta is paused for everyone right now, so no new Beta key can be made.' : en.enabled ? 'A Beta key works on your real data. It reaches only the calls and branches you choose here, and stops when you opt out.' : 'First opt this workspace in, under “Beta opt-in” below. Then come back here to make the key.';
     const legend = $('#beta-branches legend');
+    $('#beta-branches').hidden = !state.branches.length;
     $('#beta-branches').replaceChildren(legend, ...state.branches.filter((b) => (en.branch_ids || []).includes(b.id)).map((b) => el('label', {}, el('input', { type: 'checkbox', name: 'branch', value: b.id, checked: true }), ` ${b.name}`)));
     const opsField = $('#beta-ops');
     const keep = [opsField.querySelector('legend'), opsField.querySelector('p')];
@@ -270,7 +270,7 @@
 
   $('#enroll-on').addEventListener('click', async () => {
     const branch_ids = $$('#enroll-branches input:checked').map((i) => i.value);
-    try { await api('PUT', '/developer/beta/enrollment', { enabled: true, branch_ids }); say('#console-status', 'Opted in. Create a Beta key below.'); loadKeys(); }
+    try { await api('PUT', '/developer/beta/enrollment', { enabled: true, branch_ids }); say('#console-status', 'Opted in. Now choose Beta key above and create one.'); loadKeys(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
   $('#enroll-off').addEventListener('click', async () => {
@@ -296,12 +296,12 @@
 
   async function revoke(k) {
     if (!confirm(`Revoke “${k.name}”? Anything using it stops working at once.`)) return;
-    try { await api('DELETE', k.beta ? `/developer/beta/keys/${k.id}` : `/api-keys/${k.id}`); say('#console-status', `Revoked ${k.name}.`); loadKeys(); loadActivity(); }
+    try { await api('DELETE', k.beta ? `/developer/beta/keys/${k.id}` : `/api-keys/${k.id}`); if ($('#secret-value').textContent.startsWith(k.key_prefix)) hideSecret(); say('#console-status', `Revoked ${k.name}.`); loadKeys(); loadActivity(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
   async function rotate(k) {
     if (!confirm(`Rotate “${k.name}”? The old key stops now and a new one is shown once. To switch over without a gap, make a second key first and revoke this one later.`)) return;
-    try { const key = k.beta ? await api('POST', `/developer/beta/keys/${k.id}/rotate`, { expires_in_hours: 168 }) : await api('POST', `/api-keys/${k.id}/rotate`); showSecret(key.secret); say('#console-status', `Rotated ${k.name}. The old key no longer works.`); loadKeys(); loadActivity(); }
+    try { const key = k.beta ? await api('POST', `/developer/beta/keys/${k.id}/rotate`) : await api('POST', `/api-keys/${k.id}/rotate`); showSecret(key.secret); say('#console-status', `Rotated ${k.name}. The old key no longer works.`); loadKeys(); loadActivity(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
 
@@ -386,7 +386,7 @@
   });
   $('#out-disconnect').addEventListener('click', async () => {
     if (!confirm('Disconnect the outgoing endpoint? “Connected-app request” steps will stop delivering, and “Send a webhook” calls will no longer be signed with your secret, so a server that checks them may refuse them.')) return;
-    try { await api('DELETE', '/integrations/connections/automation_webhook'); loadOutgoing(); loadActivity(); }
+    try { await api('DELETE', '/integrations/connections/automation_webhook'); say('#console-status', 'Endpoint disconnected.'); loadOutgoing(); loadActivity(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
   // ---------------------------------------------------------------- changes
