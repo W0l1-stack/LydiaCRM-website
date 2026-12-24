@@ -32,7 +32,7 @@
   // the value and still sends its own events. Without popover support the plain
   // <select> stays, so nothing depends on this part.
   const canPop = "popover" in HTMLElement.prototype;
-  const list = document.createElement("ul"); let source = null, typed = "", typedAt = 0, closedAt = 0;
+  const list = document.createElement("ul"); let source = null, typed = "", typedAt = 0, closedAt = 0, openedAt = 0;
   list.className = "pick-list"; list.id = "pick-list"; list.tabIndex = -1; list.setAttribute("role", "listbox");
   if (canPop) { list.popover = "auto"; document.body.append(list); }
   const point = (li) => { $$("li", list).forEach((x) => x.classList.toggle("on", x === li)); list.setAttribute("aria-activedescendant", li.id); li.scrollIntoView({ block: "nearest" }); };
@@ -48,6 +48,7 @@
     }));
     (button.closest("dialog") || document.body).append(list); list.showPopover();
     const at = button.getBoundingClientRect(), gap = 6, edge = 8, width = document.documentElement.clientWidth;
+    openedAt = at.top;
     list.style.minWidth = at.width + "px"; list.style.maxHeight = "";
     const size = list.getBoundingClientRect(), below = innerHeight - at.bottom - gap - edge, above = at.top - gap - edge, up = size.height > below && above > below;
     list.style.maxHeight = Math.max(120, up ? above : below) + "px";
@@ -58,8 +59,8 @@
   list.addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) choose(li); });
   list.addEventListener("pointermove", (e) => { const li = e.target.closest("li"); if (li && !li.classList.contains("on")) point(li); });
   list.addEventListener("toggle", (e) => { if (e.newState === "closed" && source) { source.button.setAttribute("aria-expanded", "false"); closedAt = Date.now(); } });
-  // A list that stayed put while the page moved would point at nothing.
-  addEventListener("scroll", (e) => { if (canPop && e.target !== list && list.matches(":popover-open")) list.hidePopover(); }, true);
+  // A list that stayed put while its button moved away would point at nothing.
+  addEventListener("scroll", (e) => { if (canPop && e.target !== list && list.matches(":popover-open") && Math.abs(source.button.getBoundingClientRect().top - openedAt) > 8) list.hidePopover(); }, true);
   addEventListener("resize", () => { if (canPop && list.matches(":popover-open")) list.hidePopover(); });
   list.addEventListener("keydown", (e) => {
     const all = $$("li", list), i = all.findIndex((x) => x.classList.contains("on"));
