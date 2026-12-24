@@ -20,6 +20,11 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const state = { env: null, token: null, me: null, betaOps: [], enrollment: null, branches: [] };
+  let generation = 0;
+  let requests = new AbortController();
+  class ObsoleteSession extends Error {}
+  const stale = (err) => err instanceof ObsoleteSession || err?.name === 'AbortError';
+  const invalidate = () => { generation++; requests.abort(); requests = new AbortController(); };
 
   const text = (s) => document.createTextNode(s == null ? '' : String(s));
   function el(tag, attrs = {}, ...children) {
@@ -33,34 +38,45 @@
     return node;
   }
   const when = (iso) => (iso ? new Date(iso).toLocaleString() : '—');
+  const readableError = (err) => err instanceof TypeError ? 'The Developer console cannot reach its API. Sign-in or management needs a trusted connection before it can work.' : err.message;
   const say = (id, msg, bad = false) => { const n = $(id); n.textContent = msg; n.classList.toggle('bad', bad); };
 
   async function api(method, path, body, { auth = true } = {}) {
+    const current = generation;
     const headers = { 'Content-Type': 'application/json' };
     if (auth) headers.Authorization = `Bearer ${state.token}`;
-    const res = await fetch(state.env.api + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' });
+    const res = await fetch(state.env.api + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: requests.signal });
     let json = null;
     try { json = await res.json(); } catch { /* empty */ }
-    if (res.status === 401 && auth) { signOut('Your sign-in ended. Please sign in again.'); throw new Error('signed out'); }
+    if (current !== generation) throw new ObsoleteSession();
+    if (res.status === 401 && auth) { signOut('Your sign-in ended. Please sign in again.'); throw new ObsoleteSession(); }
     if (!res.ok) throw new Error(json?.error?.message || `Request failed (${res.status})`);
     return json?.data;
   }
 
   // ---------------------------------------------------------------- sign-in
   let pendingChallenge = null;
-  function signedIn(tokens) {
+  async function signedIn(tokens) {
+    if (!tokens?.access_token) throw new Error('Sign-in did not return an access token.');
     state.token = tokens.access_token; // the refresh token is deliberately dropped
     $('#signin-form').reset();
     $('#mfa-form').hidden = true;
-    loadConsole();
+    await loadConsole();
   }
 
   $('#signin-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const form = new FormData(e.target);
+    invalidate();
+    pendingChallenge = null;
+    $('#mfa-form').reset();
+    $('#mfa-form').hidden = true;
+    $('#signin-form input[name=password]').value = '';
     state.env = ENVIRONMENTS[form.get('env')];
     if (!state.env?.api) { say('#signin-status', 'The Beta sandbox address is not published yet.', true); return; }
     say('#signin-status', 'Signing in…');
+    const current = generation;
+    $('#signin-form button').disabled = true;
     try {
       const data = await api('POST', '/auth/login', { email: form.get('email'), password: form.get('password') }, { auth: false });
       if (data?.mfa) {
@@ -71,23 +87,49 @@
         say('#signin-status', 'Enter the code from your authenticator app.');
         return;
       }
-      signedIn(data.tokens);
-    } catch (err) { say('#signin-status', err.message, true); }
+      await signedIn(data.tokens);
+    } catch (err) { if (!stale(err)) say('#signin-status', readableError(err), true); }
+    finally { if (current === generation) $('#signin-form button').disabled = false; }
   });
 
   $('#mfa-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const current = generation;
+    $('#mfa-form button').disabled = true;
     try {
       const data = await api('POST', '/auth/mfa/verify', { challenge: pendingChallenge, code: new FormData(e.target).get('code') }, { auth: false });
       pendingChallenge = null;
       e.target.reset();
-      signedIn(data.tokens);
-    } catch (err) { say('#signin-status', err.message, true); }
+      await signedIn(data.tokens);
+    } catch (err) { if (!stale(err)) say('#signin-status', readableError(err), true); }
+    finally { if (current === generation) $('#mfa-form button').disabled = false; }
   });
 
   function signOut(msg = '') {
-    state.token = null; state.me = null; pendingChallenge = null;
+    invalidate();
+    Object.assign(state, { env: null, token: null, me: null, betaOps: [], enrollment: null, branches: [] });
+    pendingChallenge = null;
     hideSecret();
+    ['#signin-form', '#mfa-form', '#key-form', '#hook-form', '#out-form'].forEach((selector) => $(selector).reset());
+    $('#signin-form button').disabled = false;
+    $('#mfa-form button').disabled = false;
+    $('#mfa-form').hidden = true;
+    $('#who').textContent = '';
+    $('#console-status').textContent = '';
+    $('#out-status').textContent = 'Loading…';
+    $('#out-disconnect').hidden = true;
+    $('#deliveries-title').textContent = 'Delivery history';
+    $('#deliveries').hidden = true;
+    ['#keys-table tbody', '#hooks-table tbody', '#out-table tbody', '#deliveries tbody', '#beta-events tbody', '#enroll-branches'].forEach((selector) => $(selector).replaceChildren());
+    $('#beta-enroll-note').textContent = '';
+    $('#beta-branches').replaceChildren($('#beta-branches legend'));
+    $('#beta-ops').replaceChildren($('#beta-ops legend'), $('#beta-ops > p'));
+    $('#beta-fields').hidden = true;
+    $('#standard-scopes').hidden = false;
+    $('#beta-kind').hidden = true;
+    $('#beta-enrollment').hidden = true;
+    $('#beta-events').hidden = true;
+    $('#t-keys').click();
     $('#console').hidden = true;
     $('#signin').hidden = false;
     say('#signin-status', msg);
@@ -98,7 +140,7 @@
   async function loadConsole() {
     try {
       state.me = await api('GET', '/me');
-    } catch (err) { say('#signin-status', err.message, true); return; }
+    } catch (err) { if (!stale(err)) signOut(readableError(err)); return; }
     const role = state.me?.role;
     if (role !== 'owner' && role !== 'admin') {
       signOut('Only a workspace owner or admin can manage keys and webhooks.');
@@ -131,12 +173,12 @@
       if (state.env.beta) {
         const beta = await api('GET', '/developer/beta');
         state.betaOps = beta.operations; state.enrollment = beta.enrollment;
-        state.branches = await api('GET', '/branches').catch(() => []);
+        state.branches = await api('GET', '/branches');
         renderBetaControls();
         for (const k of beta.keys) rows.push({ ...k, type: 'Beta sandbox', access: `${k.operations.length} operation${k.operations.length === 1 ? '' : 's'} · until ${when(k.expires_at)}`, beta: true });
         loadEvents();
       }
-    } catch (err) { say('#console-status', err.message, true); }
+    } catch (err) { if (stale(err)) return; say('#console-status', readableError(err), true); }
     const body = $('#keys-table tbody');
     body.replaceChildren(...rows.map((k) => el('tr', {},
       el('td', {}, k.name), el('td', {}, k.type), el('td', {}, el('code', {}, k.key_prefix + '…')), el('td', {}, k.access),
@@ -174,12 +216,12 @@
   $('#enroll-on').addEventListener('click', async () => {
     const branch_ids = $$('#enroll-branches input:checked').map((i) => i.value);
     try { await api('PUT', '/developer/beta/enrollment', { enabled: true, branch_ids }); say('#console-status', 'Opted in. Create a Beta key below.'); loadKeys(); }
-    catch (err) { say('#console-status', err.message, true); }
+    catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
   $('#enroll-off').addEventListener('click', async () => {
     if (!confirm('Opt out of Beta? Every Beta key for this workspace stops on its next request.')) return;
     try { await api('PUT', '/developer/beta/enrollment', { enabled: false, branch_ids: [] }); say('#console-status', 'Opted out. Beta keys no longer work.'); loadKeys(); }
-    catch (err) { say('#console-status', err.message, true); }
+    catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
 
   $('#key-form').addEventListener('submit', async (e) => {
@@ -193,18 +235,18 @@
       showSecret(key.secret);
       e.target.querySelector('input[name=name]').value = '';
       loadKeys();
-    } catch (err) { say('#console-status', err.message, true); }
+    } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
 
   async function revoke(k) {
     if (!confirm(`Revoke “${k.name}”? Anything using it stops working at once.`)) return;
     try { await api('DELETE', k.beta ? `/developer/beta/keys/${k.id}` : `/api-keys/${k.id}`); say('#console-status', `Revoked ${k.name}.`); loadKeys(); }
-    catch (err) { say('#console-status', err.message, true); }
+    catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
   async function rotate(k) {
     if (!confirm(`Rotate “${k.name}”? The old key stops now and a new one is shown once.`)) return;
     try { const key = await api('POST', `/developer/beta/keys/${k.id}/rotate`, { expires_in_hours: 168 }); showSecret(key.secret); loadKeys(); }
-    catch (err) { say('#console-status', err.message, true); }
+    catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
 
   function showSecret(secret) { $('#secret-value').textContent = secret; $('#secret').hidden = false; $('#secret').scrollIntoView({ block: 'nearest' }); }
@@ -230,17 +272,17 @@
         el('td', {}, h.name), el('td', {}, el('code', {}, origin + h.url)), el('td', {}, h.received_count), el('td', {}, when(h.last_received_at)),
         el('td', {}, el('button', { type: 'button', class: 'quiet', onclick: () => loadDeliveries(h) }, 'History'), el('button', { type: 'button', class: 'danger', onclick: () => deleteHook(h) }, 'Delete')))));
       if (!hooks.length) $('#hooks-table tbody').append(el('tr', {}, el('td', { colspan: 5 }, 'No incoming webhooks yet.')));
-    } catch (err) { say('#console-status', err.message, true); }
+    } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
   $('#hook-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     try { await api('POST', '/webhooks/inbound', { name: new FormData(e.target).get('name') || 'Incoming webhook' }); e.target.reset(); loadHooks(); }
-    catch (err) { say('#console-status', err.message, true); }
+    catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
   async function deleteHook(h) {
     if (!confirm(`Delete “${h.name}”? Anything posting to it stops working at once.`)) return;
     try { await api('DELETE', `/webhooks/inbound/${h.id}`); loadHooks(); $('#deliveries').hidden = true; }
-    catch (err) { say('#console-status', err.message, true); }
+    catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
   async function loadDeliveries(h) {
     try {
@@ -249,7 +291,7 @@
       $('#deliveries tbody').replaceChildren(...list.map((d) => el('tr', {}, el('td', {}, when(d.received_at)), el('td', {}, `${d.payload_bytes} bytes`), el('td', {}, d.has_idempotency_key ? 'Yes' : 'No'), el('td', {}, d.contact_id ? 'Yes' : 'No'))));
       if (!list.length) $('#deliveries tbody').append(el('tr', {}, el('td', { colspan: 4 }, 'Nothing received yet.')));
       $('#deliveries').hidden = false;
-    } catch (err) { say('#console-status', err.message, true); }
+    } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
 
   // ---------------------------------------------------------------- outgoing
@@ -262,7 +304,7 @@
       const list = await api('GET', '/webhooks/outbound/deliveries');
       $('#out-table tbody').replaceChildren(...list.map((d) => el('tr', {}, el('td', {}, when(d.occurred_at)), el('td', {}, d.status), el('td', {}, d.automation_name || '—'), el('td', {}, d.detail || ''))));
       if (!list.length) $('#out-table tbody').append(el('tr', {}, el('td', { colspan: 4 }, 'No deliveries yet.')));
-    } catch (err) { say('#console-status', err.message, true); }
+    } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   }
   $('#out-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -270,11 +312,14 @@
     try {
       await api('POST', '/integrations/connections', { kind: 'automation_webhook', provider: f.get('provider'), from: 'LydiaCRM Developers', config: { url: f.get('url'), signing_secret: f.get('signing_secret') || '' } });
       e.target.reset(); say('#console-status', 'Endpoint connected.'); loadOutgoing();
-    } catch (err) { say('#console-status', err.message, true); }
+    } catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
   $('#out-disconnect').addEventListener('click', async () => {
     if (!confirm('Disconnect the outgoing endpoint? “Send webhook” steps will stop delivering.')) return;
     try { await api('DELETE', '/integrations/connections/automation_webhook'); loadOutgoing(); }
-    catch (err) { say('#console-status', err.message, true); }
+    catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
+  // Keep the static forms inert until every handler has been installed.
+  $('#signin-form button').disabled = false;
+  $('#mfa-form button').disabled = false;
 })();

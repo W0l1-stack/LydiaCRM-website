@@ -20,8 +20,8 @@
     <a href="api-reference.html#get-visits-due"><span>ACCESS</span><b>Check due visits</b><span>See an isolated dispatch denial and try an offline dry-run plan.</span></a>
   </div>
 </section>
-<section class="beta-section beta-evidence-summary" aria-labelledby="evidence-title"><div class="beta-section-head"><div><h2 id="evidence-title">What the isolated tests found</h2><p>These 64 results came from a disposable test workspace, not from customer traffic or this simulator.</p></div><a href="https://github.com/W0l1-stack/CRM/actions/runs/50621592493/job/156200259172">Test run on GitHub</a></div>
-  <dl class="beta-stats"><div><dt>Observed success</dt><dd>34</dd></div><div><dt>Blocked by test policy</dt><dd>28</dd></div><div><dt>Not passing</dt><dd>2</dd></div></dl>
+<section class="beta-section beta-evidence-summary" aria-labelledby="evidence-title"><div class="beta-section-head"><div><h2 id="evidence-title">What the isolated tests found</h2><p>These earlier 64 results came from a disposable test workspace, not from customer traffic or this simulator. A subsequent local HTTPS test on 22 December reached 62 passes and two expected product-rule refusals (only a team member can complete a visit or edit visit notes). Hosted n8n/Make testing is still pending.</p></div><a href="https://github.com/W0l1-stack/CRM/actions/runs/50621592493/job/156200259172">Test run on GitHub</a></div>
+  <dl class="beta-stats"><div><dt>Earlier observed success</dt><dd>34</dd></div><div><dt>Blocked by test policy</dt><dd>28</dd></div><div><dt>Not passing</dt><dd>2</dd></div></dl>
   <p>Existing workspace keys were denied for all 64 candidates in that run. The two not passing were dispatch eligibility and due visits. Success in isolation is not approval for live access.</p>
 </section>
 <section class="beta-section beta-feedback" id="feedback" aria-labelledby="feedback-title">

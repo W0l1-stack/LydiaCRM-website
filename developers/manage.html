@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Manage API Keys &amp; Webhooks · LydiaCRM Developers</title><link rel="stylesheet" href="developers.css"><link rel="stylesheet" href="manage.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://lydiacrm.duckdns.org; form-action 'none'; object-src 'none'; base-uri 'none'"><title>Manage API Keys &amp; Webhooks · LydiaCRM Developers</title><link rel="stylesheet" href="developers.css"><link rel="stylesheet" href="manage.css"></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="../index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="140"></a><a class="header-current" href="index.html">Developers</a><a class="help" href="../docs.html">Help Centre</a></header><div class="layout"><nav aria-label="Developer documentation"><a href="index.html">Overview</a><a href="quickstart.html">API quickstart</a><a href="api-reference.html">API reference</a><a href="beta.html">Beta preview</a><a href="incoming-webhooks.html">Incoming webhooks</a><a href="outgoing-webhooks.html">Outgoing webhooks</a><a href="manage.html" aria-current="page">Manage API Keys &amp; Webhooks</a></nav><main id="main">
 <p class="eyebrow">SIGNED-IN CONSOLE</p>
 <h1>Manage API Keys &amp; Webhooks</h1>
-<p class="lead">Create, rotate and revoke API keys, and set up and monitor webhooks for one LydiaCRM workspace. Sign in with that workspace's owner or admin account.</p>
+<p class="lead">Create or revoke scoped API keys and set up and monitor webhooks for one LydiaCRM workspace. Beta keys additionally support rotation. Sign in with that workspace's owner or admin account.</p><p class="notice"><strong>First visit?</strong> <a href="quickstart.html">Follow the Quick Start guide</a>. The 64 Beta operations are available in the <a href="beta.html">offline preview</a>; authenticated sandbox access is not yet configured. If sign-in cannot connect, no key or webhook has been created.</p><noscript><p class="notice">JavaScript is required to sign in securely. Do not enter credentials until it is available.</p></noscript>
 
 <section id="signin" aria-labelledby="signin-title" class="panel">
   <h2 id="signin-title">Sign in</h2>
-  <form id="signin-form" autocomplete="on">
+  <form id="signin-form" method="post" autocomplete="on">
     <fieldset class="env"><legend>Workspace</legend>
       <label><input type="radio" name="env" value="production" checked> Your LydiaCRM workspace</label>
-      <label><input type="radio" name="env" value="sandbox"> Beta sandbox (synthetic data, separate account)</label>
+      <label><input type="radio" name="env" value="sandbox" disabled> Beta sandbox (not connected yet)</label>
     </fieldset>
     <label>Email <input name="email" type="email" autocomplete="username" required></label>
     <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-    <button type="submit">Sign in</button>
+    <button type="submit" disabled>Sign in</button>
   </form>
-  <form id="mfa-form" hidden>
+  <form id="mfa-form" method="post" hidden>
     <label>Code from your authenticator app <input name="code" inputmode="numeric" autocomplete="one-time-code" required></label>
-    <button type="submit">Continue</button>
+    <button type="submit" disabled>Continue</button>
   </form>
-  <p class="note">Your sign-in stays in this browser tab only and ends when you close it or sign out. Keys are shown once and are never put in a link or this page's address.</p>
+  <p class="note">The console does not retain the session token after you close or sign out locally. The server-issued session may remain valid until it expires. Keys are shown once and are never put in a link or this page's address.</p>
   <p id="signin-status" role="status" aria-live="polite"></p>
 </section>
 
@@ -33,7 +33,7 @@
   </div>
 
   <div role="tabpanel" id="tab-keys" aria-labelledby="t-keys">
-    <form id="key-form" class="panel">
+    <form id="key-form" method="post" class="panel">
       <h2>Create an API key</h2>
       <fieldset class="kind" id="kind-field"><legend>Key type</legend>
         <label><input type="radio" name="kind" value="standard" checked> Quick Start key (live workspace, stable operations)</label>
@@ -70,14 +70,14 @@
   </div>
 
   <div role="tabpanel" id="tab-incoming" aria-labelledby="t-incoming" hidden>
-    <form id="hook-form" class="panel"><h2>Create an incoming webhook</h2><label>Name <input name="name" maxlength="80" placeholder="e.g. Website contact form"></label><button type="submit">Create webhook</button></form>
+    <form id="hook-form" method="post" class="panel"><h2>Create an incoming webhook</h2><label>Name <input name="name" maxlength="80" placeholder="e.g. Website contact form"></label><button type="submit">Create webhook</button></form>
     <div class="scroll"><table id="hooks-table"><caption>Anything that posts to an address can create or update contacts and start “Webhook received” automations.</caption><thead><tr><th>Name</th><th>Address</th><th>Received</th><th>Last received</th><th><span class="sr">Actions</span></th></tr></thead><tbody></tbody></table></div>
     <section class="panel" id="deliveries" hidden><h2 id="deliveries-title">Delivery history</h2><div class="scroll"><table><thead><tr><th>Received</th><th>Size</th><th>Retry key</th><th>Matched a contact</th></tr></thead><tbody></tbody></table></div></section>
   </div>
 
   <div role="tabpanel" id="tab-outgoing" aria-labelledby="t-outgoing" hidden>
     <section class="panel"><h2>Endpoint</h2><p id="out-status">Loading…</p>
-      <form id="out-form"><label>Tool <select name="provider"><option value="n8n_webhook">n8n</option><option value="make_webhook">Make</option><option value="custom_webhook">Other</option></select></label><label>Endpoint URL <input name="url" type="url" required placeholder="https://"></label><label>Signing secret (optional) <input name="signing_secret" type="password" autocomplete="off"></label><button type="submit">Connect endpoint</button> <button type="button" class="quiet" id="out-disconnect">Disconnect</button></form>
+      <form id="out-form" method="post"><label>Tool <select name="provider"><option value="n8n_webhook">n8n</option><option value="make_webhook">Make</option><option value="custom_webhook">Other</option></select></label><label>Endpoint URL <input name="url" type="url" required placeholder="https://"></label><label>Signing secret (optional) <input name="signing_secret" type="password" autocomplete="off"></label><button type="submit">Connect endpoint</button> <button type="button" class="quiet" id="out-disconnect">Disconnect</button></form>
       <p class="note">LydiaCRM posts to this endpoint when an automation reaches a “Send webhook” step. Add a signing secret so your endpoint can check each request came from LydiaCRM.</p>
     </section>
     <h2>Delivery history</h2>
