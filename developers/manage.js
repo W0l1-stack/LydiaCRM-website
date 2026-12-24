@@ -199,6 +199,7 @@
   // the address opens that tab after sign-in.
   const tabs = $$('[role=tab]');
   function openTab(tab, focus) {
+    if (tab.getAttribute('aria-selected') !== 'true') say('#console-status', '');
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
