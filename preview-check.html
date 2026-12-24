@@ -33,11 +33,11 @@ async function audit(){const H=844;let faults=0;const bad=(s)=>{faults++;log('FA
     log(w+' px: '+n+' calls shown, '+tr+' test panels opened, '+sim+' simulated, '+lang+' samples')}
    const v=[...new Set(W.__v)];if(v.length)log('console '+w+' '+p+': '+v.join(' | '));x.fig.remove()}
   log(w+' px: seven pages measured')}
- state.textContent=faults?'DONE with '+faults+' faults':'DONE, no faults'}
+ state.textContent=faults?'AUDIT END with '+faults+' faults':'AUDIT END, no faults'}
 async function show(){const h=+(q.get('h')||840),act=q.get('act');for(const w of q.get('w').split(',')){const x=await frame(q.get('show'),+w,h),{W,D}=x;
   if(act==='try'||act==='sim'){D.querySelector('.op:not([hidden]) [data-try]').click();if(act==='sim'){D.getElementById('t-form').requestSubmit()}const b=q.get('at');if(b){await wait(50);D.querySelector(b).scrollIntoView({block:'start',behavior:'instant'})}}
   else if(act==='menu')[...D.querySelectorAll('.top button')].find(b=>/menu/i.test(b.textContent+b.getAttribute('aria-label'))).click();
   else if(act==='search'){D.querySelector('[data-find]').click();const i=[...D.querySelectorAll('dialog')].find(d=>d.open).querySelector('input');i.value='invoice';i.dispatchEvent(new W.Event('input',{bubbles:true}))}
   else if(q.get('at'))D.querySelector(q.get('at')).scrollIntoView({block:'start',behavior:'instant'})}state.textContent=q.get('show')+' '+(act||'')}
-(q.has('show')?show():audit()).catch(e=>{state.textContent='FAILED '+e.message;log(e.stack)});
+document.title='Preview check';(q.has('show')?show():audit()).catch(e=>{state.textContent='FAILED '+e.message;log(e.stack)});
 </script></body></html>
