@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Manage preview, fake answers</title>
+<style>body{font:14px/1.4 sans-serif;margin:8px;background:#ddd}#f{display:flex;gap:14px}iframe{border:1px solid #333;background:#fff}pre{white-space:pre-wrap;background:#fff;padding:8px}</style></head><body>
+<h1 id="state" style="font-size:15px;margin:0 0 6px">Working</h1><div id="f"></div><pre id="out"></pre>
+<script>
+// Every answer below is made up. Nothing here reaches a LydiaCRM server.
+const q=new URLSearchParams(location.search),out=document.getElementById('out'),box=document.getElementById('f'),state=document.getElementById('state'),log=(s)=>{out.textContent+=s+'\n'},wait=(ms)=>new Promise(r=>setTimeout(r,ms)),T=['keys','incoming','outgoing','activity'];
+let faults=0;const bad=(s)=>{faults++;log('FAULT '+s)};
+function answers(){let mode='nomfa',keys=[{id:'k1',name:'Make: new website leads for the whole team',key_prefix:'lyd_Ab12Cd',scopes:['contacts:read','contacts:write','ai-work:read'],last_used_at:'2026-12-24T09:00:00Z'},{id:'k2',name:'n8n',key_prefix:'lyd_Zz98Yy',scopes:['contacts:read']}],hook=null;const at='2026-12-24T14:20:00Z';
+ return {set:(m)=>{mode=m},fetch:async(url,o)=>{const p=new URL(url).pathname.replace('/api/v1',''),k=o.method+' '+p;const j=(status,data,error)=>new Response(JSON.stringify({data,error}),{status});
+ if(k==='POST /auth/login')return mode==='nomfa'?j(403,null,{code:'mfa_setup_required',message:'x'}):j(200,{mfa:{step:'verify',challenge:'c'}});
+ if(k==='POST /auth/mfa/verify')return j(200,{tokens:{access_token:'fake',expires_in:1800}});
+ if(k==='POST /auth/console/logout')return new Response(null,{status:204});
+ if(k==='GET /me')return j(200,{email:'a.fairly.long.owner.address@workspace.example.test',role:'owner'});
+ if(k==='GET /api-keys')return j(200,keys);if(k==='POST /api-keys'||/rotate$/.test(k))return j(201,{id:'k3',name:'New',secret:'lyd_EXAMPLE-NOT-A-REAL-KEY'.padEnd(47,'x')});
+ if(k==='GET /webhooks/inbound')return j(200,[{id:'h1',name:'Website contact form',url:'https://lydiacrm.duckdns.org/api/v1/hooks/'+'0'.repeat(64),received_count:12,last_received_at:at}]);
+ if(/deliveries$/.test(p)&&/inbound/.test(p))return j(200,[{received_at:at,payload_bytes:214,has_idempotency_key:true,contact_id:'c1'}]);
+ if(k==='GET /integrations/connections')return j(200,hook?[hook]:[]);if(k==='POST /integrations/connections'){hook={kind:'automation_webhook',provider:'n8n_webhook',from:'LydiaCRM Developers',signed:true};return j(200,{})}
+ if(k==='GET /webhooks/outbound/deliveries')return j(200,[{occurred_at:at,status:'succeeded',automation_name:'Tell the board about new VIP customers',detail:'Step executed'},{occurred_at:at,status:'failed',automation_name:'Order sync',detail:'the receiving address had a server error (status 500); server errors are retried up to 3 times'}]);
+ if(k==='GET /developer/activity')return j(200,[['endpoint_connected','n8n.example.test (signed)'],['key_rotated','Make: new website leads for the whole team (lyd_Ab12Cd…)'],['incoming_created','Website contact form']].map(([action,subject])=>({occurred_at:at,actor:'a.fairly.long.owner.address@workspace.example.test',action,subject})));
+ return j(404,null,{message:'not found'})}}}
+function spill(W,D,tag){const vw=D.documentElement.clientWidth;if(D.documentElement.scrollWidth>vw)bad(tag+' page is '+D.documentElement.scrollWidth+' wide');for(const n of D.querySelectorAll('main *')){const r=n.getBoundingClientRect();if(r.width<2||r.height<2)continue;let p=n.parentElement,held=false;while(p&&p!==D.body){if(W.getComputedStyle(p).overflowX!=='visible'&&p.getBoundingClientRect().right<=vw+1){held=true;break}p=p.parentElement}if(!held&&r.right>vw+1){bad(tag+' '+n.tagName+(n.id?'#'+n.id:'')+' ends at '+Math.round(r.right));break}}
+ for(const n of D.querySelectorAll('main button,main input:not([type=radio]):not([type=checkbox]),main select')){const r=n.getBoundingClientRect();if(r.width&&r.height&&r.height<32)bad(tag+' small '+(n.id||n.textContent)+' '+Math.round(r.height))}}
+async function open(w){const i=document.createElement('iframe');i.style.width=w+'px';i.style.height=(q.get('h')||844)+'px';box.append(i);await new Promise(r=>{i.onload=r;i.src='developers/manage.html'});const W=i.contentWindow,D=i.contentDocument,a=answers();W.fetch=a.fetch;W.confirm=()=>true;W.__e=[];D.addEventListener('securitypolicyviolation',e=>W.__e.push(e.violatedDirective));W.addEventListener('error',e=>W.__e.push(e.message));await wait(200);return{i,W,D,a,$:(s)=>D.querySelector(s)}}
+async function signIn(x){x.$('[name=email]').value='owner@example.test';x.$('#signin-form [name=password]').value='x';x.$('#signin-form').requestSubmit();await wait(80)}
+async function run(x,w,stop){const {W,D,a,$}=x;
+ await signIn(x);if(!/needs two-step/.test($('#signin-status').textContent)||!$('#signin-status a'))bad(w+' no two-step message');spill(W,D,w+' two-step message');if(stop==='nomfa')return;
+ a.set('mfa');await signIn(x);if($('#mfa-form').hidden)bad(w+' no code box');spill(W,D,w+' code');if(stop==='code')return;
+ $('#mfa-form [name=code]').value='123456';$('#mfa-form').requestSubmit();await wait(250);if($('#console').hidden)bad(w+' console stayed shut');
+ for(const t of T){$('#t-'+t).click();await wait(40);
+  if(t==='keys'){$('#key-form [name=name]').value='New';$('#key-form').requestSubmit();await wait(100);if($('#secret').hidden)bad(w+' key not shown')}
+  if(t==='incoming'){[...D.querySelectorAll('#hooks-table button')].find(b=>b.textContent==='History').click();await wait(80);if($('#deliveries').hidden)bad(w+' history shut')}
+  if(t==='outgoing'){spill(W,D,w+' outgoing before');$('#make-secret').click();if($('[name=signing_secret]').value.length!==64)bad(w+' secret');spill(W,D,w+' secret');if(stop==='secret')return;$('[name=url]').value='https://n8n.example.test/webhook/x';$('#out-form').requestSubmit();await wait(100);if(!/are signed/.test($('#out-status').textContent))bad(w+' status '+$('#out-status').textContent)}
+  if(t==='activity'&&D.querySelectorAll('#activity-table tbody tr').length!==3)bad(w+' changes');
+  spill(W,D,w+' '+t);if(stop===t)return}
+ $('#t-keys').focus();$('#t-keys').dispatchEvent(new W.KeyboardEvent('keydown',{key:'End',bubbles:true,cancelable:true}));if(D.activeElement.id!=='t-activity'||$('#tab-activity').hidden)bad(w+' End key');
+ $('#signout').click();await wait(80);if(!$('#console').hidden||D.querySelector('#keys-table tbody').children.length||$('#signin-status').textContent!=='Signed out.')bad(w+' sign-out');spill(W,D,w+' signed out');
+ if(W.__e.length)bad(w+' '+[...new Set(W.__e)].join(', '));log(w+' px: refused without two-step, code, four tabs, key, history, secret, changes, sign-out')}
+(async()=>{const stop=q.get('stop');for(const w of (q.get('w')||'320,390,768,1440').split(',')){const x=await open(+w);await run(x,w,stop);if(stop){const at=q.get('at');if(at)x.D.querySelector(at).scrollIntoView({block:'start',behavior:'instant'})}else x.i.remove()}
+ state.textContent=(stop?'Shown: '+stop+', fake answers':'CHECK END')+(faults?' with '+faults+' faults':', no faults')})().catch(e=>{state.textContent='FAILED '+e.message;log(e.stack)});
+</script></body></html>
