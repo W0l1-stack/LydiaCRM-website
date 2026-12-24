@@ -6,24 +6,21 @@
 <section class="beta-hero" aria-labelledby="beta-title">
   <p class="beta-lid">LYDIACRM API / PUBLIC PREVIEW</p>
   <h1 id="beta-title">Explore the Beta API.</h1>
-  <p>Try all 64 candidate operations with fictional data. Walk through a request, see what an access denial means, or see what happens when a fixture is missing.</p>
+  <p>Review the 64 scoped operations tested in an isolated hosted sandbox. Walk through a request offline, inspect a permission denial, or see what happens when a fixture is missing.</p>
   <div class="beta-hero-actions"><a class="beta-cta" href="api-reference.html#beta">Try all 64 simulations</a><a class="beta-secondary" href="#feedback">Give feedback</a></div>
   <div class="beta-hero-status"><b>Offline preview</b><span>No API key needed. No requests sent.</span></div>
 </section>
 <section class="beta-access" aria-labelledby="access-title">
-  <div><h2 id="access-title">What’s available now</h2><p><b>Public:</b> the offline Beta simulator and catalog. <b>Not open:</b> live Beta API access. Workspace keys still support the four <a href="quickstart.html">Quickstart operations</a> only. This site is not a live Beta workspace.</p></div>
+  <div><h2 id="access-title">What’s available now</h2><p><b>Public:</b> the offline Beta simulator and catalog. <b>Not open:</b> customer Beta API access; the production gate remains disabled. Workspace keys still support the four <a href="quickstart.html">Quickstart operations</a> only. This site is not a live Beta workspace.</p></div>
 </section>
 <section class="beta-section" aria-labelledby="starter-title"><h2 id="starter-title">Start with a scenario</h2><p>Each operation has three scenarios. These take you directly to different parts of the catalog.</p>
   <div class="beta-starters">
     <a href="api-reference.html#get-pipelines"><span>READ</span><b>List pipelines</b><span>Walk through an observed-success example.</span></a>
     <a href="api-reference.html#post-quotes"><span>DRAFT</span><b>Create a quote draft</b><span>Inspect an example body based on fictional test data. Nothing is created or sent.</span></a>
-    <a href="api-reference.html#get-visits-due"><span>ACCESS</span><b>Check due visits</b><span>See an isolated dispatch denial and try an offline dry-run plan.</span></a>
+    <a href="api-reference.html#get-visits-due"><span>ACCESS</span><b>Check due visits</b><span>Read the scoped operation and simulate an authorization denial.</span></a>
   </div>
 </section>
-<section class="beta-section beta-evidence-summary" aria-labelledby="evidence-title"><div class="beta-section-head"><div><h2 id="evidence-title">What the isolated tests found</h2><p>These earlier 64 results came from a disposable test workspace, not from customer traffic or this simulator. A subsequent local HTTPS test on 22 December reached 62 passes and two expected product-rule refusals (only a team member can complete a visit or edit visit notes). Hosted n8n/Make testing is still pending.</p></div><a href="https://github.com/W0l1-stack/CRM/actions/runs/50621592493/job/156200259172">Test run on GitHub</a></div>
-  <dl class="beta-stats"><div><dt>Earlier observed success</dt><dd>34</dd></div><div><dt>Blocked by test policy</dt><dd>28</dd></div><div><dt>Not passing</dt><dd>2</dd></div></dl>
-  <p>Existing workspace keys were denied for all 64 candidates in that run. The two not passing were dispatch eligibility and due visits. Success in isolation is not approval for live access.</p>
-</section>
+<section class="beta-section beta-evidence-summary" aria-labelledby="evidence-title"><div class="beta-section-head"><div><h2 id="evidence-title">Hosted sandbox verification</h2><p>24 December 2026 · real API requests with isolated synthetic data. This is separate from the offline simulator.</p></div></div><dl class="beta-stats"><div><dt>Beta operations passed</dt><dd>62</dd></div><div><dt>Intended human-action refusals</dt><dd>2</dd></div><div><dt>Failed or blocked</dt><dd>0</dd></div></dl><dl class="beta-stats"><div><dt>Quick Start passed</dt><dd>4 / 4</dd></div><div><dt>Auth and lifecycle passed</dt><dd>22 / 22</dd></div><div><dt>Signed receiver</dt><dd>Passed</dd></div></dl><p>A team member must complete a visit or edit visit notes; API-key access was correctly refused for those two operations. An unauthenticated n8n request reached the protected sandbox edge and returned 401. The complete authenticated 68-operation run through external n8n or Make remains pending. No live Beta access was enabled.</p><p><a href="api-reference.html#beta">Inspect all scoped operations and their offline examples →</a></p></section>
 <section class="beta-section beta-feedback" id="feedback" aria-labelledby="feedback-title">
   <h2 id="feedback-title">Tell us what happened</h2>
   <p>Sign in to LydiaCRM and choose <strong>Feedback</strong> in the app’s top bar. On mobile, look for the speech bubble with a plus sign. Choose <strong>Bug</strong>, <strong>Idea</strong>, or <strong>Other</strong>, paste the notes below, and choose <strong>Send feedback</strong>. The preview page does not collect or submit your notes.</p>

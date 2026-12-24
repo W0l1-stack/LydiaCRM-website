@@ -114,3 +114,17 @@
 .api-reference-v2 .skip{z-index:8}
 .api-detail-eyebrow strong{padding-inline-start:0}
 .api-arrow svg{display:block;width:11px;height:11px}.api-help-link svg{vertical-align:-2px;margin-inline-start:3px}.api-side-footer svg{flex:none}
+
+/* Endpoint contract detail: wider reading pane, restrained status, typed input tables. */
+@media(min-width:1200px){.api-grid{grid-template-columns:minmax(0,.78fr) minmax(360px,1.22fr)}}
+.endpoint-contract{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--api-border)}
+.endpoint-contract h4{color:#20324f;margin:1.2rem 0 .5rem;font-size:1rem}
+.endpoint-status{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;font-size:.76rem;color:#536582}
+.endpoint-copyline{border:1px solid #dbe3ef;background:#f8fafe;border-radius:7px;padding:.6rem;overflow-wrap:anywhere}
+.endpoint-copyline code{font-size:.87rem;display:block;margin-top:.2rem;white-space:normal;overflow-wrap:anywhere}
+.endpoint-scope{background:#f6f8fc;border:1px solid #e1e8f2;border-radius:7px;padding:.65rem .8rem}.endpoint-scope dd code{overflow-wrap:anywhere}
+.endpoint-params{font-size:.84rem;border-collapse:collapse}.endpoint-params th,.endpoint-params td{padding:.42rem;vertical-align:top;overflow-wrap:anywhere}.endpoint-params th code{font-size:.83em}
+.endpoint-contract .scroll{max-width:100%;overflow-x:auto}.endpoint-contract pre{max-width:100%;overflow:auto}
+.endpoint-contract .fixture-boundary{font-size:.8rem;color:#536582}.endpoint-errors{padding-left:1.2rem;font-size:.87rem}.endpoint-errors li{margin:.35rem 0}
+.api-evidence-filter{display:grid;gap:.35rem}.api-evidence-filter #api-method{margin-bottom:.35rem}
+@media(max-width:580px){.endpoint-status{align-items:start}.endpoint-params{min-width:400px}.endpoint-copyline .api-copy{margin-right:.35rem}}

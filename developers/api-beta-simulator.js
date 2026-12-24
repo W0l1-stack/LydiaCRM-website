@@ -9,26 +9,10 @@
     submission: "44444444-4444-4444-8444-444444444444",
     run_id: "55555555-5555-4555-8555-555555555555",
   });
-  const labels = {
-    "observed-success": "Observed success",
-    "blocked-by-policy": "Policy blocked",
-    "not-yet-passing": "Not passing",
-  };
-  const explanations = {
-    "observed-success": "The disposable backend returned success with a restricted fixture key. That is not a production pass and does not enable workspace API keys.",
-    "blocked-by-policy": "The disposable backend intentionally refused the operation under its fixture access policy. This simulator cannot change that permission.",
-    "not-yet-passing": "The disposable backend denied the fixture request under its dispatch access rules. No success is shown for this operation.",
-  };
-  const item = { description: "Sandbox inspection", quantity: 1, unit_price_minor: 500000 };
-  // Only fields directly taken from the explicit write fixtures in pilot.spec.js.
-  const sampleBodies = Object.freeze({
-    "put-contacts-id": {name:"Sandbox Customer Updated",email:"sandbox-customer@example.test"},
-    "post-properties": {contact_id:ids.contact,label:"Sandbox second site",line1:"8 Beta Road",timezone:"Africa/Lagos"},
-    "post-jobs": {contact_id:ids.contact,property_id:ids.property,title:"Sandbox beta job",job_type:"one_time",currency:"NGN",line_items:[item]},
-    "post-jobs-id-visits": {starts_at:"2030-01-15T09:00:00Z",ends_at:"2030-01-15T10:00:00Z",request_id:ids.run_id,visit_instructions:"Synthetic pilot visit"},
-    "post-quotes": {contact_id:ids.contact,currency:"NGN",line_items:[item]},
-    "post-invoices": {contact_id:ids.contact,currency:"NGN",line_items:[item]},
-  });
+  const labels = {"observed-success":"Contract passed", "expected-refusal":"Expected product-rule refusal"};
+  const explanations = {"observed-success":"This operation passed the isolated hosted sandbox contract. That is not a production pass and does not enable workspace API keys.", "expected-refusal":"The sandbox correctly required an authorized team member for this human action. An API key cannot perform it."};
+  // Synthetic example values derived from the QA plan, not customer records or a complete schema.
+  const sampleBodies = Object.freeze({"put-contacts-id":{"name":"QA Ada example","email":"ada-qa-example@sandbox.lydiacrm.test","tags":["beta-proof","example-test"]},"post-properties":{"contact_id":"11111111-1111-4111-8111-111111111111","label":"QA HQ","line1":"1 Synthetic Way","city":"Austin","country":"US"},"put-properties-id":{"contact_id":"11111111-1111-4111-8111-111111111111","label":"QA HQ (updated)","line1":"1 Synthetic Way","city":"Austin","country":"US"},"post-pipelines":{"name":"QA pipeline example","stages":[{"id":"new","name":"New","order":0},{"id":"won","name":"Won","order":1,"type":"won"}]},"put-pipelines-id":{"name":"QA pipeline example v2","stages":[{"id":"new","name":"New","order":0},{"id":"quoted","name":"Quoted","order":1},{"id":"won","name":"Won","order":2,"type":"won"}]},"post-deals":{"pipeline_id":"33333333-3333-4333-8333-333333333333","contact_id":"11111111-1111-4111-8111-111111111111","name":"QA deal example","value":1200,"stage_id":"new"},"put-deals-id":{"pipeline_id":"33333333-3333-4333-8333-333333333333","contact_id":"11111111-1111-4111-8111-111111111111","name":"QA deal example","value":1500,"stage_id":"quoted"},"post-tasks":{"title":"QA task example","priority":"normal","due_at":"2030-01-17T09:00:00.000Z","related_object_type":"contact","related_object_id":"11111111-1111-4111-8111-111111111111"},"put-tasks-id":{"title":"QA task example (edited)","priority":"high"},"put-tasks-id-status":{"status":"in_progress"},"put-tasks-id-assignee":{"assignee_user_id":"88888888-8888-4888-8888-888888888888"},"post-tasks-id-dependencies":{"depends_on_task_id":"44444444-4444-4444-8444-444444444444"},"post-forms-id-submissions-submission-request":{"description":"Synthetic request from the QA intake form"},"put-service-requests-id":{"status":"quoted"},"post-tickets":{"contact_id":"11111111-1111-4111-8111-111111111111","subject":"QA ticket example","priority":"normal"},"patch-tickets-id":{"priority":"high"},"post-jobs":{"contact_id":"11111111-1111-4111-8111-111111111111","property_id":"22222222-2222-4222-8222-222222222222","title":"QA job example","currency":"USD","line_items":[{"description":"Gutter clean","quantity":1,"unit_price_minor":12000}]},"put-jobs-id":{"title":"QA job example (edited)","instructions":"Synthetic instructions"},"post-jobs-id-visits":{"starts_at":"2030-01-16T09:00:00.000Z","ends_at":"2030-01-16T10:00:00.000Z","assigned_to":"88888888-8888-4888-8888-888888888888","visit_instructions":"Synthetic visit"},"put-visits-id":{"starts_at":"2030-01-16T09:00:00.000Z","ends_at":"2030-01-16T11:00:00.000Z","assigned_to":"88888888-8888-4888-8888-888888888888","visit_instructions":"Synthetic visit (moved)"},"post-visits-id-complete":{"notes":"Synthetic completion","evidence":{}},"put-visits-id-notes":{"notes":"Synthetic completion (edited)"},"post-quotes":{"contact_id":"11111111-1111-4111-8111-111111111111","currency":"USD","line_items":[{"description":"Roof inspection","quantity":1,"unit_price_minor":9000}]},"put-quotes-id":{"contact_id":"11111111-1111-4111-8111-111111111111","currency":"USD","line_items":[{"description":"Roof inspection","quantity":2,"unit_price_minor":9000}]},"post-invoices":{"contact_id":"11111111-1111-4111-8111-111111111111","currency":"USD","line_items":[{"description":"Sandbox service","quantity":1,"unit_price_minor":5000}]},"put-invoices-id":{"contact_id":"11111111-1111-4111-8111-111111111111","currency":"USD","line_items":[{"description":"Sandbox service","quantity":3,"unit_price_minor":5000}]},"post-jobs-ready-to-invoice-generate":{"selections":[{"job_id":"55555555-5555-4555-8555-555555555555","item_id":"66666666-6666-4666-8666-666666666666","visit_id":"77777777-7777-4777-8777-777777777777"}]}});
   const titleByCase = {walkthrough:"Walk through the operation", denied:"Workspace access denied", fixture:"Missing example input"};
   function requestFor(row, scenario) {
     const [id, method, template] = row;
@@ -48,23 +32,23 @@
     const request = requestFor(row,scenario);
     if (scenario === "denied") return {
       request, heading:"Simulated denial · HTTP 403",
-      summary:"An existing workspace API key was denied in the isolated run. This example doesn’t contain or check any key.",
+      summary:"An ordinary Quick Start key is denied on a Beta route. This example doesn’t contain or check any key.",
       response:{data:null,error:{code:"PREVIEW_PERMISSION_DENIED",message:"Beta access is not available with a workspace key."},meta:null},
     };
     if (scenario === "fixture") return {
       request, heading:"Example input missing · no HTTP request",
-      summary: template.includes("{") ? "Resolve each placeholder from authorized test data before attempting an integration." : method === "GET" ? "The teaching fixture intentionally has no available records. This does not describe the live API’s empty result." : "The simulator stopped before building a body. Required fields and validation rules are not published here.",
+      summary: template.includes("{") ? "Resolve each placeholder from authorized test data before attempting an integration." : method === "GET" ? "The teaching fixture intentionally has no available records. This does not describe the live API’s empty result." : "The simulator stopped before building a body. Review the tested example fields first; the simulator does not validate a complete schema.",
       response:{data:null,error:{code:"PREVIEW_FIXTURE_MISSING",message:"The offline example has no usable fixture for this scenario."},meta:null},
     };
     if (outcome !== "observed-success") return {
-      request, heading:"Dry-run plan · no success claimed",
-      summary:description + ". The isolated run did not establish successful execution. The plan shows the method and path without simulating a success.",
-      response:null,
+      request, heading:"Expected human-action refusal · HTTP 403",
+      summary:description + ". An authorized team member must perform this action in the workspace; a scoped API key is not enough.",
+      response:{data:null,error:{code:"PREVIEW_HUMAN_ACTION_REQUIRED",message:"This action must be performed by an authorized team member."},meta:null},
     };
     return {
-      request, heading:"Simulated success · HTTP " + status,
+      request, heading:status === 404 ? "Expected absence · HTTP 404" : "Illustrative contract result · HTTP " + status,
       summary:description + ". The illustrated status matches the isolated fixture test; this page does not run that test.",
-      response:{data:null,error:null,meta:null},
+      response:status === 404 ? {data:null,error:{code:"PREVIEW_NOT_FOUND",message:"No acceptance evidence exists for the fixture."},meta:null} : {data:null,error:null,meta:null},
     };
   }
   function element(tag, attrs = {}, text = "") {
@@ -80,7 +64,7 @@
   const evidence = element("div",{"class":"beta-evidence"});
   const evidenceLabel = element("strong");
   const evidenceNote = element("p");
-  const evidenceLink = element("a",{href:"https://github.com/W0l1-stack/CRM/actions/runs/50621592493/job/156200259172"},"Isolated test run on GitHub");
+  const evidenceLink = element("a",{href:"beta.html#evidence-title"},"Hosted sandbox verification summary");
   evidence.append(evidenceLabel,evidenceNote,evidenceLink);
   const controls = element("div",{"class":"beta-controls"});
   const field = element("div",{"class":"beta-field"});
@@ -129,7 +113,7 @@
     select.value = "walkthrough";
     output.hidden = true;
     evidence.dataset.outcome = row[4];
-    evidenceLabel.textContent = "Observed in isolation: " + labels[row[4]] + " · HTTP " + row[5];
+    evidenceLabel.textContent = "Hosted sandbox: " + labels[row[4]] + " · example HTTP " + row[5];
     evidenceNote.textContent = explanations[row[4]];
     article.append(panel);
   }

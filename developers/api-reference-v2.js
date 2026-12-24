@@ -8,6 +8,7 @@
   const count = document.getElementById("api-find-count");
   const empty = document.getElementById("api-empty");
   const evidence = document.getElementById("api-evidence");
+  const method = document.getElementById("api-method");
   if (!directory || !pane || !search || !count || !empty) return;
   const compact = matchMedia("(max-width: 580px)");
   const buttons = [...directory.querySelectorAll("[data-filter]")];
@@ -57,8 +58,8 @@
       const family = group.querySelector("h3").textContent;
       let visible = 0;
       for (const row of group.querySelectorAll("[data-id]")) {
-        const haystack = normalize(family + " " + row.textContent + " " + row.dataset.id + " " + (row.dataset.statusSearch ?? ""));
-        const match = (stage === "all" || row.dataset.stage === stage) && (!evidence || evidence.value === "all" || row.dataset.evidence === evidence.value) && terms.every(term => haystack.includes(term));
+        const haystack = normalize(family + " " + row.textContent + " " + row.dataset.id + " " + (row.dataset.statusSearch ?? "") + " " + (row.dataset.scope ?? ""));
+        const match = (stage === "all" || row.dataset.stage === stage) && (!evidence || evidence.value === "all" || row.dataset.evidence === evidence.value) && (!method || method.value === "all" || row.dataset.method === method.value) && terms.every(term => haystack.includes(term));
         row.hidden = !match;
         if (match) {
           visible++;
@@ -86,7 +87,7 @@
   }
   function browse(resetSearch = false) {
     manualSelection = false;
-    if (resetSearch) { stage = "all"; search.value = ""; if (evidence) evidence.value = "all"; }
+    if (resetSearch) { stage = "all"; search.value = ""; if (evidence) evidence.value = "all"; if (method) method.value = "all"; }
     updateList();
   }
   function navigateHash() {
@@ -100,7 +101,7 @@
     const id = Object.prototype.hasOwnProperty.call(legacyAnchors, raw) ? legacyAnchors[raw] : raw;
     if (!details.has(id)) { browse(); return; }
     manualSelection = true;
-    stage = "all"; search.value = ""; if (evidence) evidence.value = "all"; updateList(false);
+    stage = "all"; search.value = ""; if (evidence) evidence.value = "all"; if (method) method.value = "all"; updateList(false);
     showDetail(id);
     if (compact.matches) pane.scrollIntoView({block:"start"});
   }
@@ -111,6 +112,7 @@
   });
   search.addEventListener("input", () => { manualSelection = false; updateList(); });
   evidence?.addEventListener("change", () => { manualSelection = false; updateList(); });
+  method?.addEventListener("change", () => { manualSelection = false; updateList(); });
   document.getElementById("api-reset").addEventListener("click", () => { browse(true); search.focus(); });
   directory.addEventListener("click", ev => {
     const link = ev.target.closest("[data-operation]");
@@ -150,6 +152,13 @@
       catch { status.textContent = "Select and copy the example"; }
     });
     pre.before(copy,status);
+  }
+  for (const code of pane.querySelectorAll("[data-copyable]")) {
+    const button = document.createElement("button"), status = document.createElement("span");
+    button.type = "button"; button.className = "api-copy"; button.textContent = "Copy " + code.dataset.copyable;
+    status.className = "api-copy-status"; status.setAttribute("aria-live","polite");
+    button.addEventListener("click",async()=>{ try { await navigator.clipboard.writeText(code.textContent); status.textContent = "Copied"; } catch { status.textContent = "Select and copy the text"; } });
+    (code.closest("pre") || code).before(button,status);
   }
   showDetail(selected);
   navigateHash();
