@@ -128,3 +128,5 @@
 .endpoint-contract .fixture-boundary{font-size:.8rem;color:#536582}.endpoint-errors{padding-left:1.2rem;font-size:.87rem}.endpoint-errors li{margin:.35rem 0}
 .api-evidence-filter{display:grid;gap:.35rem}.api-evidence-filter #api-method{margin-bottom:.35rem}
 @media(max-width:580px){.endpoint-status{align-items:start}.endpoint-params{min-width:400px}.endpoint-copyline .api-copy{margin-right:.35rem}}
+
+.api-language-panel{border:1px solid #dbe3ef;background:#f7faff;border-radius:8px;padding:.65rem;margin:1rem 0}.api-language-panel h4{margin:.2rem 0 .4rem}.api-language-panel p{color:#536582;font-size:.8rem}.api-language-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin-bottom:.5rem}.api-language-controls label{font-weight:700;font-size:.8rem}.api-language-controls select{max-width:100%;font:inherit;font-size:.85rem;padding:.35rem;border:1px solid #8194b0;border-radius:5px;background:white}.api-language-controls .api-copy{margin:0}.api-language-panel pre{border-radius:6px!important;max-width:100%;overflow:auto}.api-language-panel code{font-size:.9em}
