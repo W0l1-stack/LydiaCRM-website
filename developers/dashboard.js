@@ -150,11 +150,10 @@
     ["Work", ["Jobs and visits", "Tasks", "Work and AI Work"]],
     ["Automations", ["Automation visibility"]],
   ];
-  const familyOf = (op) => titles.get(op.id)?.family || op.family;
   // [group, [[part, calls], …]], with anything that has no group yet at the end.
   function grouped(everything) {
     const by = new Map();
-    for (const op of beta.operations) { if (!everything && refuses(op.id)) continue; const f = familyOf(op); if (!by.has(f)) by.set(f, []); by.get(f).push(op); }
+    for (const op of beta.operations) { if (!everything && refuses(op.id)) continue; const f = op.family; if (!by.has(f)) by.set(f, []); by.get(f).push(op); }
     const known = GROUPS.flatMap(([, parts]) => parts), rest = [...by.keys()].filter((f) => !known.includes(f));
     return [...GROUPS, ["More", rest]].map(([name, parts]) => [name, parts.filter((f) => by.has(f)).map((f) => [f, by.get(f)])]).filter(([, parts]) => parts.length);
   }
@@ -373,7 +372,8 @@
   // Signed out in another tab, or as someone else there.
   let who = "";
   document.addEventListener("lydia-account", ({ detail: s }) => {
-    if (!s.signed_in) { leave(); return; }
+    // Whoever signed out here is taken to the home page once the server knows.
+    if (!s.signed_in) { turn++; view.replaceChildren(); view.removeAttribute("aria-busy"); if (!s.mine) leave(); return; }
     const now = s.user.email + s.workspace.name + s.user.role + s.two_step, changed = who && who !== now; who = now;
     if (changed && !hold) route();
   });

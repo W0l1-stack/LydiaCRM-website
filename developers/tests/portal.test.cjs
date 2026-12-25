@@ -1,4 +1,4 @@
-// The seven pages, 68 calls, samples, copy, Try it and keyboard use, in jsdom.
+// The pages, 68 calls, samples, copy, Try it and keyboard use, in jsdom.
 // jsdom runs the scripts but draws nothing, so this says nothing about layout.
 //
 //   npm install jsdom   (anywhere; or set JSDOM to its folder)
@@ -12,7 +12,7 @@
 const fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict");
 const { JSDOM, VirtualConsole } = require(process.env.JSDOM || "jsdom");
 const root = path.resolve(__dirname, ".."), { ops } = require("../tools/contracts.cjs"), Samples = require("../api-samples.js"), Tester = require("../api-tester.js");
-const PAGES = ["index.html", "quickstart.html", "api-reference.html", "beta.html", "incoming-webhooks.html", "outgoing-webhooks.html", "manage.html"];
+const PAGES = ["index.html", "quickstart.html", "api-reference.html", "beta.html", "incoming-webhooks.html", "outgoing-webhooks.html"], ACCOUNT = ["signin.html", "signup.html", "dashboard.html", "manage.html"], ALL = [...PAGES, ...ACCOUNT];
 const text = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const problems = [];
 function open(file, hash = "", { fetcher } = {}) {
@@ -24,7 +24,7 @@ function open(file, hash = "", { fetcher } = {}) {
       w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {};
       if (!w.HTMLDialogElement.prototype.showModal) { w.HTMLDialogElement.prototype.showModal = function () { this.setAttribute("open", ""); }; w.HTMLDialogElement.prototype.close = function () { this.removeAttribute("open"); this.dispatchEvent(new w.Event("close")); }; }
       Object.defineProperty(w.navigator, "clipboard", { value: { writeText: async (t) => { copied.push(t); } } });
-      w.fetch = fetcher || (() => { throw new Error("no request may leave this page"); }); w.AbortController = AbortController;
+      w.fetch = fetcher || ((url) => { if (!/\/auth\/console\/session$/.test(url)) problems.push(file + ": unexpected request " + url); return Promise.reject(new TypeError("Failed to fetch")); }); w.AbortController = AbortController;
     },
   });
   for (const m of text(file).matchAll(/<script src="([^"]+)">/g)) dom.window.eval(text(m[1]));
@@ -36,13 +36,14 @@ function open(file, hash = "", { fetcher } = {}) {
 const results = [], test = async (name, fn) => { await fn(); results.push(name); console.log("PASS " + name); };
 
 (async () => {
-  await test("seven pages: every link, anchor, script and image exists", () => {
-    const ids = new Map(PAGES.map((p) => [p, new Set([...text(p).matchAll(/ id="([^"]+)"/g)].map((m) => m[1]))])); let n = 0;
-    const special = { "api-reference.html": ["beta", "quickstart"] };
-    for (const p of PAGES) {
+  await test("all pages: every link, anchor, script and image exists", () => {
+    const ids = new Map(ALL.map((p) => [p, new Set([...text(p).matchAll(/ id="([^"]+)"/g)].map((m) => m[1]))])); let n = 0;
+    const special = { "api-reference.html": ["beta", "quickstart"], "dashboard.html": ["overview", "keys", "new-key", "new-key-beta", "incoming", "outgoing", "beta", "activity", "account", "security"] };
+    for (const p of ALL) {
       for (const [, href] of [...text(p).matchAll(/(?:href|src)="([^"]+)"/g)].concat(p === "index.html" ? [...text("portal-index.js").matchAll(/"((?:[\w-]+)\.html(?:#[\w-]+)?)"/g)] : [])) {
-        n++; if (/^https:/.test(href)) { assert.fail(p + ": unexpected outside link " + href); }
-        const [f, hash] = href.split("#"), target = f || p;
+        n++; if (/^https:/.test(href)) { assert.match(href, /^https:\/\/lydiacrm\.duckdns\.org(\/(forgot-password|settings\?section=account|billing))?$/, p + ": unexpected outside link " + href); continue; }
+        const [f, query] = (/\?next=/.test(href) ? href : href + "?").split("?"); if (query) { const back = decodeURIComponent(query.slice(5)).split(/[?#]/); assert.ok(fs.existsSync(path.join(root, back[0])), `${p}: ${href}`); if (back[0] === "dashboard.html" && back[1]) assert.ok(special[back[0]].includes(back[1]), href); }
+        const [file, hash] = f.split("#"), target = file || p;
         assert.ok(fs.existsSync(path.join(root, target)), `${p}: ${href} is missing`);
         if (hash && ids.has(target)) assert.ok(ids.get(target).has(hash) || special[target]?.includes(hash), `${p}: #${hash} is missing in ${target}`);
       }
@@ -50,12 +51,14 @@ const results = [], test = async (name, fn) => { await fn(); results.push(name);
     }
     assert.ok(n > 300);
   });
-  await test("seven pages: the same seven links, breadcrumbs, one title, labels and no inline code", () => {
-    for (const p of PAGES) {
+  await test("all pages: the same six guides, one title, labels, an account area and no inline code", () => {
+    for (const p of ALL) {
       const { $, $$ } = open(p);
-      assert.deepEqual($$('nav[aria-label="Developer documentation"] a').map((a) => a.getAttribute("href")), PAGES);
-      assert.equal($('nav[aria-label="Developer documentation"] [aria-current=page]').getAttribute("href"), p);
-      if (p !== "index.html") assert.ok($(".crumbs a[href='index.html']"), p + ": breadcrumb");
+      assert.ok($("#session"), p + ": account area"); const guides = PAGES.includes(p);
+      if (guides || p === "dashboard.html") assert.deepEqual($$('nav[aria-label="Developer documentation"] a').map((a) => a.getAttribute("href")), PAGES);
+      if (guides) assert.equal($('nav[aria-label="Developer documentation"] [aria-current=page]').getAttribute("href"), p); else assert.equal($("meta[name=robots]").content, "noindex");
+      for (const f of $$("form[method=post]")) assert.ok(f.querySelector("[type=submit]"), p + ": form without a button");
+      if (guides && p !== "index.html") assert.ok($(".crumbs a[href='index.html']"), p + ": breadcrumb");
       assert.equal($$("h1").length, 1, p + ": h1");
       for (const i of $$("input,select,textarea")) assert.ok(i.labels?.length || i.getAttribute("aria-label"), `${p}: ${i.outerHTML.slice(0, 80)} has no label`);
       for (const b of $$("button")) assert.ok(b.textContent.trim() || b.getAttribute("aria-label"), p + ": button without a name");
@@ -73,7 +76,7 @@ const results = [], test = async (name, fn) => { await fn(); results.push(name);
     set("#finder-input", "create contact"); assert.equal($("#finder li a").getAttribute("href"), "api-reference.html#post-contacts");
     set("#finder-input", "signature"); assert.ok($$("#finder li a").some((a) => a.getAttribute("href") === "outgoing-webhooks.html#signature"));
     set("#finder-input", "zzzz"); assert.match($("#finder [role=status]").textContent, /Nothing matches/);
-    const menu = $(".menu"); assert.equal(menu.hidden, false); menu.click(); assert.equal(menu.getAttribute("aria-expanded"), "true"); assert.equal(w.document.activeElement.getAttribute("href"), "index.html");
+    const menu = $(".menu"); assert.equal(menu.hidden, false); menu.click(); assert.equal(menu.getAttribute("aria-expanded"), "true"); assert.equal(w.document.activeElement.getAttribute("href"), "dashboard.html");
     w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); assert.equal(menu.getAttribute("aria-expanded"), "false"); assert.equal(w.document.activeElement, menu);
   });
   await test("API reference: 68 cards, search, both filters, links and old addresses", async () => {
@@ -94,7 +97,7 @@ const results = [], test = async (name, fn) => { await fn(); results.push(name);
       assert.match(t, /401 unauthorized/); assert.match(t, /How to fix it/); assert.match(o.purpose, /^To /); assert.ok(o.how.length > 40, o.id);
     }
     assert.equal(new Set(ops.map((o) => o.purpose)).size, 68); assert.equal(new Set(ops.map((o) => o.how)).size, 68);
-    for (const p of ["quickstart", "api-reference", "beta", "incoming-webhooks", "outgoing-webhooks", "manage"]) assert.match(open(p + ".html").$("main .about").textContent, /^Purpose/, p);
+    for (const p of ["quickstart", "api-reference", "beta", "incoming-webhooks", "outgoing-webhooks"]) assert.match(open(p + ".html").$("main .about").textContent, /^Purpose/, p);
     assert.equal(ops.filter((o) => o.refusal).length, 2);
     for (const o of ops.filter((x) => x.refusal)) assert.match($("#" + o.id).textContent, /always gets 403 here, on purpose/);
   });

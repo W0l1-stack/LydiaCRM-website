@@ -39,11 +39,11 @@
   // ------------------------------------------------------------- the server
   class Ended extends Error { constructor() { super("Your sign-in ended. Sign in again to carry on."); this.code = "signed_out"; } }
   let state = null, token = "", tokenEnds = 0, asking = null, turn = 0;
-  async function send(method, path, body, { cookie = false, bearer = "" } = {}) {
+  async function send(method, path, body, { cookie = false, bearer = "", keepalive = false } = {}) {
     const headers = { "Content-Type": "application/json" };
     if (bearer) headers.Authorization = "Bearer " + bearer;
     let res;
-    try { res = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), credentials: cookie ? "include" : "omit", cache: "no-store", referrerPolicy: "no-referrer" }); }
+    try { res = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), credentials: cookie ? "include" : "omit", keepalive, cache: "no-store", referrerPolicy: "no-referrer" }); }
     catch { throw Object.assign(new Error("LydiaCRM can't be reached right now. Check your connection and try again. Nothing was changed."), { code: "offline" }); }
     const json = res.status === 204 ? null : await res.json().catch(() => null);
     if (!res.ok) throw Object.assign(new Error(says(json?.error, res.status)), { code: json?.error?.code, status: res.status });
@@ -63,10 +63,10 @@
   // -------------------------------------------------------------- the state
   const read = () => { try { return JSON.parse(localStorage.getItem(NOTE)); } catch { return null; } };
   const note = (s) => { try { if (s) localStorage.setItem(NOTE, JSON.stringify({ name: s.user.name, email: s.user.email, workspace: s.workspace.name, at: Date.now() })); else localStorage.removeItem(NOTE); } catch { /* storage is off: the header fills in a moment later */ } };
-  function take(next) {
+  function take(next, mine = false) {
     turn++;
     if (next?.signed_in) { state = next; token = next.tokens.access_token; tokenEnds = Date.now() + (next.tokens.expires_in - 60) * 1000; note(state); }
-    else { state = { signed_in: false }; token = ""; note(null); }
+    else { state = { signed_in: false, mine }; token = ""; note(null); }
     draw();
     document.dispatchEvent(new CustomEvent("lydia-account", { detail: state }));
     return state;
@@ -92,10 +92,11 @@
   }
   async function signOut({ everywhere = false } = {}) {
     const bearer = token;
-    // The page clears at once; the server is told straight after.
-    if (!everywhere) take(null);
-    await send("POST", "/auth/console/logout" + (everywhere ? "?everywhere=1" : ""), undefined, { cookie: true, bearer });
-    if (everywhere) take(null);
+    // The page clears at once and the server is told straight after. Nothing
+    // may leave the page in between, or the browser could drop that call.
+    if (!everywhere) take(null, true);
+    await send("POST", "/auth/console/logout" + (everywhere ? "?everywhere=1" : ""), undefined, { cookie: true, bearer, keepalive: true });
+    if (everywhere) take(null, true);
   }
 
   // ------------------------------------------------------------- the header
