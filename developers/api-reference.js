@@ -8,7 +8,7 @@
   const search = $("#api-find"), stage = $("#api-stage"), method = $("#api-method"), count = $("#api-count"), empty = $("#api-empty");
   const rows = $$("[data-op]", dir), groups = $$("[data-group]", dir), articles = new Map($$(".op", detail).map((a) => [a.id, a]));
   const legacy = { "list-contacts": "get-contacts", "read-contact": "get-contacts-id", "create-contact": "post-contacts", "read-ai-work": "get-ai-work" };
-  const title = document.title;
+  const title = document.title; let opened = false;
 
   // The drop-downs show what the filters hold, also when a link or Clear set them.
   const sync = () => [stage, method].forEach((s) => s.dispatchEvent(new Event("lydia-sync")));
@@ -23,6 +23,8 @@
       }
       g.hidden = !n; total += n; $("h2 span", g).textContent = n + (n === 1 ? " operation" : " operations");
     }
+    // Closed until asked: a search or a filter opens what it found.
+    const narrowed = terms.length || stage.value !== "all" || method.value !== "all"; if (narrowed || opened) groups.forEach((g) => { g.open = Boolean(narrowed) && !g.hidden; }); opened = Boolean(narrowed);
     count.textContent = total + (total === 1 ? " operation" : " operations"); empty.hidden = total > 0;
   }
   function tree(id) {
@@ -40,7 +42,7 @@
     if (articles.has(id)) return show(id, focus);
     show(null, focus);
     if (raw === "beta" || raw === "quickstart") { stage.value = raw; filter(); }
-    else if (raw.startsWith("module-")) { stage.value = "all"; search.value = ""; filter(); document.getElementById(raw)?.scrollIntoView(); }
+    else if (raw.startsWith("module-")) { stage.value = "all"; search.value = ""; filter(); const g = document.getElementById(raw); if (g) { g.open = true; g.scrollIntoView(); } }
   }
   [search, stage, method].forEach((el) => el.addEventListener("input", filter));
   $("#api-reset").addEventListener("click", () => { search.value = ""; stage.value = method.value = "all"; filter(); search.focus(); });

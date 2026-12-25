@@ -153,7 +153,7 @@ ${aboutBox([["Purpose", 'To look up exactly what each call needs and what it giv
 <div class="tools" hidden><label for="api-find">Search<input id="api-find" type="search" autocomplete="off" placeholder="Contact, quote, /jobs…"></label><label for="api-stage">Status<select id="api-stage" data-pick="Status"><option value="all">All</option><option value="quickstart">Quick Start</option><option value="beta">Beta</option></select></label><label for="api-method">Method<select id="api-method" data-pick="Method"><option value="all">All</option>${["GET", "POST", "PUT", "PATCH"].map((m) => `<option>${m}</option>`).join("")}</select></label></div>
 <p id="api-count" role="status" class="muted"></p>
 <p id="api-empty" hidden>No call matches. <button type="button" class="btn quiet small" id="api-reset">Clear the filters</button></p>
-${families.map((f, i) => `<section data-group id="module-${i + 1}"><h2>${esc(f)}<span>${count(f)} operations</span></h2><p class="about-group"><b>${esc(about[f].purpose)}</b> ${esc(about[f].how)}</p><ul>${ops.filter((o) => o.family === f).map((o) => `<li data-op data-stage="${o.stage}" data-method="${o.method}" data-words="${esc(words(o))}"><a href="#${o.id}">${verb(o.method)}<b>${esc(o.title)}</b>${stagePill(o)}<code>${esc(o.path)}</code><small>${esc(o.purpose)}</small></a></li>`).join("")}</ul></section>`).join("\n")}</section>
+${families.map((f, i) => `<details data-group id="module-${i + 1}"><summary><h2>${esc(f)}<span>${count(f)} operations</span></h2></summary><p class="about-group"><b>${esc(about[f].purpose)}</b> ${esc(about[f].how)}</p><ul>${ops.filter((o) => o.family === f).map((o) => `<li data-op data-stage="${o.stage}" data-method="${o.method}" data-words="${esc(words(o))}"><a href="#${o.id}">${verb(o.method)}<b>${esc(o.title)}</b>${stagePill(o)}<code>${esc(o.path)}</code><small>${esc(o.purpose)}</small></a></li>`).join("")}</ul></details>`).join("\n")}</section>
 <section id="details" aria-label="API call">${ops.map(article).join("\n")}</section>
 ${tester}`,
   };
@@ -167,7 +167,7 @@ ${note("<p><b>Beta calls work on your real data.</b> A record that a call create
 <div class="actions"><a class="btn" href="dashboard.html#beta" data-account>Turn on Beta</a><a class="btn quiet" href="api-reference.html#beta">Browse the ${beta.length} Beta calls</a></div>
 <h2 id="start">Turn Beta on</h2>
 <ol><li>Sign in as the owner or an admin, and open <a href="dashboard.html#beta" data-account>Beta</a> in your dashboard.</li><li>Choose <b>Turn on Beta</b>. If you have branches, you can pick the ones that Beta keys may reach.</li><li>Make a Beta key. For each part of LydiaCRM, choose <b>Read</b> or <b>Read and change</b>, or open it and tick single calls.</li><li>Copy the key into your tool's password store. It shows once.</li><li>Send <a href="api-reference.html#get-pipelines">List pipelines</a> first. It only reads.</li></ol>
-<p>To stop, choose <b>Turn off Beta</b> in the same place. Every Beta key of the workspace stops on its next call, and Quick Start keys keep working.</p>
+<p>To stop, open the three dots in the same place and choose <b>Turn off Beta</b>. Every Beta key of the workspace stops on its next call, and Quick Start keys keep working.</p>
 <h2 id="try">Three calls to start with</h2><ul class="cards three">
 ${card("api-reference.html#get-pipelines", "List pipelines", "See your sales stages and their IDs, which the deal calls need.")}
 ${card("api-reference.html#post-quotes", "Create a quote", "Draft a priced quote from another system. It is not sent to the customer.")}
