@@ -403,3 +403,5 @@ dialog.ask{width:min(100vw - 1.6rem,28rem);background:#fff;padding:1.3rem;margin
 @media(prefers-reduced-motion:no-preference){.bone{background:linear-gradient(90deg,#e3e9f4 25%,#f0f4fb 45%,#e3e9f4 65%) 0 0/300% 100%;animation:shine 1.5s linear infinite}@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}html{scroll-behavior:smooth}.btn,.card,.side nav a,.groups a,.trio a::before{transition:background-color .15s,border-color .15s,box-shadow .15s,color .15s,transform .15s}a.card:hover{transform:translateY(-2px)}summary::before{transition:transform .18s}details[open]>summary~*{animation:in .22s ease-out}.side.open{animation:slide .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}@keyframes slide{from{transform:translateX(-1.5rem);opacity:.4}}}
 @media print{.top,.side,.strip,.codebar button,.codebar select,.tools,.pick-list{display:none}.shell{display:block}}
 .codebox pre{scrollbar-width:thin;scrollbar-color:#6f8cc0 transparent}
+
+.preview-bar{margin:0;padding:.4rem 1rem;background:#fff3dc;color:#6b4200;font-size:.85rem;font-weight:600;text-align:center}

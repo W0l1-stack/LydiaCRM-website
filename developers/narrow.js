@@ -1,0 +1,1 @@
+addEventListener("DOMContentLoaded",()=>{for(const x of location.hash.slice(1).split("|")){const i=x.indexOf(":"),f=document.createElement("iframe"),[w,h]=x.slice(0,i).split("x");f.style.width=w+"px";if(h)f.style.height=h+"px";f.src=x.slice(i+1);document.body.append(f)}})
