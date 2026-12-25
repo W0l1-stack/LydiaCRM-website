@@ -359,3 +359,4 @@ dialog.ask{width:min(100vw - 1.6rem,28rem);background:#fff;padding:1.3rem;margin
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{.top,.side,.strip,.codebar button,.codebar select,.tools,.pick-list{display:none}.shell{display:block}}
+.codebox pre{scrollbar-width:thin;scrollbar-color:#6f8cc0 transparent}
