@@ -22,6 +22,10 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.classList.contains("open")) close(); });
   }
 
+  // The lists on the home page start closed, also when a browser brings the
+  // page back the way it was left.
+  addEventListener("pageshow", (e) => { if (e.persisted) $$(".folds>details[open]").forEach((d) => { d.open = false; }); });
+
   // ------------------------------------------------------------ next page
   const ahead = new Set([location.pathname]);
   const soon = (e) => {
