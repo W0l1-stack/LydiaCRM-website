@@ -205,7 +205,7 @@ textarea{min-height:15rem;font:.85rem/1.5 var(--mono);width:100%;resize:vertical
 .dir details[data-group]{margin:.7rem 0;background:#fff;border:1px solid var(--line);border-radius:var(--round);box-shadow:var(--shadow);overflow:hidden}
 .dir details>summary{padding:1rem 1.15rem;gap:1rem;color:#7c8ba8}.dir summary::before{order:9}.dir summary:hover h2{color:var(--blue)}.dir summary:focus-visible{outline-offset:-3px}.dir details[open]>summary{background:#fafcff}
 .dir summary h2{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:0;font-size:1.05rem;letter-spacing:-.012em}.dir h2 span{color:var(--muted);font-weight:500;font-size:.86rem;letter-spacing:0;white-space:nowrap}
-.dir .about-group{margin:0;padding:.9rem 1.15rem;border-top:1px solid var(--line);font-size:.95rem}
+.dir .about-group{margin:0;max-width:none;padding:.9rem 1.15rem;border-top:1px solid var(--line);font-size:.95rem}
 .dir [data-group] ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .dir [data-op]{margin:0;border-bottom:1px solid var(--line)}.dir [data-op]:last-child{border-bottom:0}
 .dir [data-op] a{display:grid;grid-template-columns:3.3rem minmax(0,1fr) auto;align-items:center;gap:.15rem .8rem;padding:.8rem 1.15rem;text-decoration:none;color:inherit}
