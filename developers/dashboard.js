@@ -71,8 +71,20 @@
   }
   const SCOPES = { "contacts:read": "Read contacts", "contacts:write": "Create contacts", "ai-work:read": "Read open AI Work" };
   const reach = (k) => (k.beta ? plural(k.operations.length, "Beta call") : (k.scopes || []).map((s) => SCOPES[s] || s).join(", "));
+  // What a Beta key may do, one line for each part of LydiaCRM.
+  const parts = (k) => [...(beta?.operations || []).reduce((m, op) => { if (k.operations.includes(op.id)) m.set(op.family, [...(m.get(op.family) || []), op]); return m; }, new Map())].map(([family, ops]) => [family, ops.every(reads) ? "Read" : ops.some(reads) ? "Read and change" : "Change"]);
+  // A picture that the page already has, beside the dashboard's own links.
+  const picture = (view, kind = "") => { const p = el("span", { class: "pic " + kind }), i = $(`.side [data-view=${view}] svg`); if (i) p.append(i.cloneNode(true)); return p; };
+  function keyCard(k, act = true) {
+    const areas = k.beta ? parts(k) : [], fact = (name, value, kind) => el("div", { class: kind || null }, el("dt", {}, name), el("dd", {}, value));
+    return el("li", { class: "key" + (k.on ? "" : " ended") }, el("div", { class: "key-top" }, picture(k.beta ? "beta" : "keys", k.beta ? "beta" : ""), el("div", {}, el("b", {}, k.name), el("code", {}, k.key_prefix + "…")), standing(k)),
+      el("dl", {}, fact(k.on ? "Can do" : "Could do", k.beta ? `${reach(k)}${areas.length ? ` in ${plural(areas.length, "area")}` : ""}` : reach(k) || "Nothing", "all"), fact("Last used", ago(k.last_used_at)), k.beta ? fact(k.on ? "Works until" : "Ended", day(k.revoked_at || k.expires_at)) : fact("Type", "Quick Start")),
+      areas.length ? el("details", {}, el("summary", {}, "What it can reach"), el("ul", {}, areas.map(([family, level]) => el("li", {}, family, el("span", {}, level))))) : null,
+      act && k.on ? el("div", { class: "key-do" }, doing("Rotate", () => rotate(k), "btn quiet small"), doing("Revoke", () => revoke(k), "btn quiet small stop")) : null);
+  }
+  const keyCards = (label, list, act) => el("ul", { class: "keys", "aria-label": label }, list.map((k) => keyCard(k, act)));
   function standing(k) {
-    if (k.on) return pill("Active", "live");
+    if (k.on) return pill("Active", "live dot");
     if (k.revoked_at) return pill("Revoked", "off");
     if (new Date(k.expires_at) <= new Date()) return pill("Expired", "off");
     if (beta?.enrollment.paused) return pill("Paused", "stop");
@@ -128,12 +140,9 @@
   async function keysView() {
     const all = await loadKeys(), on = all.filter((k) => k.on || (!k.revoked_at && beta?.enrollment.paused && k.beta)), off = all.filter((k) => !on.includes(k));
     const make = go("Create a key", "new-key");
-    const row = (k) => [el("div", { class: "key-name" }, el("b", {}, k.name), el("code", {}, k.key_prefix + "…")), pill(k.beta ? "Beta" : "Quick Start", k.beta ? "beta" : ""), reach(k), ago(k.last_used_at), k.beta && k.on ? "Until " + day(k.expires_at) : standing(k),
-      k.on ? [doing("Rotate", () => rotate(k), "btn quiet small"), doing("Revoke", () => revoke(k), "btn quiet small stop")] : ""];
-    const heads = ["Name", "Type", "Can do", "Last used", "Status", ""];
     return [head("API keys", "A key lets one tool reach this workspace. Make one for each tool, so that you can stop one without stopping the rest.", make), trial(), el("div", { id: "fresh" }),
-      on.length ? table("Active keys", heads, on.map(row)) : empty("No active keys", "Make a key, then use it in your code, n8n or Make.", go("Create your first key", "new-key"), el("a", { class: "btn quiet", href: "quickstart.html" }, "How keys work")),
-      off.length ? el("details", { class: "older" }, el("summary", {}, `Keys that no longer work (${off.length})`), table("Keys that no longer work", ["Name", "Type", "Could do", "Last used", "Status"], off.map((k) => row(k).slice(0, 5)))) : null];
+      on.length ? keyCards("Active keys", on) : empty("No active keys", "Make a key, then use it in your code, n8n or Make.", go("Create your first key", "new-key"), el("a", { class: "btn quiet", href: "quickstart.html" }, "How keys work")),
+      off.length ? el("details", { class: "older" }, el("summary", {}, `Keys that no longer work (${off.length})`), keyCards("Keys that no longer work", off)) : null];
   }
   function secret(k, title) {
     const sample = `curl "${A.CRM}${k.beta ? (titles.get(k.operations.find((o) => titles.get(o)?.method === "GET" && !titles.get(o).pathParams.length)) || { path: "" }).path : "/api/v1/contacts?limit=5"}" \\\n  -H "Authorization: Bearer YOUR_KEY"`;
@@ -267,9 +276,9 @@
     const names = beta.branches.filter((b) => (en.branch_ids || []).includes(b.id)).map((b) => b.name), stale = beta.branches.length && !names.length;
     const events = await call("GET", "/developer/beta/events").catch(() => []), calls = events.filter((e) => e.operation_id).slice(0, 25);
     return [top, en.paused ? pausedNote() : null,
-      el("section", { class: "panel state on" }, el("div", { class: "state-line" }, el("div", {}, el("h2", {}, pill(en.paused ? "Paused" : "On", en.paused ? "stop" : "live"), ` Beta is on in ${A.state.workspace.name}`), el("p", {}, "Since " + when(en.changed_at) + ".")), en.paused ? null : go("Make a Beta key", "new-key-beta")),
+      el("section", { class: "panel state on" }, el("div", { class: "state-line" }, el("div", {}, el("h2", {}, pill(en.paused ? "Paused" : "On", en.paused ? "stop dot" : "live dot"), ` Beta is on in ${A.state.workspace.name}`), el("p", {}, "Since " + when(en.changed_at) + ".")), en.paused ? null : go("Make a Beta key", "new-key-beta")),
         beta.branches.length ? el("p", {}, stale ? el("b", {}, "You've added branches since Beta was turned on, so choose which ones Beta keys may reach. ") : `Beta keys may reach ${names.length === beta.branches.length && names.length > 1 ? "every branch" : names.join(", ")}. `, beta.branches.length > 1 || stale ? doing(stale ? "Choose branches" : "Change branches", () => changeBranches(names), "btn quiet small") : "") : null),
-      el("h2", {}, "Beta keys"), on.length ? el("div", {}, table("Active Beta keys", ["Name", "Can do", "Last used", "Ends"], on.map((k) => [el("div", { class: "key-name" }, el("b", {}, k.name), el("code", {}, k.key_prefix + "…")), reach(k), ago(k.last_used_at), day(k.expires_at)])), el("p", {}, el("a", { href: "#keys" }, "Rotate or revoke a key"))) : el("p", {}, "None yet. A Beta key does only what you choose for it."),
+      el("h2", {}, "Beta keys"), on.length ? keyCards("Active Beta keys", on.map((k) => ({ ...k, beta: true, on: true }))) : el("p", {}, "None yet. A Beta key does only what you choose for it."),
       calls.length ? el("details", { class: "older" }, el("summary", {}, "Recent Beta calls"), table("Recent Beta calls", ["When", "Call", "Result", "Request ID"], calls.map((e) => [when(e.occurred_at), nameOf(e.operation_id), e.outcome === "permitted" ? pill("Allowed", "live") : [pill("Refused", "stop"), " " + e.reason.replace(/_/g, " ")], el("code", {}, e.request_id || "")]))) : null,
       inside,
       el("section", { class: "panel quiet-end" }, el("div", {}, el("h2", {}, "Turn Beta off"), el("p", {}, "Every Beta key of this workspace stops at once. Quick Start keys and webhooks carry on.")), doing("Turn off Beta", async () => {
@@ -320,7 +329,7 @@
       if (hook?.signed && !d.signing_secret && !await sure({ title: "Connect without a signing secret?", text: "Calls stop carrying a signature that your server can check, so it may refuse them.", yes: "Connect without one" })) return;
       await call("POST", "/integrations/connections", { kind: "automation_webhook", provider: d.provider, from: "LydiaCRM Developers", config: { url: d.url, signing_secret: d.signing_secret || "" } }); say("Connected."); await route();
     });
-    const body = hook ? [el("div", { class: "state-line" }, el("div", {}, el("h2", {}, pill("Connected", "live"), " " + (TOOLS[hook.provider] || "Your endpoint")), el("p", {}, hook.signed ? "Calls are signed with your secret." : "No signing secret is set, so you can't check who sent a call. Connect again with one to change that.")), doing("Disconnect", async () => { if (!await sure({ title: "Disconnect the endpoint?", text: "“Connected-app request” steps stop delivering. “Send a webhook” calls are no longer signed with your secret, so a server that checks them may refuse them.", yes: "Disconnect" })) return; await call("DELETE", "/integrations/connections/automation_webhook"); say("Disconnected."); await route(); }, "btn quiet small stop")), el("details", {}, el("summary", {}, "Change the address or the secret"), form)] : [el("h2", {}, "Connect your endpoint"), form];
+    const body = hook ? [el("div", { class: "state-line" }, el("div", {}, el("h2", {}, pill("Connected", "live dot"), " " + (TOOLS[hook.provider] || "Your endpoint")), el("p", {}, hook.signed ? "Calls are signed with your secret." : "No signing secret is set, so you can't check who sent a call. Connect again with one to change that.")), doing("Disconnect", async () => { if (!await sure({ title: "Disconnect the endpoint?", text: "“Connected-app request” steps stop delivering. “Send a webhook” calls are no longer signed with your secret, so a server that checks them may refuse them.", yes: "Disconnect" })) return; await call("DELETE", "/integrations/connections/automation_webhook"); say("Disconnected."); await route(); }, "btn quiet small stop")), el("details", {}, el("summary", {}, "Change the address or the secret"), form)] : [el("h2", {}, "Connect your endpoint"), form];
     return [head("Outgoing webhooks", "An automation can tell n8n, Make or your own server when something happens."), trial(), el("section", { class: "panel" }, body), el("p", { class: "muted" }, "Then add the step to an automation in LydiaCRM. ", el("a", { href: "outgoing-webhooks.html" }, "How outgoing webhooks work")),
       el("div", { class: "state-line" }, el("h2", {}, "Delivery history"), doing("Refresh", async () => { await route(); say("The history is up to date."); }, "btn quiet small")),
       sent.length ? table("Newest deliveries", ["When", "Result", "Automation", "Detail"], sent.map((d) => [when(d.occurred_at), pill(d.status === "succeeded" ? "Delivered" : d.status[0].toUpperCase() + d.status.slice(1), d.status === "succeeded" ? "live" : "stop"), d.automation_name || "", d.detail || ""])) : el("p", {}, "No deliveries yet.")];
