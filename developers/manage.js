@@ -249,6 +249,10 @@
     const branchBoxes = (name, selected) => state.branches.map((b) => el('label', {}, el('input', { type: 'checkbox', name, value: b.id, checked: selected.includes(b.id) }), ` ${b.name}`));
     $('#enroll-branches').replaceChildren(el('p', {}, (en.enabled ? 'This workspace is opted in.' : 'This workspace is not opted in.') + (en.paused ? ' Beta is paused for everyone right now. Your keys work again when it resumes.' : '') + (state.branches.length ? '' : ' It has no branches, so a Beta key reaches the whole workspace. If you add a branch later, opt in again to choose.')), ...branchBoxes('enroll-branch', en.branch_ids || []));
     $('#beta-enroll-note').textContent = en.paused ? 'Beta is paused for everyone right now, so no new Beta key can be made.' : en.enabled ? 'A Beta key works on your real data. It reaches only the calls and branches you choose here, and stops when you opt out.' : 'First opt this workspace in, under “Beta opt-in” below. Then come back here to make the key.';
+    // Opted in, there is only something to press if the branches can change.
+    $('#enroll-on').textContent = en.enabled ? 'Change the branches' : 'Opt in';
+    $('#enroll-on').hidden = en.enabled && !state.branches.length;
+    $('#enroll-off').hidden = !en.enabled;
     const legend = $('#beta-branches legend');
     $('#beta-branches').hidden = !state.branches.length;
     $('#beta-branches').replaceChildren(legend, ...state.branches.filter((b) => (en.branch_ids || []).includes(b.id)).map((b) => el('label', {}, el('input', { type: 'checkbox', name: 'branch', value: b.id, checked: true }), ` ${b.name}`)));
@@ -269,7 +273,9 @@
   }));
 
   $('#enroll-on').addEventListener('click', async () => {
-    const branch_ids = $$('#enroll-branches input:checked').map((i) => i.value);
+    const branch_ids = $$('#enroll-branches input:checked').map((i) => i.value), now = state.enrollment || {};
+    if (now.enabled && branch_ids.length === now.branch_ids.length && branch_ids.every((b) => now.branch_ids.includes(b))) { say('#console-status', 'Nothing changed. This workspace is already opted in with these branches.'); return; }
+    if (now.enabled && !confirm('Change the branches? Every Beta key made so far stops at once, and you make new ones.')) return;
     try { await api('PUT', '/developer/beta/enrollment', { enabled: true, branch_ids }); say('#console-status', 'Opted in. Now choose Beta key above and create one.'); loadKeys(); }
     catch (err) { if (!stale(err)) say('#console-status', readableError(err), true); }
   });
