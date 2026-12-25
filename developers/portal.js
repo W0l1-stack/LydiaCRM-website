@@ -1,5 +1,6 @@
 // Shared behaviour for every Developers page: the phone menu, search, copy
-// buttons and the language picker on code samples. No network requests.
+// buttons and the language picker on code samples. It asks for one thing over
+// the network: the next page of this site, as soon as its link is touched.
 "use strict";
 (() => {
   document.documentElement.classList.remove("no-js");
@@ -7,13 +8,31 @@
 
   // ------------------------------------------------------------ phone menu
   const menu = $(".menu"), side = $(".side");
-  const setMenu = (open) => { side.classList.toggle("open", open); menu.setAttribute("aria-expanded", String(open)); };
+  // It slides over the page, which waits behind it.
+  const behind = $$(".top,.shell>:not(.side),.foot"), shade = document.createElement("div"); shade.className = "shade"; shade.hidden = true; document.body.append(shade);
+  const setMenu = (open) => { side.classList.toggle("open", open); shade.hidden = !open; document.documentElement.classList.toggle("menu-open", open); behind.forEach((n) => { n.inert = open; }); menu.setAttribute("aria-expanded", String(open)); };
+  const close = () => { setMenu(false); menu.focus(); };
   if (menu && side) {
     menu.hidden = false;
-    menu.addEventListener("click", () => { const open = menu.getAttribute("aria-expanded") !== "true"; setMenu(open); if (open) $("a", side).focus(); });
+    menu.addEventListener("click", () => { const open = menu.getAttribute("aria-expanded") !== "true"; setMenu(open); if (open) $("[data-close-menu]", side).focus(); });
+    $("[data-close-menu]", side).addEventListener("click", close); shade.addEventListener("click", close);
+    // A wider window shows the list beside the page again.
+    matchMedia?.("(min-width:1000px)").addEventListener?.("change", () => setMenu(false));
     side.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.classList.contains("open")) { setMenu(false); menu.focus(); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.classList.contains("open")) close(); });
   }
+
+  // The lists on the home page start closed, also when a browser brings the
+  // page back the way it was left.
+  addEventListener("pageshow", (e) => { if (e.persisted) $$(".folds>details[open]").forEach((d) => { d.open = false; }); });
+
+  // ------------------------------------------------------------ next page
+  const ahead = new Set([location.pathname]);
+  const soon = (e) => {
+    const a = e.target.closest?.("a[href]"); if (!a || a.origin !== location.origin || !a.pathname.endsWith(".html") || ahead.has(a.pathname) || navigator.connection?.saveData) return;
+    ahead.add(a.pathname); const l = document.createElement("link"); l.rel = "prefetch"; l.href = a.pathname; document.head.append(l);
+  };
+  for (const kind of ["pointerover", "touchstart", "focusin"]) document.addEventListener(kind, soon, { passive: true });
 
   // ---------------------------------------------------------------- copy
   const clearing = new WeakMap();

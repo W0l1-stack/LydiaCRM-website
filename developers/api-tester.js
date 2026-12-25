@@ -1,7 +1,9 @@
-// Try it: fill in a request, see the code, then simulate it or send it to a
-// SANDBOX. It cannot call a live workspace:
-//   - sandboxAddress() accepts only sandbox hosts, and the page's Content
-//     Security Policy blocks every other address in the browser itself;
+// Try it: fill in a request, see the code, then simulate it or send it with
+// your own key.
+//   - it sends to the CRM's own address only, which can't be changed here, and
+//     the page's Content Security Policy blocks every other address;
+//   - the server shares an answer with this page only for the calls that API
+//     keys may make, and only when one is sent. No cookie goes along;
 //   - simulation is the default and is labelled as such in the answer;
 //   - a call that writes needs a tick first, every time the dialog opens;
 //   - the key stays in this page's memory. It is never stored, logged, put in
@@ -12,21 +14,13 @@
   else { root.LydiaTester = api; api.mount(root); }
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
+  const API = "https://lydiacrm.duckdns.org";
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$/;
 
   // ------------------------------------------------------------- the rules
-  function sandboxAddress(text) {
-    let u; try { u = new URL(String(text).trim()); } catch { return { error: "Enter the sandbox address, starting with https://" }; }
-    const local = u.hostname === "localhost" || u.hostname === "127.0.0.1";
-    if (/lydiacrm/i.test(u.hostname)) return { error: "That is a live address. Try it sends to a sandbox only." };
-    if (!local && !/^[a-z0-9-]+\.app\.github\.dev$/i.test(u.hostname)) return { error: "Try it accepts a sandbox on app.github.dev, or one on this computer." };
-    if (u.protocol !== "https:" && !local) return { error: "The sandbox address must start with https://" };
-    if (u.username || u.password) return { error: "Leave user names and passwords out of the address." };
-    return { origin: u.origin };
-  }
   function checkKey(contract, key) {
-    if (!key) return "Enter a sandbox key.";
+    if (!key) return "Paste a key.";
     if (contract.stage === "beta" && !key.startsWith("lydb_")) return "This call needs a Beta key, which starts with lydb_.";
     if (contract.stage !== "beta" && !/^lyd_/.test(key)) return "This call needs a Quick Start key, which starts with lyd_.";
     return /^lydb?_[A-Za-z0-9_-]{10,200}$/.test(key) ? "" : "This key is not complete. Copy it again.";
@@ -97,7 +91,7 @@
     for (const [k, v] of Object.entries(input.query)) if (v !== undefined) q.set(k, String(v));
     return origin + p + (String(q) ? "?" + q : "");
   }
-  async function send(contract, input, { origin, key, fetcher = fetch, now = () => performance.now() }) {
+  async function send(contract, input, { origin = API, key, fetcher = fetch, now = () => performance.now() }) {
     const headers = { Accept: "application/json", Authorization: "Bearer " + key };
     if (contract.body) headers["Content-Type"] = "application/json";
     const started = now(), stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
@@ -105,11 +99,11 @@
       const r = await fetcher(urlOf(contract, input, origin), { method: contract.method, headers, body: contract.body ? JSON.stringify(input.body) : undefined, credentials: "omit", cache: "no-store", redirect: "error", referrerPolicy: "no-referrer", signal: stop.signal });
       const type = r.headers.get("content-type") || "", text = /json|text/.test(type) ? await r.text() : "", ms = Math.round(now() - started);
       const out = { status: r.status, ok: r.ok, ms, requestId: r.headers.get("x-request-id") || "", type };
-      if (/text\/html/.test(type)) return { ...out, ok: false, text: "The address answered with a web page, not with the API. Check that the sandbox is running and that you opened its address once." };
+      if (/text\/html/.test(type)) return { ...out, ok: false, text: "The address answered with a web page, not with the API. Try again in a minute." };
       if (!text) return { ...out, text: r.ok ? `A file came back (${type || "unknown type"}). It is not shown here.` : "The answer has no text." };
       try { return { ...out, text: JSON.stringify(JSON.parse(text), null, 2).slice(0, 200000) }; } catch { return { ...out, text: text.slice(0, 200000) }; }
     } catch (e) {
-      return { failed: true, ms: Math.round(now() - started), text: e.name === "AbortError" ? "No answer after 30 seconds. For a write, check whether it was saved before you send it again." : "The browser got no answer. The sandbox may be stopped, or it may not accept this site yet." };
+      return { failed: true, ms: Math.round(now() - started), text: e.name === "AbortError" ? "No answer after 30 seconds. For a write, check whether it was saved before you send it again." : "The browser got no answer. Check your connection and try again. For a write, check first whether it was saved." };
     } finally { clearTimeout(timer); }
   }
   // The documented answer. It never claims a time or a request ID.
@@ -146,9 +140,9 @@
     const mode = () => $("input[name=t-mode]:checked").value;
     function refresh() {
       if (!c) return;
-      const live = mode() === "sandbox", writes = c.method !== "GET";
+      const live = mode() === "send", writes = c.method !== "GET";
       $("#t-connect").hidden = !live; $("#t-write").hidden = !(live && writes);
-      $("#t-send").textContent = live ? "Send to the sandbox" : "Simulate";
+      $("#t-send").textContent = live ? "Send" : "Simulate";
       code.code.textContent = code.text(P.language);
     }
     function clearErrors() { dialog.querySelectorAll(".err").forEach((n) => { n.textContent = ""; }); dialog.querySelectorAll("[aria-invalid]").forEach((n) => n.removeAttribute("aria-invalid")); }
@@ -157,8 +151,9 @@
     function open(id) {
       c = contracts.get(id); if (!c) return; turn++; busy = false; clearErrors();
       $("#t-title").textContent = c.title; $("#t-route").textContent = c.method + " " + c.path;
-      $("#t-key-label").textContent = c.stage === "beta" ? "Beta key from the sandbox (lydb_…)" : "Quick Start sandbox key (lyd_…)";
-      $("#t-scope").textContent = c.scope;
+      $("#t-key-label").textContent = c.stage === "beta" ? "Your Beta key (lydb_…)" : "Your Quick Start key (lyd_…)";
+      $("#t-scope").textContent = c.scope; $("#t-ids").hidden = !c.pathParams.length;
+      $("#t-make").setAttribute("href", $("#t-make").getAttribute("href").replace(/#.*/, c.stage === "beta" ? "#new-key-beta" : "#new-key"));
       const fill = (box, kind, fields) => { box.replaceChildren(...fields.map((f) => fieldRow(kind, f))); };
       $("#t-path-box").hidden = !c.pathParams.length; fill($("#t-path"), "path", c.pathParams);
       const used = c.query.filter((f) => f.required || c.example.query?.[f.name] !== undefined), rest = c.query.filter((f) => !used.includes(f));
@@ -187,10 +182,10 @@
 
     function present(r) {
       const box = $("#t-result"), rows = [];
-      const heading = r.simulated ? "Simulated answer. Nothing was sent." : r.failed ? "No answer" : "Answer from the sandbox";
+      const heading = r.simulated ? "Simulated answer. Nothing was sent." : r.failed ? "No answer" : "Answer from the workspace of your key";
       box.className = "result " + (r.simulated ? "sim" : r.ok ? "ok" : "bad");
       if (r.status) rows.push(["Status", r.status + " " + (NAMES[r.status] || "")]);
-      if (r.simulated) rows.push(["Time and request ID", "None, because no request was made"]); else { rows.push(["Time", r.ms + " ms"]); if (!r.failed) rows.push(["Request ID", r.requestId || "The sandbox did not share one"]); }
+      if (r.simulated) rows.push(["Time and request ID", "None, because no request was made"]); else { rows.push(["Time", r.ms + " ms"]); if (!r.failed) rows.push(["Request ID", r.requestId || "Quick Start calls don't have one"]); }
       const pre = el("pre", { tabindex: "0", "aria-label": "Answer body" }, el("code", {}, r.text));
       const said = el("span", { class: "said", role: "status" }), copyButton = el("button", { type: "button", "data-copy": "" }, "Copy");
       box.replaceChildren(el("h3", { tabindex: "-1" }, heading), el("dl", {}, ...rows.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)])), ...(r.simulated ? [el("p", { class: "muted" }, "This is the example answer from the reference. Your own values did not change it.")] : []), el("div", { class: "codebox" }, el("div", { class: "codebar" }, el("span", { class: "name" }, "Body"), said, copyButton), pre));
@@ -198,26 +193,25 @@
     }
     $("#t-form").addEventListener("submit", async (e) => {
       e.preventDefault(); if (busy) return; clearErrors(); let first = null;
-      const input = current(), check = validate(c, input), live = mode() === "sandbox", note = (n) => { first = first || n; };
+      const input = current(), check = validate(c, input), live = mode() === "send", note = (n) => { first = first || n; };
       for (const x of check.errors) note(mark(x.at === "body" ? "t-body" : "t-" + x.at.replace(".", "-"), x.message));
       $("#t-warn").textContent = check.warnings.join(" ");
-      let origin, key;
+      let key;
       if (live) {
-        const s = sandboxAddress($("#t-address").value); key = $("#t-key").value.trim();
-        if (s.error) note(mark("t-address", s.error)); origin = s.origin;
+        key = $("#t-key").value.trim();
         const k = checkKey(c, key); if (k) note(mark("t-key", k));
         if (c.method !== "GET" && !$("#t-confirm").checked) note(mark("t-confirm", "Tick this to go on."));
       }
       if (first) { $("#t-status").textContent = "Check the fields marked in red. Nothing was sent."; first.focus(); return; }
       if (!live) { $("#t-status").textContent = "Simulated. Nothing was sent."; present(simulate(c, win.LydiaAnswers || {})); return; }
       const mine = ++turn; busy = true; $("#t-send").disabled = true; $("#t-status").textContent = "Sending…"; $("#t-result").setAttribute("aria-busy", "true");
-      const r = await send(c, input, { origin, key });
+      const r = await send(c, input, { key });
       busy = false; $("#t-send").disabled = false; $("#t-result").removeAttribute("aria-busy");
       if (mine !== turn) return; // the dialog was closed or shows another call
-      $("#t-status").textContent = r.failed ? "No answer." : "The sandbox answered " + r.status + "."; present(r);
+      $("#t-status").textContent = r.failed ? "No answer." : "LydiaCRM answered " + r.status + "."; present(r);
     });
     doc.querySelectorAll("[data-try]").forEach((b) => { b.hidden = false; b.addEventListener("click", () => open(b.dataset.try)); });
     win.addEventListener("pagehide", () => { $("#t-key").value = ""; });
   }
-  return { sandboxAddress, checkKey, checkValue, validate, urlOf, send, simulate, mount };
+  return { API, checkKey, checkValue, validate, urlOf, send, simulate, mount };
 });
