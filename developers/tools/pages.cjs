@@ -4,7 +4,7 @@
 const fs = require("node:fs"), path = require("node:path");
 
 module.exports = (ctx) => {
-  const { esc, code, codebox, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, article, aboutBox, ops, families, groups, about, byId, answers, evidence } = ctx;
+  const { esc, code, codebox, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, article, aboutBox, ops, families, groups, about, byId, answers, X, API } = ctx;
   const home = (label) => crumbs(["Developers", "index.html"], [label]);
   const beta = ops.filter((o) => o.stage === "beta"), quick = ops.filter((o) => o.stage !== "beta"), refused = ops.filter((o) => o.refusal);
   const count = (f) => ops.filter((o) => o.family === f).length;
@@ -58,7 +58,7 @@ ${job("flask", "Work with deals, jobs and invoices", `${beta.length} Beta calls`
 <h2 id="more">Keys, files and help</h2>
 <ul class="cards two">
 ${more("key", "dashboard.html", "Your dashboard", "Create, rotate or revoke a key, and see webhook deliveries.", " data-account")}
-${more("flask", "beta.html#try", "Try a Beta call", "Simulate it in the page. Nothing is sent.")}
+${more("flask", "sandbox.html", "Practise in a sandbox", "A workspace of your own with made-up data, and the address to use.")}
 ${more("file", "lydiacrm-openapi.json", "Download the OpenAPI file", `Import all ${ops.length} calls into Postman, Insomnia or a code generator.`, " download")}
 ${more("help", "../docs.html", "Help Centre", "Guides for using LydiaCRM.")}
 </ul>
@@ -73,14 +73,14 @@ ${aboutBox([["Purpose", 'To get from no key to a first real answer from your own
 <ol class="steps">
 <li><h2 id="key">Create a key</h2><p><a href="signin.html?next=dashboard.html%23new-key" data-account>Sign in</a> with your LydiaCRM email and password, or <a href="signup.html?next=dashboard.html%23new-key" data-account>create an account</a>. You stay signed in. The first time, you also turn on two-step sign-in, which takes about a minute.</p><p>In your dashboard, choose <b>Create a key</b>, give it a name, leave <b>Read contacts</b> ticked and create it.</p><p>The key shows once. Put it in your tool's password store, and never in a web page, a shared document or a chat.</p></li>
 <li><h2 id="settings">Set two values</h2><p>The code reads your address and key from the environment, so neither ends up in a file that you share.</p>
-${codebox("Terminal", 'export LYDIA_BASE_URL="https://your-lydiacrm-address"\nread -rs LYDIA_API_KEY && export LYDIA_API_KEY')}
-<p><code>LYDIA_BASE_URL</code> is the address where you sign in to LydiaCRM, with no slash at the end. After the second line, paste the key and press Enter. It does not show on the screen.</p></li>
+${codebox("Terminal", 'export LYDIA_BASE_URL="' + API + '"\nread -rs LYDIA_API_KEY && export LYDIA_API_KEY')}
+<p><code>LYDIA_BASE_URL</code> is the address of the API. It is the same for every workspace, and your key decides which workspace answers. After the second line, paste the key and press Enter. It does not show on the screen.</p></li>
 <li><h2 id="request">Read your contacts</h2>${looseSample({ ...byId.get("get-contacts"), example: { path: {}, query: { limit: 5 } } }, "List five contacts")}</li>
 <li><h2 id="answer">Check the answer</h2><p>Status 200 means that it worked. Your records are in <code>data</code>, and an empty list is a normal answer for a new workspace.</p>
 ${codebox("Every answer has the same three parts", pretty({ data: [{ id: "11111111-1111-4111-8111-111111111111", name: "Ada Example", email: "ada@example.test" }], error: null, meta: { count: 1 } }))}
 <p>This example is shortened. ${link("get-contacts", "The full answer")} is in the reference.</p></li>
 </ol>
-<h2 id="create">Add a contact</h2><p>This writes to your workspace. Create a second key with <b>Create contacts</b> ticked, and try it in a test workspace first.</p>
+<h2 id="create">Add a contact</h2><p>This writes to your workspace. Create a second key with <b>Create contacts</b> ticked, and try it in <a href="sandbox.html">your own sandbox</a> first.</p>
 ${looseSample(byId.get("post-contacts"), "Create a contact")}
 <h2 id="calls">The four Quick Start calls</h2>${table("Available in live workspaces", ["Call", "Address", "Key permission"], quick.map((o) => [link(o.id), `${verb(o.method)} ${code(o.path)}`, code(o.scope)]))}
 <h2 id="errors">When it does not work</h2>${table("Common answers", ["Status", "What happened", "What to do"], [
@@ -92,28 +92,53 @@ ${looseSample(byId.get("post-contacts"), "Create a contact")}
 <h2 id="tools">Use n8n or Make</h2>
 <ul class="cards two"><li class="card"><h3>n8n</h3><p>Add an <b>HTTP Request</b> node. Choose GET and enter your address followed by <code>/api/v1/contacts</code>. For authentication, save a <b>Header Auth</b> credential with the name <code>Authorization</code> and the value <code>Bearer</code>, a space and your key.</p></li><li class="card"><h3>Make</h3><p>Add an <b>HTTP</b> module that makes a request. Choose GET, enter the same address and keep the key in a keychain. Turn on <b>Parse response</b>, then map the fields inside <code>data</code>.</p></li></ul>
 <h2 id="account">How your account and keys are protected</h2><ul><li>One account opens LydiaCRM and this site. Here you can only manage keys, webhooks and Beta, never your customers' records.</li><li>You stay signed in on your browser until you sign out, or until 90 days pass without a visit. Signing out, changing your password or losing your role ends it at once.</li><li>Making keys needs two-step sign-in, because a key keeps working after you sign out.</li><li>A key shows once, right after you create or rotate it. Revoking or rotating it stops the old one on its next request.</li><li><b>Activity</b> in your dashboard lists who changed a key or a webhook, and when.</li></ul>
-<h2 id="next">Next</h2><ul><li><a href="api-reference.html">Look up a call</a> and change its values in Try it.</li><li><a href="incoming-webhooks.html">Receive leads</a> without writing any API code.</li></ul>`,
+<h2 id="next">Next</h2><ul><li><a href="api-reference.html">Look up a call</a> and change its values in Try it.</li><li><a href="sandbox.html">Set up a sandbox</a> to practise without touching real customers.</li><li><a href="incoming-webhooks.html">Receive leads</a> without writing any API code.</li></ul>`,
+  };
+
+  // -------------------------------------------------------------- Sandbox
+  defs["sandbox.html"] = {
+    title: "Sandbox", description: "Practise with made-up data in a workspace of your own, and send real calls from the page.",
+    body: `${home("Sandbox")}<h1>Practise in your own sandbox</h1><p class="lead">A sandbox is a second LydiaCRM workspace of yours that holds only made-up data. It answers exactly like a real one, and your customers are never in it.</p>
+<p class="actions"><a class="btn" href="signup.html" data-account>Create a sandbox workspace</a><a class="btn quiet" href="api-reference.html#get-contacts">Open a call to try</a></p>
+${aboutBox([["Purpose", "To learn a call, or test your code, without touching a real customer."], ["Use it when", "A call saves or changes something, or you build a new connection."], ["How it works", "You create a workspace for practice and make a key in it. Any call with that key stays inside that workspace."]])}
+<h2 id="address">The address to use</h2>
+${codebox("API address", API)}
+<p>It is the same for your sandbox and for your real workspace. <b>The key decides which one answers</b>, so there is no separate sandbox address.</p>
+<h2 id="set-up">Set up your sandbox</h2>
+<ol class="steps">
+<li><h3 id="workspace">Create the workspace</h3><p>If you are signed in, sign out first. Then <a href="signup.html" data-account>create an account</a> with an email address that you don't use for LydiaCRM yet, and name the workspace something clear, such as <b>My sandbox</b>.</p></li>
+<li><h3 id="people">Add made-up people</h3><p>Use names that you invent and email addresses that end in <code>@example.test</code>. Nobody owns those, so no real person can get a message.</p></li>
+<li><h3 id="keys">Make a key there</h3><p>In the dashboard of that workspace, <a href="dashboard.html#new-key" data-account>create a key</a>. For Beta calls, <a href="dashboard.html#beta" data-account>turn on Beta</a> first, then make a Beta key. Put <b>sandbox</b> in the name, so that you never mix it up with a real one.</p></li>
+<li><h3 id="send">Send your first call</h3><p>Open <a href="api-reference.html#get-contacts">List contacts</a>, choose <b>Try it</b>, then <b>Send with my key</b>. Paste the key and send. The address is already set.</p></li>
+</ol>
+<h2 id="ways">Three ways to try a call</h2>${table("Ways to try a call", ["Way", "What happens", "Good for"], [
+      ["<b>Simulate</b>", "Nothing is sent. You see the example answer.", "Seeing the shape of an answer. No account needed."],
+      ["<b>Send with a sandbox key</b>", "A real call, saved in your sandbox only.", "Learning a call and testing your code."],
+      ["<b>Send with a real key</b>", "A real call on your real customers.", "A last check before you go live."],
+    ])}
+<h2 id="ids">Where IDs come from</h2><p>Examples use made-up IDs, so a call on one record answers 404 until you use a real ID. List first, then copy the <code>id</code>: ${link("get-contacts", "List contacts")} gives a contact ID, and ${link("get-pipelines", "List pipelines")} gives pipeline and stage IDs.</p>
+<h2 id="limits">What a sandbox can and can't do</h2><ul><li>It is free for 14 days and needs no card. After that you can still read what is in it, but adding or changing anything needs a plan.</li><li>During those 14 days it holds up to 500 contacts, one pipeline and one automation.</li><li>It starts empty, with no phone number, mailbox or calendar connected. Leave those out unless you want to test them.</li></ul>
+<h2 id="live">Go live</h2><ol><li>Sign in to your real workspace, and make a new key with only the permissions that you need.</li><li>Swap the key in your tool. The address stays the same.</li><li>Send a call that only reads first, then one that saves.</li><li>Revoke the sandbox key when you no longer need it.</li></ol>`,
   };
 
   // -------------------------------------------------------- API reference
   const words = (o) => [o.id, o.title, o.path, o.family, o.scope, o.use, o.purpose, o.method].join(" ").toLowerCase();
   const tree = `<h2>Calls</h2><nav class="tree" aria-label="API calls">${families.map((f) => `<details><summary><span>${esc(f)}</span><small>${count(f)}</small></summary>${ops.filter((o) => o.family === f).map((o) => `<a href="#${o.id}">${verb(o.method)}<span>${esc(o.title)}</span></a>`).join("")}</details>`).join("")}</nav>`;
   const tester = `<dialog id="tester" aria-labelledby="t-title"><form id="t-form" novalidate>
-<div class="t-head"><h2 id="t-title" tabindex="-1">Try it</h2><button type="button" class="btn quiet small" id="t-close">Close</button></div>
+<div class="t-head"><h2 id="t-title" tabindex="-1">Try it</h2><button type="button" class="btn plain icon-btn" id="t-close" aria-label="Close Try it">${X}</button></div>
 <div class="t-grid"><div>
 <p><code id="t-route"></code></p>
 <fieldset class="box"><legend class="sr">What should happen</legend>
 <label class="choice"><input type="radio" name="t-mode" value="simulate" checked><span>Simulate<small>Nothing is sent. You see the example answer from the reference.</small></span></label>
-<label class="choice"><input type="radio" name="t-mode" value="sandbox"><span>Send to a sandbox<small>A real request, to a sandbox with fake data. Live workspaces are refused.</small></span></label></fieldset>
+<label class="choice"><input type="radio" name="t-mode" value="send"><span>Send with my key<small>A real call. It reaches the workspace that the key belongs to, so use one from <a href="sandbox.html">your sandbox</a> to practise.</small></span></label></fieldset>
 <details class="box" id="t-connect" open hidden><summary>Authentication</summary>
-<div class="note warn"><p>The hosted Beta sandbox does not accept requests from this website yet, so sending works only with a sandbox that you run and that allows this site. Simulate always works. To call your live workspace, copy the code and run it with your own key.</p><p>Replace the example IDs with IDs from your sandbox.</p></div>
-<div class="field"><label for="t-address">Sandbox address</label><input id="t-address" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://name-8080.app.github.dev" aria-describedby="t-address-err"><span class="err" id="t-address-err"></span></div>
-<div class="field"><label for="t-key" id="t-key-label">Sandbox key</label><input id="t-key" type="password" autocomplete="off" aria-describedby="t-key-about t-key-err"><small id="t-key-about">Needs the permission <code id="t-scope"></code>. The key stays on this page until you close this window. It is not saved, and it never appears in the code.</small><span class="err" id="t-key-err"></span></div></details>
-<details class="box" id="t-path-box" open><summary>Path parameters</summary><div id="t-path"></div></details>
+<div class="field"><span class="lab">Address</span><div class="given"><code>${API}</code></div><small>Already set. It is the same for every workspace, and your key decides which one answers.</small></div>
+<div class="field"><label for="t-key" id="t-key-label">Your key</label><input id="t-key" type="password" autocomplete="off" aria-describedby="t-key-about t-key-err"><small id="t-key-about">Needs the permission <code id="t-scope"></code>. No key yet? <a id="t-make" href="dashboard.html#new-key" target="_blank" rel="noopener" data-account>Create one</a>. The key stays on this page until you close this window. It is not saved, and it never appears in the code.</small><span class="err" id="t-key-err"></span></div></details>
+<details class="box" id="t-path-box" open><summary>Path parameters</summary><p class="muted" id="t-ids" hidden>These are example IDs. For a real answer, use an ID from your own workspace. A call that lists records gives you one.</p><div id="t-path"></div></details>
 <details class="box" id="t-query-box" open><summary>Query parameters</summary><div id="t-query"></div><details id="t-more-box"><summary></summary><div id="t-more"></div></details></details>
 <details class="box" id="t-body-box" open><summary>Body</summary><div class="field"><label for="t-body">JSON</label><textarea id="t-body" rows="12" spellcheck="false" aria-describedby="t-body-err"></textarea><span class="err" id="t-body-err"></span></div><div class="field"><label for="t-add">Add an optional field</label><select id="t-add"></select></div></details>
 <p class="err" id="t-warn" role="status"></p>
-<div id="t-write" hidden><label class="choice"><input type="checkbox" id="t-confirm" aria-describedby="t-confirm-err"><span>I know that this changes data in the sandbox</span></label><span class="err" id="t-confirm-err"></span></div>
+<div id="t-write" hidden><label class="choice"><input type="checkbox" id="t-confirm" aria-describedby="t-confirm-err"><span>I know that this saves a real change in the workspace of this key</span></label><span class="err" id="t-confirm-err"></span></div>
 <div class="actions"><button type="submit" class="btn" id="t-send">Simulate</button><span id="t-status" role="status"></span></div>
 </div><div>
 ${codebox("Your request", "", { label: "Code for your request" })}
@@ -121,10 +146,10 @@ ${codebox("Your request", "", { label: "Code for your request" })}
 </div></div></form></dialog>`;
   defs["api-reference.html"] = {
     title: "API Reference", description: `All ${ops.length} API calls with fields, limits, errors and code in seven languages.`, wide: true, sideExtra: tree,
-    csp: { "connect-src": "https://*.app.github.dev http://127.0.0.1:* http://localhost:*" }, scripts: ["api-samples.js", "api-contracts.js", "api-answers.js"], after: ["api-reference.js", "api-tester.js"],
+    scripts: ["api-samples.js", "api-contracts.js", "api-answers.js"], after: ["api-reference.js", "api-tester.js"],
     body: `<section id="operations" class="dir" aria-label="All API calls">${home("API Reference")}<h1>API Reference</h1><p class="lead">Every call with its own fields, limits, errors and code in seven languages. ${quick.length} are Quick Start, for every workspace, and ${beta.length} are Beta, for workspaces that <a href="beta.html#start">turn Beta on</a>.</p>
 ${aboutBox([["Purpose", 'To look up exactly what each call needs and what it gives back.'], ["Use it when", 'You know what you want to do and need the address, the fields or the code for it.'], ["How it works", 'Search or filter the list, then open a call. Each one starts with its purpose, then lists its fields and errors, with code beside them.']])}
-<p>Addresses start with the one where you sign in to LydiaCRM. New here? <a href="quickstart.html">Make your first request</a>.</p>
+<p>Every address starts with <code>${API}</code>. New here? <a href="quickstart.html">Make your first request</a>.</p>
 <div class="tools" hidden><label for="api-find">Search<input id="api-find" type="search" autocomplete="off" placeholder="Contact, quote, /jobs…"></label><label for="api-stage">Status<select id="api-stage" data-pick="Status"><option value="all">All</option><option value="quickstart">Quick Start</option><option value="beta">Beta</option></select></label><label for="api-method">Method<select id="api-method" data-pick="Method"><option value="all">All</option>${["GET", "POST", "PUT", "PATCH"].map((m) => `<option>${m}</option>`).join("")}</select></label></div>
 <p id="api-count" role="status" class="muted"></p>
 <p id="api-empty" hidden>No call matches. <button type="button" class="btn quiet small" id="api-reset">Clear the filters</button></p>
@@ -134,12 +159,11 @@ ${tester}`,
   };
 
   // ---------------------------------------------------------------- Beta
-  const s = evidence.summary;
   defs["beta.html"] = {
-    title: "Beta", description: `How to use the ${beta.length} Beta calls in your workspace, what a Beta key can reach and what has been tested.`,
+    title: "Beta", description: `How to use the ${beta.length} Beta calls in your workspace, and what a Beta key can reach.`,
     body: `${home("Beta")}<h1>Beta API</h1><p class="lead">${beta.length} calls for deals, tasks, requests, jobs, quotes, invoices and automations. They work in your own workspace once an owner or admin turns Beta on.</p>
 ${aboutBox([["Purpose", 'To run more of LydiaCRM from your own code, n8n or Make: deals, tasks, jobs, quotes and invoices.'], ["Use it when", 'The four Quick Start calls are not enough for what you want to connect.'], ["How it works", 'You turn Beta on for the workspace, then make a Beta key that does only what you choose.']])}
-${note("<p><b>Beta calls work on your real data.</b> A record that a call creates or changes is a real one, and it can start your own automations. Beta calls can also still change, so check the reference before you rely on one.</p>", "warn")}
+${note("<p><b>Beta calls work on your real data.</b> A record that a call creates or changes is a real one, and it can start your own automations, so <a href=\"sandbox.html\">practise in a sandbox</a> first. Beta calls can also still change, so check the reference before you rely on one.</p>", "warn")}
 <div class="actions"><a class="btn" href="dashboard.html#beta" data-account>Turn on Beta</a><a class="btn quiet" href="api-reference.html#beta">Browse the ${beta.length} Beta calls</a></div>
 <h2 id="start">Turn Beta on</h2>
 <ol><li>Sign in as the owner or an admin, and open <a href="dashboard.html#beta" data-account>Beta</a> in your dashboard.</li><li>Choose <b>Turn on Beta</b>. If you have branches, you can pick the ones that Beta keys may reach.</li><li>Make a Beta key. For each part of LydiaCRM, choose <b>Read</b> or <b>Read and change</b>, or open it and tick single calls.</li><li>Copy the key into your tool's password store. It shows once.</li><li>Send <a href="api-reference.html#get-pipelines">List pipelines</a> first. It only reads.</li></ol>
@@ -148,18 +172,11 @@ ${note("<p><b>Beta calls work on your real data.</b> A record that a call create
 ${card("api-reference.html#get-pipelines", "List pipelines", "See your sales stages and their IDs, which the deal calls need.")}
 ${card("api-reference.html#post-quotes", "Create a quote", "Draft a priced quote from another system. It is not sent to the customer.")}
 ${card("api-reference.html#get-visits-due", "List repeat visits that could not be booked", "Find the visits in a series that clash and need a person.")}</ul>
-<p>To look before you use a key, choose <b>Try it</b> on any call. It starts in Simulate, which sends nothing and shows the example answer. Try it never sends to a live workspace.</p>
+<p>To look before you use a key, choose <b>Try it</b> on any call. It starts in Simulate, which sends nothing and shows the example answer. To send real calls without touching your customers, <a href="sandbox.html">practise in a sandbox</a>.</p>
 <h2 id="keys">How Beta keys differ</h2>${table("Quick Start and Beta keys", ["", "Quick Start", "Beta"], [
       ["Starts with", "<code>lyd_</code>", "<code>lydb_</code>"], ["Works in", "Every live workspace", "Workspaces that turned Beta on"], ["Reaches", `The ${quick.length} Quick Start calls that you tick`, "The exact Beta calls and branches that you tick"], ["Lasts", "Until you revoke it", "1 to 90 days, as you choose"], ["Stops when", "You revoke or rotate it", "You revoke or rotate it, it expires, or the workspace turns Beta off"],
     ])}
 <h2 id="refusals">Two calls that refuse on purpose</h2><p>${refused.map((o) => link(o.id)).join(" and ")} always answer 403 to an API key. A visit is proof that work was done, so a signed-in team member records it. The reference still describes both calls, so that you can plan around them.</p>
-<h2 id="evidence">What has been tested</h2>${table("Test runs with fake data", ["Where", "Result"], [
-      ["Hosted sandbox, over its public address, 24 December 2026", "62 of 64 Beta calls passed, and the other two refused as designed. All 4 Quick Start calls and all 22 key and sign-in checks passed. One signed webhook arrived."],
-      ["Private sandbox, 24 December 2026", `All ${s.operations} examples in the reference answered as written, and so did ${s.validation_checks + s.rule_checks} checks of wrong or missing values.`],
-      ["n8n workflows for all 68 calls, against the hosted sandbox, 24 December 2026", "66 calls answered as expected, and the two that refuse on purpose did. None failed. One signed webhook arrived in n8n."],
-      ["Private copy of the live server, set up the way it opens to workspaces, 24 December 2026", "62 of 64 Beta calls passed, and the other two refused as designed. All 22 key and sign-in checks passed, and so did opting in, opting out and pausing."],
-      ["Try it from this website to the hosted sandbox", "Not done yet. The sandbox does not accept requests from this site."],
-    ])}
 <h2 id="feedback">Give feedback</h2><p>Sign in to LydiaCRM and choose <b>Feedback</b> in the top bar. On a phone, look for the speech bubble with a plus sign. Choose <b>Bug</b>, <b>Idea</b> or <b>Other</b>, paste the notes below and send them. Nothing on this page is sent for you.</p>
 ${codebox("Feedback notes", "Call (method and address):\nWhat I tried to do:\nWhat I expected:\nWhat I saw (status and error code):\nRequest ID and time:")}
 <p>Leave out keys, passwords and customer details.</p>`,
@@ -193,8 +210,7 @@ ${codebox("Same key again · 200", pretty({ data: { duplicate: true, received: t
       ["<b>410</b> <code>inactive</code>", "The webhook is turned off.", "Create a new one."], ["<b>429</b> <code>rate_limited</code>", "Over 120 posts in a minute from one address.", "Wait a minute, then send again with the same key."], ["<b>500</b>", "Nothing was saved.", "Send again with the same key."],
     ])}
 <h2 id="tools">Use n8n or Make</h2><ul class="cards two"><li class="card"><h3>n8n</h3><p>Add an <b>HTTP Request</b> node with POST and the address. Send a JSON body and add an <code>Idempotency-Key</code> header that holds the ID of your item.</p></li><li class="card"><h3>Make</h3><p>Add an <b>HTTP</b> module with POST and the address. Choose JSON as the body type and add the <code>Idempotency-Key</code> header.</p></li></ul>
-<h2 id="signature">Is there a signature?</h2><p>No. LydiaCRM does not check a signature on incoming posts, so the private address is the only protection. Treat what arrives as unchecked, and do not let it start a payment or a bulk message by itself.</p>
-<p>All answers on this page were recorded from a private sandbox on 24 December 2026.</p>`,
+<h2 id="signature">Is there a signature?</h2><p>No. LydiaCRM does not check a signature on incoming posts, so the private address is the only protection. Treat what arrives as unchecked, and do not let it start a payment or a bulk message by itself.</p>`,
   };
 
   // --------------------------------------------------- Outgoing webhooks
@@ -219,7 +235,7 @@ ${note("<p>You decide in the automation what sets it off, such as a new tag, a f
 <h2 id="example">What arrives</h2>
 ${codebox("Headers", "Content-Type: application/json\nUser-Agent: Lydia-CRM-Webhook/1\nX-Lydia-Timestamp: 1798104920\nX-Lydia-Signature: sha256=<64 hexadecimal characters>\nX-Lydia-Event-Id: evt_22222222222242228222222222222222\nX-Lydia-Delivery-Attempt: 1")}
 ${codebox("Body of Send a webhook", pretty(sent))}
-<p>This is a shortened copy of a real call from a sandbox. <code>contact</code> holds the whole contact, plus the trigger and what set it off. The last two headers come with Send a webhook only. The body of a Connected-app request is the object that you build in the step, with nothing added.</p>
+<p>This example is shortened. <code>contact</code> holds the whole contact, plus the trigger and what set it off. The last two headers come with Send a webhook only. The body of a Connected-app request is the object that you build in the step, with nothing added.</p>
 <h2 id="signature">Check the signature</h2><p>The signature is an HMAC-SHA256 of the timestamp, a full stop and the raw body. Use the body exactly as it arrived, before anything parses it. Refuse a call that is more than 5 minutes old, so that a copied call cannot be sent again later.</p>
 ${languages("Check that a call is genuine", verify)}
 <p>This works for both steps once you have entered a signing secret in your dashboard. If you leave it empty, Send a webhook still carries a signature, but LydiaCRM made it with a secret of its own, so you cannot check it. A Connected-app request then has none.</p>
@@ -228,11 +244,10 @@ ${languages("Check that a call is genuine", verify)}
     ])}
 <h2 id="duplicates">Handle duplicates</h2><p>If your answer gets lost, the same event can arrive twice. For Send a webhook, <code>X-Lydia-Event-Id</code> stays the same on every attempt, so save it and skip an ID that you have handled. The signature does not cover this header. <code>X-Lydia-Delivery-Attempt</code> counts the attempts. A Connected-app request is sent once and has no event ID, so add your own to its body, such as an order number.</p>
 <h2 id="history">Check a delivery</h2><p><a href="dashboard.html#outgoing" data-account>Outgoing webhooks</a> in your dashboard shows the newest deliveries of both steps. For the other steps of the same run, open the automation in LydiaCRM.</p>
-${table("Examples from a sandbox", ["Outcome", "Detail", "What it means"], [["Succeeded", "Step executed", "Your server answered with a 2xx status."], ["Failed", "the receiving address refused the call (status 400)", "Your server said no. Fix the address or the body, then run the automation again."], ["Failed", "the receiving address had a server error (status 500); server errors are retried up to 3 times", "All 3 attempts failed. Look at your server's log."]])}
+${table("Example outcomes", ["Outcome", "Detail", "What it means"], [["Succeeded", "Step executed", "Your server answered with a 2xx status."], ["Failed", "the receiving address refused the call (status 400)", "Your server said no. Fix the address or the body, then run the automation again."], ["Failed", "the receiving address had a server error (status 500); server errors are retried up to 3 times", "All 3 attempts failed. Look at your server's log."]])}
 <h2 id="problems">Common problems</h2>${table("Problems and fixes", ["What you see", "Likely cause", "Fix"], [
       ["The signature never matches", "The body was parsed and written out again, or no signing secret is entered in your dashboard", "Use the raw body, and enter the same secret in your dashboard and on your server"], ["The signature matches only sometimes", "Your server's clock is off by over 5 minutes", "Turn on automatic time"], ["Nothing arrives", "The automation is off, or its trigger did not fire", "Open the automation's runs first"], ["Blocked as a private network", "The address is not public", "Use a public https:// address"], ["The endpoint did not respond within 10 seconds", "Your server does the work before it answers", "Save the event, answer, then do the work"],
-    ])}
-<p>Signatures, retries and outcomes were checked in a private sandbox on 24 December 2026. The hosted sandbox also delivered one signed webhook to a test receiver.</p>`,
+    ])}`,
   };
 
   // ------------------------------------------------------------- the account

@@ -27,7 +27,10 @@ const byId = new Map(contracts.map((c) => [c.id, c]));
 
 // ---------------------------------------------------------------- parts
 // The reading pages, in the order of the menu, and what the menu calls each group.
-const GROUPS = [["Get started", [["index.html", "Home"], ["quickstart.html", "Quick Start"]]], ["API", [["api-reference.html", "API Reference"], ["beta.html", "Beta"]]], ["Webhooks", [["incoming-webhooks.html", "Incoming Webhooks"], ["outgoing-webhooks.html", "Outgoing Webhooks"]]]];
+const GROUPS = [["Get started", [["index.html", "Home"], ["quickstart.html", "Quick Start"], ["sandbox.html", "Sandbox"]]], ["API", [["api-reference.html", "API Reference"], ["beta.html", "Beta"]]], ["Webhooks", [["incoming-webhooks.html", "Incoming Webhooks"], ["outgoing-webhooks.html", "Outgoing Webhooks"]]]];
+// The one address of the API, for live and practice workspaces alike.
+const API = "https://lydiacrm.duckdns.org";
+const X = '<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>', BARS = '<svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6.5h16M4 12h16M4 17.500h16"/></svg>';
 const PAGES = GROUPS.flatMap(([, list]) => list);
 // Pages about a person's own account. They are not in the search index's guides.
 const ACCOUNT_PAGES = ["signin.html", "signup.html", "dashboard.html", "manage.html"];
@@ -121,7 +124,7 @@ ${own.length ? errorTable("Errors of this call", own) : ""}
 </div>
 <div class="samples">${sample(o.id)}
 ${codebox(answerName, answer ? pretty(answer) : "The file itself, with its own Content-Type.", { label: "Example answer" })}
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>`;
 }
@@ -129,17 +132,17 @@ ${codebox(answerName, answer ? pretty(answer) : "The file itself, with its own C
 // ---------------------------------------------------------------- shell
 function page(file, { title, description, body, scripts = [], after = [], csp = {}, sideExtra = "", wide = false, noindex = false, frame = "docs" }) {
   // Every page may ask the CRM who is signed in, and only that one address.
-  const API = "https://lydiacrm.duckdns.org", { "connect-src": more, ...rest } = csp;
+  const { "connect-src": more, ...rest } = csp;
   const policy = { "default-src": "'self'", "script-src": "'self'", "style-src": "'self'", "img-src": "'self' data:", "connect-src": more ? `${API} ${more}` : API, "form-action": "'none'", "object-src": "'none'", "base-uri": "'none'", ...rest };
   const link = ([f, label]) => `<a href="${f}"${f === file ? ' aria-current="page"' : ""}>${label}</a>`;
   const docs = `<nav aria-label="Developer documentation">${GROUPS.map(([name, list]) => `<h2>${name}</h2>${list.map(link).join("")}`).join("")}</nav>`;
   // Beside the dashboard's own parts, the guides say that they are guides.
-  const guides = `<nav aria-label="Developer documentation"><h2>Guides</h2>${GROUPS.flatMap(([, list]) => list).map(([f, label]) => `<a href="${f}">${/webhooks|^Beta/i.test(label) ? label.replace("Webhooks", "webhooks") + " guide" : label}</a>`).join("")}</nav>`;
+  const guides = `<nav aria-label="Developer documentation"><h2>Guides</h2>${GROUPS.flatMap(([, list]) => list).map(([f, label]) => `<a href="${f}">${/webhooks|^Beta|^Sandbox/i.test(label) ? label.replace("Webhooks", "webhooks") + " guide" : label}</a>`).join("")}</nav>`;
   const views = VIEWS.map(([id, label]) => `<a href="#${id}" data-view="${id}">${label}</a>`).join("");
   const side = frame === "dashboard" ? `<nav aria-label="Dashboard"><h2>Your workspace</h2>${views}</nav>${guides}` : `<a class="to-dash" href="dashboard.html" data-account>Dashboard</a>${docs}${sideExtra}`;
   const main = `<main class="content${wide || frame !== "docs" ? "" : " prose-page"}" id="main" tabindex="-1">\n${body}\n</main>`;
-  const middle = frame === "door" ? `<div class="door">${main}</div>` : `<div class="shell"><div class="side" id="side"><div class="side-head"><b>Menu</b><button type="button" class="btn quiet small" data-close-menu>Close</button></div>${side}</div>\n${frame === "dashboard" ? `<div class="dash-main"><nav class="strip" aria-label="Dashboard sections">${views.replace(/ webhooks</g, "<").replace("API keys", "Keys")}</nav>${main}</div>` : main}</div>`;
-  const menu = frame === "door" ? "" : '<button type="button" class="btn quiet icon-btn menu" aria-expanded="false" aria-controls="side" hidden>Menu</button>';
+  const middle = frame === "door" ? `<div class="door">${main}</div>` : `<div class="shell"><div class="side" id="side"><div class="side-head"><b>Menu</b><button type="button" class="btn plain icon-btn" data-close-menu aria-label="Close menu">${X}</button></div>${side}</div>\n${frame === "dashboard" ? `<div class="dash-main"><nav class="strip" aria-label="Dashboard sections">${views.replace(/ webhooks</g, "<").replace("API keys", "Keys")}</nav>${main}</div>` : main}</div>`;
+  const menu = frame === "door" ? "" : '<button type="button" class="btn plain icon-btn menu" aria-expanded="false" aria-controls="side" aria-label="Menu" hidden>' + BARS + "</button>";
   return `<!doctype html>
 <!-- Built by tools/build.cjs. Edit tools/pages.cjs or tools/contracts.cjs, then build again. -->
 <html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">${noindex ? '<meta name="robots" content="noindex">' : ""}<meta http-equiv="Content-Security-Policy" content="${Object.entries(policy).map(([k, v]) => k + " " + v).join("; ")}"><meta name="description" content="${esc(description)}"><title>${esc(title)} · LydiaCRM Developers</title><link rel="stylesheet" href="portal.css"></head>
@@ -152,7 +155,7 @@ ${["portal-index.js", ...scripts, "portal.js", "account.js", ...after].map((s) =
 `;
 }
 
-const ctx = { esc, code, codebox, sample, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, fieldTable, errorTable, aboutBox, article, ops, families, groups, about, contracts, byId, answers, evidence, Samples, IDS };
+const ctx = { esc, code, codebox, sample, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, fieldTable, errorTable, aboutBox, article, ops, families, groups, about, contracts, byId, answers, evidence, Samples, IDS, X, API };
 const defs = require("./pages.cjs")(ctx);
 
 // ---------------------------------------------------------------- search
@@ -162,7 +165,7 @@ for (const [file, label] of PAGES) {
   index.push([label, defs[file].description, file]);
   if (file !== "api-reference.html") for (const m of defs[file].body.matchAll(/<h2 id="([\w-]+)">([\s\S]*?)<\/h2>/g)) index.push([plain(m[2]), label, `${file}#${m[1]}`]);
 }
-index.push(["Sign in", "Your account", "signin.html"], ["Create a developer account", "Your account", "signup.html"], ["Create, rotate or revoke a key", "Dashboard · API keys · manage", "dashboard.html#keys"], ["Turn Beta on or off", "Dashboard · opt in · opt out", "dashboard.html#beta"], ["Turn on two-step sign-in", "Dashboard · MFA · authenticator", "dashboard.html#security"], ["See who changed a key or a webhook", "Dashboard · Activity", "dashboard.html#activity"], ["How your account and keys are protected", "Quick Start", "quickstart.html#account"]);
+index.push(["Sign in", "Your account", "signin.html"], ["Create a developer account", "Your account", "signup.html"], ["API address", "The address that every call starts with · base URL", "sandbox.html#address"], ["Create, rotate or revoke a key", "Dashboard · API keys · manage", "dashboard.html#keys"], ["Turn Beta on or off", "Dashboard · opt in · opt out", "dashboard.html#beta"], ["Turn on two-step sign-in", "Dashboard · MFA · authenticator", "dashboard.html#security"], ["See who changed a key or a webhook", "Dashboard · Activity", "dashboard.html#activity"], ["How your account and keys are protected", "Quick Start", "quickstart.html#account"]);
 for (const o of ops) index.push([o.title, `${o.method} ${o.path} · ${o.stage === "beta" ? "Beta" : "Quick Start"} · ${o.purpose}`, "api-reference.html#" + o.id]);
 
 // ---------------------------------------------------------------- OpenAPI

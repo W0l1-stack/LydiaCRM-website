@@ -45,7 +45,8 @@ html:not(.signed-in) .in-only,.signed-in .out-only{display:none}
 .btn.quiet.stop{background:#fff;color:var(--red);border-color:#dcb4b4}.btn.quiet.stop:hover{background:var(--red-wash)}
 .btn.wide{width:100%}.btn[aria-busy=true]{opacity:.7;cursor:progress}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
-.icon-btn{min-width:44px;padding:.4rem .6rem;flex:none}
+.icon-btn{min-width:44px;padding:.4rem;flex:none}.icon-btn .icon{display:block}.top .menu{margin-left:-.55rem;color:var(--navy)}.side-head .icon-btn{margin-right:-.5rem;color:var(--navy)}.t-head .icon-btn{color:var(--navy)}
+.given{padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--wash);overflow-wrap:anywhere}.field .lab{font-weight:700}
 
 /* page frame */
 .shell{display:grid;grid-template-columns:minmax(0,1fr);max-width:1560px;margin:0 auto}

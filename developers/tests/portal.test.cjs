@@ -4,15 +4,12 @@
 //   npm install jsdom   (anywhere; or set JSDOM to its folder)
 //   node developers/tests/portal.test.cjs
 //
-// With LYDIA_SANDBOX_URL, LYDIA_BETA_KEY and LYDIA_QUICKSTART_KEY set, Try it
-// also sends real reads and two writes to that sandbox, under a browser's
-// cross-origin rules. Start the sandbox edge with
-// EDGE_CONSOLE_ORIGIN=https://site.example.test for that part.
+// dashboard-live.test.cjs sends real calls from Try it to a private API.
 "use strict";
 const fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict");
 const { JSDOM, VirtualConsole } = require(process.env.JSDOM || "jsdom");
 const root = path.resolve(__dirname, ".."), { ops } = require("../tools/contracts.cjs"), Samples = require("../api-samples.js"), Tester = require("../api-tester.js");
-const PAGES = ["index.html", "quickstart.html", "api-reference.html", "beta.html", "incoming-webhooks.html", "outgoing-webhooks.html"], ACCOUNT = ["signin.html", "signup.html", "dashboard.html", "manage.html"], ALL = [...PAGES, ...ACCOUNT];
+const PAGES = ["index.html", "quickstart.html", "sandbox.html", "api-reference.html", "beta.html", "incoming-webhooks.html", "outgoing-webhooks.html"], ACCOUNT = ["signin.html", "signup.html", "dashboard.html", "manage.html"], ALL = [...PAGES, ...ACCOUNT];
 const text = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const problems = [];
 function open(file, hash = "", { fetcher } = {}) {
@@ -51,7 +48,7 @@ const results = [], test = async (name, fn) => { await fn(); results.push(name);
     }
     assert.ok(n > 300);
   });
-  await test("all pages: the same six guides, one title, labels, an account area and no inline code", () => {
+  await test("all pages: the same seven guides, one title, labels, an account area and no inline code", () => {
     for (const p of ALL) {
       const { $, $$ } = open(p);
       assert.ok($("#session"), p + ": account area"); const guides = PAGES.includes(p);
@@ -76,7 +73,7 @@ const results = [], test = async (name, fn) => { await fn(); results.push(name);
     set("#finder-input", "create contact"); assert.equal($("#finder li a").getAttribute("href"), "api-reference.html#post-contacts");
     set("#finder-input", "signature"); assert.ok($$("#finder li a").some((a) => a.getAttribute("href") === "outgoing-webhooks.html#signature"));
     set("#finder-input", "zzzz"); assert.match($("#finder [role=status]").textContent, /Nothing matches/);
-    const menu = $(".menu"); assert.equal(menu.hidden, false); menu.click(); assert.equal(menu.getAttribute("aria-expanded"), "true"); assert.equal(w.document.activeElement.textContent, "Close"); assert.ok($("main").inert); assert.equal($(".shade").hidden, false);
+    const menu = $(".menu"); assert.equal(menu.hidden, false); menu.click(); assert.equal(menu.getAttribute("aria-expanded"), "true"); assert.equal(menu.textContent.trim() + w.document.activeElement.textContent.trim(), "", "icons, not words"); assert.equal(menu.getAttribute("aria-label"), "Menu"); assert.equal(w.document.activeElement.getAttribute("aria-label"), "Close menu"); assert.ok($("main").inert); assert.equal($(".shade").hidden, false);
     w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); assert.equal(menu.getAttribute("aria-expanded"), "false"); assert.equal(w.document.activeElement, menu); assert.ok(!$("main").inert);
     assert.equal($$("#tasks+.folds>details").length, 4); for (const h of ["dashboard.html#new-key", "dashboard.html#incoming", "dashboard.html#outgoing", "dashboard.html#beta"]) assert.ok($(`#tasks+.folds a.btn[href="${h}"]`), h); assert.equal($$("#resources+.folds .groups a").length, 9);
   });
@@ -113,9 +110,9 @@ const results = [], test = async (name, fn) => { await fn(); results.push(name);
     $("#get-contacts .route [data-copy]").click(); await Promise.resolve(); assert.equal(copied.at(-1), "/api/v1/contacts");
     const out = open("outgoing-webhooks.html"); for (const [lang] of Samples.LANGUAGES) { out.set("[data-languages] select", lang); assert.match(out.$("[data-languages] code").textContent, /sha256/i); }
   });
-  await test("Try it rules: sandbox addresses only, right key, exact values", () => {
-    for (const bad of ["https://lydiacrm.duckdns.org", "http://x-8080.app.github.dev", "https://app.github.dev.evil.test", "https://evil.test/x.app.github.dev", "https://a:b@x-8080.app.github.dev", "javascript:alert(1)", "https://sandbox.lydiacrm.test", ""]) assert.ok(Tester.sandboxAddress(bad).error, bad);
-    assert.equal(Tester.sandboxAddress("https://name-8080.app.github.dev/api/v1/").origin, "https://name-8080.app.github.dev"); assert.equal(Tester.sandboxAddress("http://127.0.0.1:8080").origin, "http://127.0.0.1:8080");
+  await test("Try it rules: one fixed address, right key, exact values", () => {
+    for (const p of ALL) { const c = /connect-src ([^;"]+)/.exec(text(p))[1]; assert.equal(c, Tester.API, p + ": may ask one address only"); }
+    for (const p of ALL) assert.doesNotMatch(text(p), /app\.github\.dev|What has been tested|hosted sandbox|24 December 2026/i, p);
     assert.match(Tester.checkKey({ stage: "beta" }, "lyd_abcdefghijkl"), /lydb_/); assert.match(Tester.checkKey({ stage: "quickstart" }, "lydb_abcdefghijkl"), /lyd_/); assert.equal(Tester.checkKey({ stage: "beta" }, "lydb_abcdefghijkl"), "");
     const w = open("api-reference.html").w; let n = 0;
     for (const c of w.LydiaContracts) {
@@ -143,31 +140,19 @@ const results = [], test = async (name, fn) => { await fn(); results.push(name);
   await test("Try it: values change the code, errors take focus, writes need a tick, keys are dropped", async () => {
     const calls = [], fetcher = async (url, o) => { calls.push([url, o]); return new Response('{"data":{"id":"x"},"error":null}', { status: 201, headers: { "content-type": "application/json", "x-request-id": "req-12345678" } }); };
     const { w, $, $$, set, pick, tick } = open("api-reference.html", "#post-contacts", { fetcher }), submit = async () => { $("#t-form").dispatchEvent(new w.Event("submit", { cancelable: true, bubbles: true })); await tick(); await tick(); await tick(); };
-    $("#post-contacts [data-try]").click(); pick("input[value=sandbox]"); assert.equal($("#t-connect").hidden, false); assert.equal($("#t-write").hidden, false);
+    $("#post-contacts [data-try]").click(); pick("input[value=send]"); assert.match($("#t-connect .given").textContent, /^https:\/\/lydiacrm\.duckdns\.org$/); assert.ok(!$("#t-connect .given input")); assert.equal($("#t-connect").hidden, false); assert.equal($("#t-write").hidden, false);
     set("#t-body", '{"name":"Bola Test"}'); assert.match($("#tester .codebox code").textContent, /Bola Test/);
-    await submit(); assert.equal(calls.length, 0); assert.equal(w.document.activeElement.id, "t-address"); assert.equal($("#t-address").getAttribute("aria-invalid"), "true");
-    set("#t-address", "https://name-8080.app.github.dev"); set("#t-key", "lyd_" + "a".repeat(30)); await submit(); assert.equal(calls.length, 0); assert.match($("#t-confirm-err").textContent, /Tick this/);
+    await submit(); assert.equal(calls.length, 0); assert.equal(w.document.activeElement.id, "t-key"); assert.equal($("#t-key").getAttribute("aria-invalid"), "true");
+    set("#t-key", "lyd_" + "a".repeat(30)); await submit(); assert.equal(calls.length, 0); assert.match($("#t-confirm-err").textContent, /Tick this/);
     pick("#t-confirm"); set("#t-body", '{"email":"a@example.test"}'); await submit(); assert.equal(calls.length, 0); assert.match($("#t-body-err").textContent, /name: This field is required/);
     set("#t-body", '{"name":"Bola Test"}'); await submit(); assert.equal(calls.length, 1);
-    const [url, o] = calls[0]; assert.equal(url, "https://name-8080.app.github.dev/api/v1/contacts"); assert.equal(o.credentials, "omit"); assert.equal(o.method, "POST"); assert.equal(o.body, '{"name":"Bola Test"}');
-    const t = $("#t-result").textContent; assert.match(t, /Answer from the sandbox/); assert.match(t, /201 Created/); assert.match(t, /\d+ ms/); assert.match(t, /req-12345678/);
+    const [url, o] = calls[0]; assert.equal(url, "https://lydiacrm.duckdns.org/api/v1/contacts"); assert.equal(o.credentials, "omit"); assert.equal(o.method, "POST"); assert.equal(o.body, '{"name":"Bola Test"}');
+    const t = $("#t-result").textContent; assert.match(t, /Answer from the workspace of your key/); assert.match(t, /201 Created/); assert.match(t, /\d+ ms/); assert.match(t, /req-12345678/);
     assert.ok(!$("#tester .codebox code").textContent.includes("aaaa")); $("#t-close").click(); assert.equal($("#t-key").value, ""); assert.equal(w.document.activeElement.dataset.try, "post-contacts");
     assert.equal(w.sessionStorage.length + w.localStorage.length, 0);
-    $("#get-contacts [data-try]").click(); pick("input[value=sandbox]"); assert.equal($("#t-write").hidden, true); assert.ok($$("#t-more .field").length); $("#t-close").click();
-    const fail = await Tester.send(w.LydiaContracts[0], { path: {}, query: {} }, { origin: "http://127.0.0.1:1", key: "x", fetcher: async () => { throw new TypeError("Failed to fetch"); } }); assert.ok(fail.failed); assert.match(fail.text, /may be stopped/); assert.equal(fail.status, undefined);
+    $("#get-contacts [data-try]").click(); pick("input[value=send]"); assert.equal($("#t-write").hidden, true); assert.ok($$("#t-more .field").length); $("#t-close").click();
+    const fail = await Tester.send(w.LydiaContracts[0], { path: {}, query: {} }, { origin: "http://127.0.0.1:1", key: "x", fetcher: async () => { throw new TypeError("Failed to fetch"); } }); assert.ok(fail.failed); assert.match(fail.text, /got no answer/); assert.equal(fail.status, undefined);
     const html = await Tester.send(w.LydiaContracts[0], { path: {}, query: {} }, { origin: "http://127.0.0.1:1", key: "x", fetcher: async () => new Response("<html>", { status: 200, headers: { "content-type": "text/html" } }) }); assert.equal(html.ok, false); assert.match(html.text, /web page/);
-  });
-  if (process.env.LYDIA_SANDBOX_URL && process.env.LYDIA_BETA_KEY) await test("Try it against a real local sandbox: reads, a write, a wrong key and a missing record", async () => {
-    const { w, $, set, pick } = open("api-reference.html", "", { fetcher: require("./browser-fetch.cjs")("https://site.example.test") }), origin = new URL(process.env.LYDIA_SANDBOX_URL).origin, B = process.env.LYDIA_BETA_KEY, Q = process.env.LYDIA_QUICKSTART_KEY;
-    const send = async (id, key, before = () => {}) => {
-      $(`#${id} [data-try]`).click(); pick("input[value=sandbox]"); set("#t-address", origin); set("#t-key", key); before(); if (!$("#t-write").hidden) pick("#t-confirm");
-      $("#t-form").dispatchEvent(new w.Event("submit", { cancelable: true, bubbles: true })); for (let i = 0; i < 200 && $("#t-result").getAttribute("aria-busy"); i++) await new Promise((r) => setTimeout(r, 25));
-      const t = $("#t-result").textContent, row = (k) => [...$("#t-result").querySelectorAll("dt")].find((n) => n.textContent === k)?.nextSibling.textContent; const out = { t, status: row("Status"), time: row("Time"), id: row("Request ID") }; $("#t-close").click(); console.log(`     ${id}: ${out.status}, ${out.time}, request ${out.id}`); return out;
-    };
-    for (const id of ["get-pipelines", "get-tasks", "get-jobs", "get-visits-due", "get-automations"]) { const r = await send(id, B); assert.match(r.status, /^200/); assert.match(r.time, /^\d+ ms$/); assert.match(r.id, /^[\w.-]{8,}$/); }
-    const contacts = await send("get-contacts", Q); assert.match(contacts.status, /^200/); assert.match(contacts.id, /^[\w.-]{8,}$/); assert.match((await send("post-contacts", Q, () => set("#t-body", '{"name":"Try It Check"}'))).status, /^201/);
-    assert.match((await send("post-tasks", B, () => set("#t-body", '{"title":"Try it check"}'))).status, /^201/); assert.match((await send("get-pipelines", "lydb_" + "x".repeat(40))).status, /^401/);
-    assert.match((await send("get-tasks-id", B)).status, /^404/); assert.match((await send("post-visits-id-complete", B)).status, /^403/);
   });
   assert.deepEqual(problems, []);
   console.log(`PASS: ${results.length} groups`);

@@ -21,7 +21,7 @@ function open(address, { site = "https://site.example.test", fetcher, store = {}
   const w = dom.window, real = w.location, keep = () => { for (const k of Object.keys(store)) delete store[k]; for (let i = 0; i < w.localStorage.length; i++) store[w.localStorage.key(i)] = w.localStorage.getItem(w.localStorage.key(i)); };
   const go = (to) => { keep(); went.push(to); };
   w.__at = { get hostname() { return real.hostname; }, get pathname() { return real.pathname; }, get search() { return real.search; }, get href() { return real.href; }, get hash() { return real.hash; }, set hash(h) { real.hash = h; }, replace: go, assign: go };
-  for (const [, src] of html.matchAll(/<script src="([^"]+)">/g)) w.eval(/^(account|account-forms|signin|dashboard|manage)\.js$/.test(src) ? `(function(location){${text(src).replaceAll(API, api)}\n})(window.__at)` : text(src));
+  for (const [, src] of html.matchAll(/<script src="([^"]+)">/g)) w.eval(/^(account|account-forms|signin|dashboard|manage|api-tester)\.js$/.test(src) ? `(function(location){${text(src).replaceAll(API, api)}\n})(window.__at)` : text(src));
   const $ = (s, r = w.document) => r.querySelector(s), $$ = (s, r = w.document) => [...r.querySelectorAll(s)];
   const submit = (s) => { const f = typeof s === "string" ? $(s) : s; f.dispatchEvent(new w.Event("submit", { cancelable: true, bubbles: true })); };
   const press = (label, r) => { const b = $$("button,a", r).find((n) => n.textContent.trim() === label && !n.closest("[hidden]")); if (!b) throw new Error(`No “${label}” in: ${(r || $("main")).textContent.slice(0, 300)}`); b.click(); return b; };

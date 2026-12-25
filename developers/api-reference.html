@@ -1,13 +1,13 @@
 <!doctype html>
 <!-- Built by tools/build.cjs. Edit tools/pages.cjs or tools/contracts.cjs, then build again. -->
-<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://lydiacrm.duckdns.org https://*.app.github.dev http://127.0.0.1:* http://localhost:*; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="description" content="All 68 API calls with fields, limits, errors and code in seven languages."><title>API Reference · LydiaCRM Developers</title><link rel="stylesheet" href="portal.css"></head>
+<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://lydiacrm.duckdns.org; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="description" content="All 68 API calls with fields, limits, errors and code in seven languages."><title>API Reference · LydiaCRM Developers</title><link rel="stylesheet" href="portal.css"></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="top"><button type="button" class="btn quiet icon-btn menu" aria-expanded="false" aria-controls="side" hidden>Menu</button><a class="brand" href="index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="112"><span>Developers</span></a><span class="grow"></span><button type="button" class="btn plain small find-btn" data-find hidden>Search</button><a class="help" href="../docs.html">Help Centre</a><span id="session" class="account" data-is="out"><a class="btn plain small" href="signin.html" data-account>Sign in</a><a class="btn small join" href="signup.html" data-account>Create account</a></span></header>
-<div class="shell"><div class="side" id="side"><div class="side-head"><b>Menu</b><button type="button" class="btn quiet small" data-close-menu>Close</button></div><a class="to-dash" href="dashboard.html" data-account>Dashboard</a><nav aria-label="Developer documentation"><h2>Get started</h2><a href="index.html">Home</a><a href="quickstart.html">Quick Start</a><h2>API</h2><a href="api-reference.html" aria-current="page">API Reference</a><a href="beta.html">Beta</a><h2>Webhooks</h2><a href="incoming-webhooks.html">Incoming Webhooks</a><a href="outgoing-webhooks.html">Outgoing Webhooks</a></nav><h2>Calls</h2><nav class="tree" aria-label="API calls"><details><summary><span>Contacts, tags and sites</span><small>9</small></summary><a href="#get-contacts"><span class="verb get">GET</span><span>List contacts</span></a><a href="#post-contacts"><span class="verb post">POST</span><span>Create a contact</span></a><a href="#get-contacts-id"><span class="verb get">GET</span><span>Read one contact</span></a><a href="#put-contacts-id"><span class="verb put">PUT</span><span>Update a contact</span></a><a href="#get-contacts-id-timeline"><span class="verb get">GET</span><span>Read a contact's timeline</span></a><a href="#get-properties"><span class="verb get">GET</span><span>List service sites</span></a><a href="#post-properties"><span class="verb post">POST</span><span>Create a service site</span></a><a href="#put-properties-id"><span class="verb put">PUT</span><span>Update a service site</span></a><a href="#get-tags"><span class="verb get">GET</span><span>List tags</span></a></details><details><summary><span>Pipeline and deals</span><small>8</small></summary><a href="#get-pipelines"><span class="verb get">GET</span><span>List pipelines</span></a><a href="#post-pipelines"><span class="verb post">POST</span><span>Create a pipeline</span></a><a href="#get-pipelines-id"><span class="verb get">GET</span><span>Read a pipeline</span></a><a href="#put-pipelines-id"><span class="verb put">PUT</span><span>Update a pipeline</span></a><a href="#get-deals"><span class="verb get">GET</span><span>List deals</span></a><a href="#post-deals"><span class="verb post">POST</span><span>Create a deal</span></a><a href="#get-deals-id"><span class="verb get">GET</span><span>Read one deal</span></a><a href="#put-deals-id"><span class="verb put">PUT</span><span>Update or move a deal</span></a></details><details><summary><span>Tasks</span><small>8</small></summary><a href="#get-tasks"><span class="verb get">GET</span><span>List tasks</span></a><a href="#post-tasks"><span class="verb post">POST</span><span>Create a task</span></a><a href="#get-tasks-id"><span class="verb get">GET</span><span>Read one task</span></a><a href="#put-tasks-id"><span class="verb put">PUT</span><span>Update a task</span></a><a href="#put-tasks-id-status"><span class="verb put">PUT</span><span>Change a task's status</span></a><a href="#put-tasks-id-assignee"><span class="verb put">PUT</span><span>Assign a task</span></a><a href="#get-tasks-id-dependencies"><span class="verb get">GET</span><span>List what a task waits on</span></a><a href="#post-tasks-id-dependencies"><span class="verb post">POST</span><span>Add a dependency</span></a></details><details><summary><span>Work and AI Work</span><small>4</small></summary><a href="#get-action-center"><span class="verb get">GET</span><span>Read the Action Center</span></a><a href="#get-ai-work"><span class="verb get">GET</span><span>Read open AI Work</span></a><a href="#get-ai-work-history"><span class="verb get">GET</span><span>Read AI Work history</span></a><a href="#get-ai-work-id"><span class="verb get">GET</span><span>Read one AI Work item</span></a></details><details><summary><span>Requests and support</span><small>8</small></summary><a href="#get-service-requests"><span class="verb get">GET</span><span>List service requests</span></a><a href="#get-service-requests-id"><span class="verb get">GET</span><span>Read one service request</span></a><a href="#put-service-requests-id"><span class="verb put">PUT</span><span>Change a request's status</span></a><a href="#get-tickets"><span class="verb get">GET</span><span>List support tickets</span></a><a href="#post-tickets"><span class="verb post">POST</span><span>Create a support ticket</span></a><a href="#get-tickets-id"><span class="verb get">GET</span><span>Read one ticket</span></a><a href="#patch-tickets-id"><span class="verb patch">PATCH</span><span>Update a ticket</span></a><a href="#post-forms-id-submissions-submission-request"><span class="verb post">POST</span><span>Turn a submission into a request</span></a></details><details><summary><span>Forms and bookings</span><small>5</small></summary><a href="#get-forms"><span class="verb get">GET</span><span>List forms</span></a><a href="#get-forms-id"><span class="verb get">GET</span><span>Read one form</span></a><a href="#get-forms-id-submissions"><span class="verb get">GET</span><span>List form submissions</span></a><a href="#get-appointment-types"><span class="verb get">GET</span><span>List appointment types</span></a><a href="#get-appointments"><span class="verb get">GET</span><span>List appointments</span></a></details><details><summary><span>Jobs and visits</span><small>11</small></summary><a href="#get-jobs"><span class="verb get">GET</span><span>List jobs</span></a><a href="#post-jobs"><span class="verb post">POST</span><span>Create a job</span></a><a href="#get-jobs-id"><span class="verb get">GET</span><span>Read one job</span></a><a href="#put-jobs-id"><span class="verb put">PUT</span><span>Update a job</span></a><a href="#get-jobs-id-dispatch-eligibility"><span class="verb get">GET</span><span>Check who can do a job</span></a><a href="#post-jobs-id-visits"><span class="verb post">POST</span><span>Schedule a visit</span></a><a href="#get-visits-unassigned"><span class="verb get">GET</span><span>List unassigned visits</span></a><a href="#get-visits-due"><span class="verb get">GET</span><span>List repeat visits that could not be booked</span></a><a href="#put-visits-id"><span class="verb put">PUT</span><span>Move or reassign a visit</span></a><a href="#post-visits-id-complete"><span class="verb post">POST</span><span>Complete a visit</span></a><a href="#put-visits-id-notes"><span class="verb put">PUT</span><span>Edit a visit's notes</span></a></details><details><summary><span>Quotes and invoices</span><small>11</small></summary><a href="#get-quotes"><span class="verb get">GET</span><span>List quotes</span></a><a href="#post-quotes"><span class="verb post">POST</span><span>Create a quote draft</span></a><a href="#get-quotes-id"><span class="verb get">GET</span><span>Read one quote</span></a><a href="#put-quotes-id"><span class="verb put">PUT</span><span>Update a quote draft</span></a><a href="#get-quotes-id-acceptance-evidence"><span class="verb get">GET</span><span>Download acceptance evidence</span></a><a href="#get-invoices"><span class="verb get">GET</span><span>List invoices</span></a><a href="#post-invoices"><span class="verb post">POST</span><span>Create an invoice draft</span></a><a href="#get-invoices-id"><span class="verb get">GET</span><span>Read one invoice</span></a><a href="#put-invoices-id"><span class="verb put">PUT</span><span>Update an invoice draft</span></a><a href="#get-jobs-ready-to-invoice"><span class="verb get">GET</span><span>List work that is ready to bill</span></a><a href="#post-jobs-ready-to-invoice-generate"><span class="verb post">POST</span><span>Create invoice drafts for finished work</span></a></details><details><summary><span>Automation visibility</span><small>4</small></summary><a href="#get-automations"><span class="verb get">GET</span><span>List automations</span></a><a href="#get-automations-id"><span class="verb get">GET</span><span>Read one automation</span></a><a href="#get-automations-id-runs"><span class="verb get">GET</span><span>List an automation's runs</span></a><a href="#get-automations-runs-run-id"><span class="verb get">GET</span><span>Read one run</span></a></details></nav></div>
+<header class="top"><button type="button" class="btn plain icon-btn menu" aria-expanded="false" aria-controls="side" aria-label="Menu" hidden><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6.5h16M4 12h16M4 17.500h16"/></svg></button><a class="brand" href="index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="112"><span>Developers</span></a><span class="grow"></span><button type="button" class="btn plain small find-btn" data-find hidden>Search</button><a class="help" href="../docs.html">Help Centre</a><span id="session" class="account" data-is="out"><a class="btn plain small" href="signin.html" data-account>Sign in</a><a class="btn small join" href="signup.html" data-account>Create account</a></span></header>
+<div class="shell"><div class="side" id="side"><div class="side-head"><b>Menu</b><button type="button" class="btn plain icon-btn" data-close-menu aria-label="Close menu"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><a class="to-dash" href="dashboard.html" data-account>Dashboard</a><nav aria-label="Developer documentation"><h2>Get started</h2><a href="index.html">Home</a><a href="quickstart.html">Quick Start</a><a href="sandbox.html">Sandbox</a><h2>API</h2><a href="api-reference.html" aria-current="page">API Reference</a><a href="beta.html">Beta</a><h2>Webhooks</h2><a href="incoming-webhooks.html">Incoming Webhooks</a><a href="outgoing-webhooks.html">Outgoing Webhooks</a></nav><h2>Calls</h2><nav class="tree" aria-label="API calls"><details><summary><span>Contacts, tags and sites</span><small>9</small></summary><a href="#get-contacts"><span class="verb get">GET</span><span>List contacts</span></a><a href="#post-contacts"><span class="verb post">POST</span><span>Create a contact</span></a><a href="#get-contacts-id"><span class="verb get">GET</span><span>Read one contact</span></a><a href="#put-contacts-id"><span class="verb put">PUT</span><span>Update a contact</span></a><a href="#get-contacts-id-timeline"><span class="verb get">GET</span><span>Read a contact's timeline</span></a><a href="#get-properties"><span class="verb get">GET</span><span>List service sites</span></a><a href="#post-properties"><span class="verb post">POST</span><span>Create a service site</span></a><a href="#put-properties-id"><span class="verb put">PUT</span><span>Update a service site</span></a><a href="#get-tags"><span class="verb get">GET</span><span>List tags</span></a></details><details><summary><span>Pipeline and deals</span><small>8</small></summary><a href="#get-pipelines"><span class="verb get">GET</span><span>List pipelines</span></a><a href="#post-pipelines"><span class="verb post">POST</span><span>Create a pipeline</span></a><a href="#get-pipelines-id"><span class="verb get">GET</span><span>Read a pipeline</span></a><a href="#put-pipelines-id"><span class="verb put">PUT</span><span>Update a pipeline</span></a><a href="#get-deals"><span class="verb get">GET</span><span>List deals</span></a><a href="#post-deals"><span class="verb post">POST</span><span>Create a deal</span></a><a href="#get-deals-id"><span class="verb get">GET</span><span>Read one deal</span></a><a href="#put-deals-id"><span class="verb put">PUT</span><span>Update or move a deal</span></a></details><details><summary><span>Tasks</span><small>8</small></summary><a href="#get-tasks"><span class="verb get">GET</span><span>List tasks</span></a><a href="#post-tasks"><span class="verb post">POST</span><span>Create a task</span></a><a href="#get-tasks-id"><span class="verb get">GET</span><span>Read one task</span></a><a href="#put-tasks-id"><span class="verb put">PUT</span><span>Update a task</span></a><a href="#put-tasks-id-status"><span class="verb put">PUT</span><span>Change a task's status</span></a><a href="#put-tasks-id-assignee"><span class="verb put">PUT</span><span>Assign a task</span></a><a href="#get-tasks-id-dependencies"><span class="verb get">GET</span><span>List what a task waits on</span></a><a href="#post-tasks-id-dependencies"><span class="verb post">POST</span><span>Add a dependency</span></a></details><details><summary><span>Work and AI Work</span><small>4</small></summary><a href="#get-action-center"><span class="verb get">GET</span><span>Read the Action Center</span></a><a href="#get-ai-work"><span class="verb get">GET</span><span>Read open AI Work</span></a><a href="#get-ai-work-history"><span class="verb get">GET</span><span>Read AI Work history</span></a><a href="#get-ai-work-id"><span class="verb get">GET</span><span>Read one AI Work item</span></a></details><details><summary><span>Requests and support</span><small>8</small></summary><a href="#get-service-requests"><span class="verb get">GET</span><span>List service requests</span></a><a href="#get-service-requests-id"><span class="verb get">GET</span><span>Read one service request</span></a><a href="#put-service-requests-id"><span class="verb put">PUT</span><span>Change a request's status</span></a><a href="#get-tickets"><span class="verb get">GET</span><span>List support tickets</span></a><a href="#post-tickets"><span class="verb post">POST</span><span>Create a support ticket</span></a><a href="#get-tickets-id"><span class="verb get">GET</span><span>Read one ticket</span></a><a href="#patch-tickets-id"><span class="verb patch">PATCH</span><span>Update a ticket</span></a><a href="#post-forms-id-submissions-submission-request"><span class="verb post">POST</span><span>Turn a submission into a request</span></a></details><details><summary><span>Forms and bookings</span><small>5</small></summary><a href="#get-forms"><span class="verb get">GET</span><span>List forms</span></a><a href="#get-forms-id"><span class="verb get">GET</span><span>Read one form</span></a><a href="#get-forms-id-submissions"><span class="verb get">GET</span><span>List form submissions</span></a><a href="#get-appointment-types"><span class="verb get">GET</span><span>List appointment types</span></a><a href="#get-appointments"><span class="verb get">GET</span><span>List appointments</span></a></details><details><summary><span>Jobs and visits</span><small>11</small></summary><a href="#get-jobs"><span class="verb get">GET</span><span>List jobs</span></a><a href="#post-jobs"><span class="verb post">POST</span><span>Create a job</span></a><a href="#get-jobs-id"><span class="verb get">GET</span><span>Read one job</span></a><a href="#put-jobs-id"><span class="verb put">PUT</span><span>Update a job</span></a><a href="#get-jobs-id-dispatch-eligibility"><span class="verb get">GET</span><span>Check who can do a job</span></a><a href="#post-jobs-id-visits"><span class="verb post">POST</span><span>Schedule a visit</span></a><a href="#get-visits-unassigned"><span class="verb get">GET</span><span>List unassigned visits</span></a><a href="#get-visits-due"><span class="verb get">GET</span><span>List repeat visits that could not be booked</span></a><a href="#put-visits-id"><span class="verb put">PUT</span><span>Move or reassign a visit</span></a><a href="#post-visits-id-complete"><span class="verb post">POST</span><span>Complete a visit</span></a><a href="#put-visits-id-notes"><span class="verb put">PUT</span><span>Edit a visit's notes</span></a></details><details><summary><span>Quotes and invoices</span><small>11</small></summary><a href="#get-quotes"><span class="verb get">GET</span><span>List quotes</span></a><a href="#post-quotes"><span class="verb post">POST</span><span>Create a quote draft</span></a><a href="#get-quotes-id"><span class="verb get">GET</span><span>Read one quote</span></a><a href="#put-quotes-id"><span class="verb put">PUT</span><span>Update a quote draft</span></a><a href="#get-quotes-id-acceptance-evidence"><span class="verb get">GET</span><span>Download acceptance evidence</span></a><a href="#get-invoices"><span class="verb get">GET</span><span>List invoices</span></a><a href="#post-invoices"><span class="verb post">POST</span><span>Create an invoice draft</span></a><a href="#get-invoices-id"><span class="verb get">GET</span><span>Read one invoice</span></a><a href="#put-invoices-id"><span class="verb put">PUT</span><span>Update an invoice draft</span></a><a href="#get-jobs-ready-to-invoice"><span class="verb get">GET</span><span>List work that is ready to bill</span></a><a href="#post-jobs-ready-to-invoice-generate"><span class="verb post">POST</span><span>Create invoice drafts for finished work</span></a></details><details><summary><span>Automation visibility</span><small>4</small></summary><a href="#get-automations"><span class="verb get">GET</span><span>List automations</span></a><a href="#get-automations-id"><span class="verb get">GET</span><span>Read one automation</span></a><a href="#get-automations-id-runs"><span class="verb get">GET</span><span>List an automation's runs</span></a><a href="#get-automations-runs-run-id"><span class="verb get">GET</span><span>Read one run</span></a></details></nav></div>
 <main class="content" id="main" tabindex="-1">
 <section id="operations" class="dir" aria-label="All API calls"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Developers</a></li><li aria-current="page">API Reference</li></ol></nav><h1>API Reference</h1><p class="lead">Every call with its own fields, limits, errors and code in seven languages. 4 are Quick Start, for every workspace, and 64 are Beta, for workspaces that <a href="beta.html#start">turn Beta on</a>.</p>
 <dl class="about"><div><dt>Purpose</dt><dd>To look up exactly what each call needs and what it gives back.</dd></div><div><dt>Use it when</dt><dd>You know what you want to do and need the address, the fields or the code for it.</dd></div><div><dt>How it works</dt><dd>Search or filter the list, then open a call. Each one starts with its purpose, then lists its fields and errors, with code beside them.</dd></div></dl>
-<p>Addresses start with the one where you sign in to LydiaCRM. New here? <a href="quickstart.html">Make your first request</a>.</p>
+<p>Every address starts with <code>https://lydiacrm.duckdns.org</code>. New here? <a href="quickstart.html">Make your first request</a>.</p>
 <div class="tools" hidden><label for="api-find">Search<input id="api-find" type="search" autocomplete="off" placeholder="Contact, quote, /jobs…"></label><label for="api-stage">Status<select id="api-stage" data-pick="Status"><option value="all">All</option><option value="quickstart">Quick Start</option><option value="beta">Beta</option></select></label><label for="api-method">Method<select id="api-method" data-pick="Method"><option value="all">All</option><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option></select></label></div>
 <p id="api-count" role="status" class="muted"></p>
 <p id="api-empty" hidden>No call matches. <button type="button" class="btn quiet small" id="api-reset">Clear the filters</button></p>
@@ -119,7 +119,7 @@
     &quot;total&quot;: 8
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-contacts" aria-labelledby="t-post-contacts">
@@ -189,7 +189,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-contacts-id" aria-labelledby="t-get-contacts-id">
@@ -247,7 +247,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-contacts-id" aria-labelledby="t-put-contacts-id">
@@ -320,7 +320,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-contacts-id-timeline" aria-labelledby="t-get-contacts-id-timeline">
@@ -362,7 +362,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/contacts/11111111-1111-
     &quot;count&quot;: 1
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-properties" aria-labelledby="t-get-properties">
@@ -408,7 +408,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/properties&quot; \
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-properties" aria-labelledby="t-post-properties">
@@ -462,7 +462,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-properties-id" aria-labelledby="t-put-properties-id">
@@ -518,7 +518,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-tags" aria-labelledby="t-get-tags">
@@ -560,7 +560,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/tags&quot; \
     &quot;count&quot;: 3
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-pipelines" aria-labelledby="t-get-pipelines">
@@ -606,7 +606,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/pipelines&quot; \
     &quot;count&quot;: 1
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-pipelines" aria-labelledby="t-post-pipelines">
@@ -673,7 +673,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-pipelines-id" aria-labelledby="t-get-pipelines-id">
@@ -716,7 +716,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/pipelines/33333333-3333-4333-
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-pipelines-id" aria-labelledby="t-put-pipelines-id">
@@ -791,7 +791,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-deals" aria-labelledby="t-get-deals">
@@ -836,7 +836,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/deals&quot; \
     &quot;count&quot;: 1
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-deals" aria-labelledby="t-post-deals">
@@ -885,7 +885,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-deals-id" aria-labelledby="t-get-deals-id">
@@ -923,7 +923,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/deals/99999999-9999-4999-8999
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-deals-id" aria-labelledby="t-put-deals-id">
@@ -973,7 +973,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-tasks" aria-labelledby="t-get-tasks">
@@ -1034,7 +1034,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/tasks&quot; \
     &quot;total&quot;: 4
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-tasks" aria-labelledby="t-post-tasks">
@@ -1090,7 +1090,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-tasks-id" aria-labelledby="t-get-tasks-id">
@@ -1136,7 +1136,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/tasks/44444444-4444-4444-8444
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-tasks-id" aria-labelledby="t-put-tasks-id">
@@ -1192,7 +1192,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-tasks-id-status" aria-labelledby="t-put-tasks-id-status">
@@ -1246,7 +1246,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-tasks-id-assignee" aria-labelledby="t-put-tasks-id-assignee">
@@ -1299,7 +1299,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-tasks-id-dependencies" aria-labelledby="t-get-tasks-id-dependencies">
@@ -1332,7 +1332,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/tasks/44444444-4444-4444-8444
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-tasks-id-dependencies" aria-labelledby="t-post-tasks-id-dependencies">
@@ -1370,7 +1370,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-action-center" aria-labelledby="t-get-action-center">
@@ -1415,7 +1415,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/action-center&quot; \
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-ai-work" aria-labelledby="t-get-ai-work">
@@ -1491,7 +1491,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/action-center&quot; \
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-ai-work-history" aria-labelledby="t-get-ai-work-history">
@@ -1517,7 +1517,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/ai/work/history&quot; \
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-ai-work-id" aria-labelledby="t-get-ai-work-id">
@@ -1581,7 +1581,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/ai/work/bbbbbbbb-bbbb-4bbb-8b
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-service-requests" aria-labelledby="t-get-service-requests">
@@ -1625,7 +1625,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/service-requests&quot; 
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-service-requests-id" aria-labelledby="t-get-service-requests-id">
@@ -1665,7 +1665,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/service-requests/cccccccc-ccc
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-service-requests-id" aria-labelledby="t-put-service-requests-id">
@@ -1712,7 +1712,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-tickets" aria-labelledby="t-get-tickets">
@@ -1767,7 +1767,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/tickets&quot; \
     &quot;total&quot;: 1
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-tickets" aria-labelledby="t-post-tickets">
@@ -1824,7 +1824,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-tickets-id" aria-labelledby="t-get-tickets-id">
@@ -1896,7 +1896,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/tickets/dddddddd-dddd-4ddd-8d
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="patch-tickets-id" aria-labelledby="t-patch-tickets-id">
@@ -1952,7 +1952,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-forms-id-submissions-submission-request" aria-labelledby="t-post-forms-id-submissions-submission-request">
@@ -1987,7 +1987,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-forms" aria-labelledby="t-get-forms">
@@ -2035,7 +2035,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/forms&quot; \
     &quot;count&quot;: 1
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-forms-id" aria-labelledby="t-get-forms-id">
@@ -2080,7 +2080,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/forms/eeeeeeee-eeee-4eee-8eee
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-forms-id-submissions" aria-labelledby="t-get-forms-id-submissions">
@@ -2127,7 +2127,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/forms/eeeeeeee-eeee-4ee
     &quot;total&quot;: 1
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-appointment-types" aria-labelledby="t-get-appointment-types">
@@ -2185,7 +2185,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/appointment-types&quot; \
     &quot;count&quot;: 1
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-appointments" aria-labelledby="t-get-appointments">
@@ -2229,7 +2229,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/appointments&quot; \
     &quot;count&quot;: 1
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-jobs" aria-labelledby="t-get-jobs">
@@ -2330,7 +2330,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/jobs&quot; \
     &quot;total&quot;: 4
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-jobs" aria-labelledby="t-post-jobs">
@@ -2436,7 +2436,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-jobs-id" aria-labelledby="t-get-jobs-id">
@@ -2529,7 +2529,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/jobs/55555555-5555-4555-8555-
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-jobs-id" aria-labelledby="t-put-jobs-id">
@@ -2627,7 +2627,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-jobs-id-dispatch-eligibility" aria-labelledby="t-get-jobs-id-dispatch-eligibility">
@@ -2667,7 +2667,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/jobs/55555555-5555-4555
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-jobs-id-visits" aria-labelledby="t-post-jobs-id-visits">
@@ -2738,7 +2738,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-visits-unassigned" aria-labelledby="t-get-visits-unassigned">
@@ -2767,7 +2767,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/visits/unassigned&quot;
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-visits-due" aria-labelledby="t-get-visits-due">
@@ -2792,7 +2792,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/visits/due&quot; \
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-visits-id" aria-labelledby="t-put-visits-id">
@@ -2862,7 +2862,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-visits-id-complete" aria-labelledby="t-post-visits-id-complete">
@@ -2899,7 +2899,7 @@ JSON</code></pre></div>
   },
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-visits-id-notes" aria-labelledby="t-put-visits-id-notes">
@@ -2934,7 +2934,7 @@ JSON</code></pre></div>
   },
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-quotes" aria-labelledby="t-get-quotes">
@@ -3031,7 +3031,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/quotes&quot; \
     &quot;total&quot;: 2
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-quotes" aria-labelledby="t-post-quotes">
@@ -3135,7 +3135,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-quotes-id" aria-labelledby="t-get-quotes-id">
@@ -3242,7 +3242,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/quotes/12121212-1212-4212-821
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-quotes-id" aria-labelledby="t-put-quotes-id">
@@ -3346,7 +3346,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-quotes-id-acceptance-evidence" aria-labelledby="t-get-quotes-id-acceptance-evidence">
@@ -3375,7 +3375,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/quotes/12121212-1212-4212-821
   },
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-invoices" aria-labelledby="t-get-invoices">
@@ -3463,7 +3463,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/invoices&quot; \
     &quot;total&quot;: 3
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-invoices" aria-labelledby="t-post-invoices">
@@ -3558,7 +3558,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-invoices-id" aria-labelledby="t-get-invoices-id">
@@ -3660,7 +3660,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/invoices/13131313-1313-4313-8
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="put-invoices-id" aria-labelledby="t-put-invoices-id">
@@ -3756,7 +3756,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-jobs-ready-to-invoice" aria-labelledby="t-get-jobs-ready-to-invoice">
@@ -3818,7 +3818,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/jobs/ready-to-invoice&quot; \
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="post-jobs-ready-to-invoice-generate" aria-labelledby="t-post-jobs-ready-to-invoice-generate">
@@ -3870,7 +3870,7 @@ JSON</code></pre></div>
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-automations" aria-labelledby="t-get-automations">
@@ -3937,7 +3937,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/automations&quot; \
     &quot;count&quot;: 1
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-automations-id" aria-labelledby="t-get-automations-id">
@@ -4001,7 +4001,7 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/automations/14141414-1414-441
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-automations-id-runs" aria-labelledby="t-get-automations-id-runs">
@@ -4063,7 +4063,7 @@ curl --fail-with-body --get &quot;$LYDIA_BASE_URL/api/v1/automations/14141414-14
     &quot;count&quot;: 2
   }
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article>
 <article class="op" id="get-automations-runs-run-id" aria-labelledby="t-get-automations-runs-run-id">
@@ -4215,25 +4215,24 @@ curl --fail-with-body &quot;$LYDIA_BASE_URL/api/v1/automations/runs/15151515-151
   &quot;error&quot;: null,
   &quot;meta&quot;: null
 }</code></pre></div>
-<p class="muted">Recorded from a sandbox with fake data on 24 December 2026. IDs and names are examples.</p>
+<p class="muted">Example data. The IDs and names are made up.</p>
 </div>
 </article></section>
 <dialog id="tester" aria-labelledby="t-title"><form id="t-form" novalidate>
-<div class="t-head"><h2 id="t-title" tabindex="-1">Try it</h2><button type="button" class="btn quiet small" id="t-close">Close</button></div>
+<div class="t-head"><h2 id="t-title" tabindex="-1">Try it</h2><button type="button" class="btn plain icon-btn" id="t-close" aria-label="Close Try it"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="t-grid"><div>
 <p><code id="t-route"></code></p>
 <fieldset class="box"><legend class="sr">What should happen</legend>
 <label class="choice"><input type="radio" name="t-mode" value="simulate" checked><span>Simulate<small>Nothing is sent. You see the example answer from the reference.</small></span></label>
-<label class="choice"><input type="radio" name="t-mode" value="sandbox"><span>Send to a sandbox<small>A real request, to a sandbox with fake data. Live workspaces are refused.</small></span></label></fieldset>
+<label class="choice"><input type="radio" name="t-mode" value="send"><span>Send with my key<small>A real call. It reaches the workspace that the key belongs to, so use one from <a href="sandbox.html">your sandbox</a> to practise.</small></span></label></fieldset>
 <details class="box" id="t-connect" open hidden><summary>Authentication</summary>
-<div class="note warn"><p>The hosted Beta sandbox does not accept requests from this website yet, so sending works only with a sandbox that you run and that allows this site. Simulate always works. To call your live workspace, copy the code and run it with your own key.</p><p>Replace the example IDs with IDs from your sandbox.</p></div>
-<div class="field"><label for="t-address">Sandbox address</label><input id="t-address" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://name-8080.app.github.dev" aria-describedby="t-address-err"><span class="err" id="t-address-err"></span></div>
-<div class="field"><label for="t-key" id="t-key-label">Sandbox key</label><input id="t-key" type="password" autocomplete="off" aria-describedby="t-key-about t-key-err"><small id="t-key-about">Needs the permission <code id="t-scope"></code>. The key stays on this page until you close this window. It is not saved, and it never appears in the code.</small><span class="err" id="t-key-err"></span></div></details>
-<details class="box" id="t-path-box" open><summary>Path parameters</summary><div id="t-path"></div></details>
+<div class="field"><span class="lab">Address</span><div class="given"><code>https://lydiacrm.duckdns.org</code></div><small>Already set. It is the same for every workspace, and your key decides which one answers.</small></div>
+<div class="field"><label for="t-key" id="t-key-label">Your key</label><input id="t-key" type="password" autocomplete="off" aria-describedby="t-key-about t-key-err"><small id="t-key-about">Needs the permission <code id="t-scope"></code>. No key yet? <a id="t-make" href="dashboard.html#new-key" target="_blank" rel="noopener" data-account>Create one</a>. The key stays on this page until you close this window. It is not saved, and it never appears in the code.</small><span class="err" id="t-key-err"></span></div></details>
+<details class="box" id="t-path-box" open><summary>Path parameters</summary><p class="muted" id="t-ids" hidden>These are example IDs. For a real answer, use an ID from your own workspace. A call that lists records gives you one.</p><div id="t-path"></div></details>
 <details class="box" id="t-query-box" open><summary>Query parameters</summary><div id="t-query"></div><details id="t-more-box"><summary></summary><div id="t-more"></div></details></details>
 <details class="box" id="t-body-box" open><summary>Body</summary><div class="field"><label for="t-body">JSON</label><textarea id="t-body" rows="12" spellcheck="false" aria-describedby="t-body-err"></textarea><span class="err" id="t-body-err"></span></div><div class="field"><label for="t-add">Add an optional field</label><select id="t-add"></select></div></details>
 <p class="err" id="t-warn" role="status"></p>
-<div id="t-write" hidden><label class="choice"><input type="checkbox" id="t-confirm" aria-describedby="t-confirm-err"><span>I know that this changes data in the sandbox</span></label><span class="err" id="t-confirm-err"></span></div>
+<div id="t-write" hidden><label class="choice"><input type="checkbox" id="t-confirm" aria-describedby="t-confirm-err"><span>I know that this saves a real change in the workspace of this key</span></label><span class="err" id="t-confirm-err"></span></div>
 <div class="actions"><button type="submit" class="btn" id="t-send">Simulate</button><span id="t-status" role="status"></span></div>
 </div><div>
 <div class="codebox"><div class="codebar"><span class="name">Your request</span><span class="said" role="status"></span><button type="button" data-copy>Copy</button></div><pre tabindex="0" aria-label="Code for your request"><code></code></pre></div>
