@@ -53,7 +53,7 @@ html:not(.signed-in) .in-only,.signed-in .out-only{display:none}
 .side.open{position:fixed;z-index:40;inset:0 auto 0 0;width:min(20rem,86vw);overflow:auto;overscroll-behavior:contain;padding:.6rem 1rem 2rem;border:0;box-shadow:0 0 50px rgba(16,38,71,.35)}
 .side-head{display:none;align-items:center;justify-content:space-between;margin-bottom:.8rem;padding-bottom:.6rem;border-bottom:1px solid var(--line);color:var(--navy);font-size:1.05rem}.side.open .side-head{display:flex}
 .side.open nav a{min-height:44px;display:flex;align-items:center}.side.open nav[aria-label=Dashboard]{display:none}.side.open nav[aria-label=Dashboard]+nav{margin:0;padding:0;border:0}
-.shade{position:fixed;z-index:39;inset:0;background:rgba(16,38,71,.45)}.shade[hidden]{display:none}.menu-open,.menu-open body{overflow:hidden}
+.shade{position:fixed;z-index:39;inset:0;background:rgba(16,38,71,.45)}.shade[hidden]{display:none}html.menu-open{overflow:hidden;scrollbar-gutter:stable}.side.open .to-dash{margin-bottom:1.1rem}
 .side h2{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:1.1rem 0 .3rem}.side h2:first-child{margin-top:0}
 .side nav a{display:block;padding:.5rem .7rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.95rem}
 .side nav a:hover{background:var(--wash)}
