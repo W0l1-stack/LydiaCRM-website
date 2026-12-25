@@ -143,7 +143,21 @@
   }
 
   // ----------------------------------------------------------------- new key
-  const families = (everything) => { const by = new Map(); for (const op of beta.operations) { if (!everything && refuses(op.id)) continue; if (!by.has(op.family)) by.set(op.family, []); by.get(op.family).push(op); } return by; };
+  // The parts of LydiaCRM that Beta reaches, in the order people think of them.
+  const GROUPS = [
+    ["Customers", ["Contacts, tags and sites", "Requests and support", "Forms and bookings"]],
+    ["Sales and money", ["Pipeline and deals", "Quotes and invoices"]],
+    ["Work", ["Jobs and visits", "Tasks", "Work and AI Work"]],
+    ["Automations", ["Automation visibility"]],
+  ];
+  const familyOf = (op) => titles.get(op.id)?.family || op.family;
+  // [group, [[part, calls], …]], with anything that has no group yet at the end.
+  function grouped(everything) {
+    const by = new Map();
+    for (const op of beta.operations) { if (!everything && refuses(op.id)) continue; const f = familyOf(op); if (!by.has(f)) by.set(f, []); by.get(f).push(op); }
+    const known = GROUPS.flatMap(([, parts]) => parts), rest = [...by.keys()].filter((f) => !known.includes(f));
+    return [...GROUPS, ["More", rest]].map(([name, parts]) => [name, parts.filter((f) => by.has(f)).map((f) => [f, by.get(f)])]).filter(([, parts]) => parts.length);
+  }
   const reads = (op) => op.method === "GET";
   async function newKey() {
     await loadBeta();
@@ -176,16 +190,16 @@
     }
     // One row for each part of LydiaCRM, with the single calls folded inside.
     function betaAccess() {
-      const rows = [...families()].map(([family, ops], i) => {
+      const row = ([family, ops]) => {
         const r = ops.filter(reads).length, c = ops.length - r;
         const level = el("select", { "aria-label": family, "data-family": family, onchange: (e) => { if (e.target.value !== "some") ticks(family).forEach((t) => { const op = ops.find((o) => o.id === t.value); t.checked = e.target.value === "all" || (e.target.value === "read" && reads(op)); }); total(); } },
           el("option", { value: "none" }, "No access"), r ? el("option", { value: "read" }, "Read") : null, c ? el("option", { value: "all" }, r ? "Read and change" : "Change") : null, el("option", { value: "some", hidden: true }, "Chosen calls"));
         return el("li", {}, el("div", {}, el("b", {}, family), level), el("details", {}, el("summary", {}, plural(ops.length, "call"), el("span", { class: "chosen", "data-chosen": family })), ops.map((op) => el("label", { class: "tick" }, el("input", { type: "checkbox", name: "op", value: op.id, "data-of": family, onchange: () => { sync(family, ops); total(); } }), el("span", {}, el("b", {}, nameOf(op.id)), el("small", {}, op.method + " " + op.path.replace("/api/v1", "")))))));
-      });
+      };
       const preset = (label, value) => el("button", { type: "button", class: "btn quiet small", onclick: () => { $$("select[data-family]", form).forEach((s) => { s.value = value === "all" && ![...s.options].some((o) => o.value === "all") ? "read" : value === "read" && ![...s.options].some((o) => o.value === "read") ? "none" : value; s.dispatchEvent(new Event("change")); }); } }, label);
       const allowed = beta.branches.filter((b) => (beta.enrollment.branch_ids || []).includes(b.id));
       return [
-        el("fieldset", {}, el("legend", { tabindex: "-1" }, "What may it do?"), el("p", { class: "hint" }, "Give it only what the tool needs. Everything here is your real data."), el("div", { class: "actions presets" }, preset("Read everything", "read"), preset("Read and change everything", "all"), preset("Clear", "none")), el("ul", { class: "areas" }, rows), el("p", { class: "hint" }, "Finishing a visit and editing its notes aren't listed. Those prove that work was done, so only a signed-in team member can do them.")),
+        el("fieldset", {}, el("legend", { tabindex: "-1" }, "What may it do?"), el("p", { class: "hint" }, "Give it only what the tool needs. Everything here is your real data."), el("div", { class: "actions presets" }, preset("Read everything", "read"), preset("Read and change everything", "all"), preset("Clear", "none")), grouped().map(([group, parts]) => el("div", { class: "area-group" }, el("h3", {}, group), el("ul", { class: "areas" }, parts.map(row)))), el("p", { class: "hint" }, "Finishing a visit and editing its notes aren't listed. Those prove that work was done, so only a signed-in team member can do them.")),
         allowed.length > 1 ? el("fieldset", {}, el("legend", {}, "Which branches?"), allowed.map((b) => el("label", { class: "tick" }, el("input", { type: "checkbox", name: "branch", value: b.id, checked: true }), el("span", {}, b.name)))) : allowed.map((b) => el("input", { type: "hidden", name: "branch", value: b.id })),
         el("div", { class: "field" }, el("label", { for: "key-hours" }, "Stops working after"), el("select", { id: "key-hours", name: "hours" }, [["24", "1 day"], ["168", "7 days"], ["720", "30 days"], ["2160", "90 days"]].map(([v, t]) => el("option", { value: v, selected: v === "720" }, t))), el("small", {}, "Beta keys always end, 90 days at most. You can rotate one before then.")),
       ].flat();
@@ -230,11 +244,19 @@
       }));
     return box;
   }
+  // One drop-down for everything that Beta adds: a group, its parts, their calls.
+  function whatItAdds() {
+    const groups = grouped(true), count = (parts) => parts.reduce((n, [, ops]) => n + ops.length, 0);
+    const line = (op) => el("li", {}, el("a", { href: "api-reference.html#" + op.id }, nameOf(op.id)), refuses(op.id) ? pill("Team members only", "off") : pill(reads(op) ? "Read" : "Change", reads(op) ? "live" : ""));
+    return el("details", { class: "adds" }, el("summary", {}, el("span", {}, el("b", {}, "What Beta adds"), el("small", {}, `${beta.operations.length} calls in ${plural(groups.length, "group")}`))),
+      el("div", { class: "adds-groups" }, groups.map(([group, parts]) => el("details", { name: "adds" }, el("summary", {}, el("span", {}, el("b", {}, group), el("small", {}, parts.length > 1 ? parts.map(([f]) => f).join(" · ") : parts[0][0])), el("span", { class: "count" }, count(parts), el("span", { class: "sr" }, " calls"))),
+        parts.map(([f, ops]) => el("section", {}, el("h3", {}, f), el("ul", {}, ops.map(line))))))));
+  }
   async function betaView() {
     await loadBeta();
     if (!beta) return [head("Beta", "This server doesn't offer Beta calls.")];
     const en = beta.enrollment, on = beta.keys.filter((k) => k.active);
-    const inside = el("section", {}, el("h2", {}, "What Beta adds"), el("ul", { class: "chips" }, [...families(true)].map(([f, ops]) => el("li", {}, f, el("small", {}, plural(ops.length, "call"))))), el("p", {}, el("a", { href: "api-reference.html#beta" }, "See every Beta call")));
+    const inside = whatItAdds();
     const top = head("Beta", `${beta.operations.length} more calls for deals, tasks, jobs, quotes, invoices and automations.`);
     if (!en.enabled) return [top, en.paused ? pausedNote() : null, trial(), el("section", { class: "panel state off" }, turnOn(async () => { location.hash = "new-key-beta"; say("Beta is on. Make your first Beta key."); })), inside];
     const names = beta.branches.filter((b) => (en.branch_ids || []).includes(b.id)).map((b) => b.name), stale = beta.branches.length && !names.length;
