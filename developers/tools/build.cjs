@@ -146,9 +146,12 @@ function page(file, { title, description, body, scripts = [], after = [], csp = 
   // Beside the dashboard's own parts, the guides say that they are guides.
   const guides = `<nav aria-label="Developer documentation"><h2>Guides</h2>${GROUPS.flatMap(([, list]) => list).map(([f, label]) => `<a href="${f}">${ICONS[f]}${/webhooks|^Beta|^Sandbox/i.test(label) ? label.replace("Webhooks", "webhooks") + " guide" : label}</a>`).join("")}</nav>`;
   const views = VIEWS.map(([id, label]) => `<a href="#${id}" data-view="${id}">${ICONS[id]}${label}</a>`).join("");
+  // On a phone: three tabs, and the rest behind three dots.
+  const tab = ([id, label]) => `<a href="#${id}" data-view="${id}">${ICONS[id]}${label}</a>`, inTabs = ["overview", "keys", "activity"];
+  const tabs = `${VIEWS.filter(([id]) => inTabs.includes(id)).map(tab).join("")}<div class="dot-box"><button type="button" class="dots" aria-haspopup="true" aria-expanded="false" aria-label="Webhooks, Beta and account"></button><div class="dot-list" hidden>${VIEWS.filter(([id]) => !inTabs.includes(id)).map(tab).join("")}</div></div>`;
   const side = frame === "dashboard" ? `<nav aria-label="Dashboard"><h2>Your workspace</h2>${views}</nav>${guides}` : `<a class="to-dash" href="dashboard.html" data-account>Dashboard</a>${docs}${sideExtra}`;
   const main = `<main class="content${wide || frame !== "docs" ? "" : " prose-page"}" id="main" tabindex="-1">\n${body}\n</main>`;
-  const middle = frame === "door" ? `<div class="door">${main}</div>` : `<div class="shell"><div class="side" id="side"><div class="side-head"><b>Menu</b><button type="button" class="btn plain icon-btn" data-close-menu aria-label="Close menu">${X}</button></div>${side}</div>\n${frame === "dashboard" ? `<div class="dash-main"><nav class="strip" aria-label="Dashboard sections">${views.replace(/ webhooks</g, "<").replace("API keys", "Keys")}</nav>${main}</div>` : main}</div>`;
+  const middle = frame === "door" ? `<div class="door">${main}</div>` : `<div class="shell"><div class="side" id="side"><div class="side-head"><b>Menu</b><button type="button" class="btn plain icon-btn" data-close-menu aria-label="Close menu">${X}</button></div>${side}</div>\n${frame === "dashboard" ? `<div class="dash-main"><nav class="strip" aria-label="Dashboard sections">${tabs}</nav>${main}</div>` : main}</div>`;
   const menu = frame === "door" ? "" : '<button type="button" class="btn plain icon-btn menu" aria-expanded="false" aria-controls="side" aria-label="Menu">' + BARS + "</button>";
   return `<!doctype html>
 <!-- Built by tools/build.cjs. Edit tools/pages.cjs or tools/contracts.cjs, then build again. -->

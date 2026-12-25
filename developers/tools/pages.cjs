@@ -287,7 +287,7 @@ ${otherSteps}`,
   };
   defs["dashboard.html"] = {
     title: "Dashboard", description: "Your API keys, webhooks and Beta calls.", frame: "dashboard", noindex: true, scripts: ["api-contracts.js"], after: ["account-forms.js", "dashboard.js"],
-    body: `${noScript}<div id="view" aria-busy="true"><h1 class="sr">Dashboard</h1><p class="loading">Opening your dashboard…</p></div>\n<div id="toast" class="toast" role="status" hidden></div>`,
+    body: `${noScript}<div id="view" aria-busy="true"><h1 class="sr">Dashboard</h1><p class="sr">Opening your dashboard…</p><div class="bones"><div aria-hidden="true"><span class="bone title"></span><span class="bone w50"></span><div class="cards stats"><div class="card stat"><span class="bone w50"></span><span class="bone num"></span><span class="bone w70"></span></div><div class="card stat"><span class="bone w50"></span><span class="bone num"></span><span class="bone w70"></span></div><div class="card stat"><span class="bone w50"></span><span class="bone num"></span><span class="bone w70"></span></div><div class="card stat"><span class="bone w50"></span><span class="bone num"></span><span class="bone w70"></span></div></div><div class="cards three"><div class="card"><span class="bone w40"></span><span class="bone w70"></span></div><div class="card"><span class="bone w40"></span><span class="bone w70"></span></div><div class="card"><span class="bone w40"></span><span class="bone w70"></span></div></div></div></div></div>\n<div id="toast" class="toast" role="status" hidden></div>`,
   };
   // The old address of the dashboard. Links to it, with their # part, still work.
   defs["manage.html"] = {

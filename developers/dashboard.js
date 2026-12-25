@@ -39,6 +39,59 @@
     return el("table", {}, el("caption", { class: "sr" }, caption), el("thead", {}, el("tr", {}, heads.map((h) => el("th", { scope: "col" }, h || el("span", { class: "sr" }, "Actions"))))),
       el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c, i) => el("td", { "data-label": heads[i] || null, class: heads[i] ? null : "row-actions" }, c))))));
   }
+  // ------------------------------------------------------- three-dot menus
+  // What is needed now and then waits behind three dots. One is open at a time.
+  let openMenu = null;
+  function dots(button, list) {
+    const items = () => $$("a,button", list), show = (open, back) => { if (open) openMenu?.(false); list.hidden = !open; button.setAttribute("aria-expanded", String(open)); openMenu = open ? show : openMenu === show ? null : openMenu; if (open) { items()[0].focus({ preventScroll: true }); list.scrollIntoView?.({ block: "nearest" }); } else if (back) button.focus(); };
+    button.addEventListener("click", (e) => { e.stopPropagation(); show(list.hidden); });
+    list.addEventListener("click", (e) => { if (e.target.closest("a,button")) show(false, true); });
+    list.addEventListener("keydown", (e) => {
+      const all = items(), i = all.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1 + all.length, Home: 0, End: all.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); all[to % all.length].focus(); } else if (e.key === "Escape") { e.stopPropagation(); show(false, true); } else if (e.key === "Tab") show(false);
+    });
+  }
+  document.addEventListener("click", (e) => { if (openMenu && !e.target.closest(".dot-list")) openMenu(false); });
+  function more(label, ...items) {
+    const list = el("div", { class: "dot-list", role: "menu", "aria-label": label, hidden: true }, items), button = el("button", { type: "button", class: "dots", "aria-haspopup": "menu", "aria-expanded": "false", "aria-label": label });
+    items.flat().filter(Boolean).forEach((i) => i.setAttribute("role", "menuitem")); dots(button, list); return el("div", { class: "dot-box" }, button, list);
+  }
+
+  // ------------------------------------------------- while something loads
+  // Grey shapes where the content will be. They stay for as long as the network
+  // needs, with a line that says so, and never turn into a server error.
+  const bone = (kind) => el("span", { class: "bone " + kind }), many = (n, make) => Array.from({ length: n }, make);
+  const SHAPES = {
+    keys: () => many(2, () => el("div", { class: "panel" }, el("div", { class: "bone-row" }, bone("dot"), el("div", {}, bone("w40"), bone("w25"))), bone("w70"), bone("w50"))),
+    form: () => [el("div", { class: "panel" }, bone("w25"), bone("box"), bone("w40"), bone("box"), bone("btn-bone")), el("div", { class: "panel" }, bone("w40"), bone("w70"))],
+    rows: (n = 6) => el("div", { class: "panel" }, many(n, () => el("div", { class: "bone-row" }, el("div", {}, bone("w50"), bone("w25"))))),
+    stats: () => [el("div", { class: "cards stats" }, many(4, () => el("div", { class: "card stat" }, bone("w50"), bone("num"), bone("w70")))), el("div", { class: "cards three" }, many(3, () => el("div", { class: "card" }, bone("w40"), bone("w70"))))],
+  };
+  const SHAPE = { overview: "stats", keys: "keys", beta: "keys", "new-key": "form", incoming: "form", outgoing: "form", security: "form", activity: "rows", account: "rows" };
+  const bones = (shape) => el("div", { class: "bones" }, el("div", { "aria-hidden": "true" }, SHAPES[shape]()));
+  const passing = (err) => err.code === "offline" || err.status >= 500;
+  // Asks until there is an answer. `tell` gets a line for the person, and the
+  // way to try at once. A refusal, such as a wrong value, is still an error.
+  async function steady(work, tell, alive = () => true) {
+    const slow = setTimeout(() => { if (alive()) tell("Still loading. Your connection looks slow."); }, 6000);
+    try {
+      for (let tries = 0; ; tries++) {
+        try { return await work(); } catch (err) {
+          if (!passing(err) || !alive()) throw err;
+          clearTimeout(slow);
+          await new Promise((next) => {
+            const timer = setTimeout(done, [1500, 3000, 6000, 12000][tries] || 20000); function done() { clearTimeout(timer); removeEventListener("online", done); next(); }
+            addEventListener("online", done);
+            tell(navigator.onLine === false ? "You're offline. This fills in by itself once you're connected." : "Waiting for a connection. This fills in by itself.", done);
+          });
+          if (!alive()) throw err;
+        }
+      }
+    } finally { clearTimeout(slow); }
+  }
+  // The line under the grey shapes.
+  const waiting = (into) => (text, now) => { let line = $(".wait-line", into); if (!line) into.append(line = el("div", { class: "wait-line", role: "status" })); line.replaceChildren(el("span", {}, text), ...(now ? [el("button", { type: "button", class: "btn quiet small", onclick: now }, "Try now")] : [])); };
+
   // Asks before something stops working. Escape and Cancel mean no.
   function sure({ title, text, yes, danger = true }) {
     return new Promise((answer) => {
@@ -51,6 +104,15 @@
   }
   // A key or address that opens something, shown with a button to copy it.
   const copyable = (text, label) => { const b = el("button", { type: "button", class: "btn small", onclick: () => F.copy(text, b) }, label); return el("div", { class: "copy-line" }, el("code", {}, text), b); };
+
+  // An address that works like a password: covered until someone asks for it,
+  // and covered again half a minute later.
+  function covered(address, label) {
+    const cut = address.lastIndexOf("/") + 1, hidden = address.slice(0, cut) + "•".repeat(16), code = el("code", {}, hidden), copy = el("button", { type: "button", class: "btn small", onclick: () => F.copy(address, copy) }, label);
+    let timer = 0; const cover = (on) => { clearTimeout(timer); code.textContent = on ? hidden : address; eye.textContent = on ? "Show" : "Hide"; eye.setAttribute("aria-pressed", String(!on)); if (!on) timer = setTimeout(() => cover(true), 30000); };
+    const eye = el("button", { type: "button", class: "btn quiet small", "aria-pressed": "false", onclick: () => cover(eye.textContent === "Hide") }, "Show");
+    return el("div", { class: "copy-line covered" }, code, el("div", { class: "actions" }, copy, eye));
+  }
 
   // ------------------------------------------------------------- what we know
   const manager = () => ["owner", "admin"].includes(A.state.user.role);
@@ -77,10 +139,9 @@
   const picture = (view, kind = "") => { const p = el("span", { class: "pic " + kind }), i = $(`.side [data-view=${view}] svg`); if (i) p.append(i.cloneNode(true)); return p; };
   function keyCard(k, act = true) {
     const areas = k.beta ? parts(k) : [], fact = (name, value, kind) => el("div", { class: kind || null }, el("dt", {}, name), el("dd", {}, value));
-    return el("li", { class: "key" + (k.on ? "" : " ended") }, el("div", { class: "key-top" }, picture(k.beta ? "beta" : "keys", k.beta ? "beta" : ""), el("div", {}, el("b", {}, k.name), el("code", {}, k.key_prefix + "…")), standing(k)),
+    return el("li", { class: "key" + (k.on ? "" : " ended") }, el("div", { class: "key-top" }, picture(k.beta ? "beta" : "keys", k.beta ? "beta" : ""), el("div", {}, el("b", {}, k.name), el("code", {}, k.key_prefix + "…")), standing(k), act && k.on ? more(`Options for ${k.name}`, doing("Rotate", () => rotate(k), ""), doing("Revoke", () => revoke(k), "stop")) : null),
       el("dl", {}, fact(k.on ? "Can do" : "Could do", k.beta ? `${reach(k)}${areas.length ? ` in ${plural(areas.length, "area")}` : ""}` : reach(k) || "Nothing", "all"), fact("Last used", ago(k.last_used_at)), k.beta ? fact(k.on ? "Works until" : "Ended", day(k.revoked_at || k.expires_at)) : fact("Type", "Quick Start")),
-      areas.length ? el("details", {}, el("summary", {}, "What it can reach"), el("ul", {}, areas.map(([family, level]) => el("li", {}, family, el("span", {}, level))))) : null,
-      act && k.on ? el("div", { class: "key-do" }, doing("Rotate", () => rotate(k), "btn quiet small"), doing("Revoke", () => revoke(k), "btn quiet small stop")) : null);
+      areas.length ? el("details", {}, el("summary", {}, "What it can reach"), el("ul", {}, areas.map(([family, level]) => el("li", {}, family, el("span", {}, level))))) : null);
   }
   const keyCards = (label, list, act) => el("ul", { class: "keys", "aria-label": label }, list.map((k) => keyCard(k, act)));
   function standing(k) {
@@ -307,9 +368,9 @@
     F.work(form, async ({ name }) => { await call("POST", "/webhooks/inbound", { name: name.trim() }); say(`“${name.trim()}” is ready. Copy its address into your tool.`); await route(); });
     const one = (h) => {
       const log = el("div", { class: "log" }), url = new URL(h.url, A.CRM).href;
-      return el("li", { class: "panel hook" }, el("div", { class: "state-line" }, el("div", {}, el("h2", {}, h.name), el("p", {}, h.received_count ? `${plural(h.received_count, "event")} received, the last one ${ago(h.last_received_at).toLowerCase()}.` : "Nothing received yet.")), el("div", { class: "actions" },
-        doing("History", async () => { if (log.childNodes.length) { log.replaceChildren(); return; } const d = await call("GET", `/webhooks/inbound/${h.id}/deliveries`); log.replaceChildren(d.length ? table(`Newest events for ${h.name}`, ["Received", "Size", "Retry key", "Matched a contact"], d.map((x) => [when(x.received_at), plural(x.payload_bytes, "byte"), x.has_idempotency_key ? "Yes" : "No", x.contact_id ? "Yes" : "No"])) : el("p", {}, "Nothing received yet.")); }, "btn quiet small"),
-        doing("Delete", async () => { if (!await sure({ title: `Delete “${h.name}”?`, text: "Anything that posts to this address stops working at once.", yes: "Delete the address" })) return; await call("DELETE", "/webhooks/inbound/" + h.id); say(`“${h.name}” is deleted.`); await route(); }, "btn quiet small stop"))), copyable(url, "Copy the address"), log);
+      return el("li", { class: "panel hook" }, el("div", { class: "state-line keep" }, el("div", {}, el("h2", {}, h.name), el("p", {}, h.received_count ? `${plural(h.received_count, "event")} received, the last one ${ago(h.last_received_at).toLowerCase()}.` : "Nothing received yet.")), more(`Options for ${h.name}`,
+        doing("History", async () => { if (log.childNodes.length) { log.replaceChildren(); return; } const wait = bones("rows"); log.replaceChildren(wait); let d; try { d = await steady(() => call("GET", `/webhooks/inbound/${h.id}/deliveries`), waiting(wait), () => wait.isConnected); } catch (err) { log.replaceChildren(); throw err; } if (!wait.isConnected) return; log.replaceChildren(d.length ? table(`Newest events for ${h.name}`, ["Received", "Size", "Retry key", "Matched a contact"], d.map((x) => [when(x.received_at), plural(x.payload_bytes, "byte"), x.has_idempotency_key ? "Yes" : "No", x.contact_id ? "Yes" : "No"])) : el("p", {}, "Nothing received yet.")); }, ""),
+        doing("Delete", async () => { if (!await sure({ title: `Delete “${h.name}”?`, text: "Anything that posts to this address stops working at once.", yes: "Delete the address" })) return; await call("DELETE", "/webhooks/inbound/" + h.id); say(`“${h.name}” is deleted.`); await route(); }, "stop"))), covered(url, "Copy the address"), log);
     };
     return [head("Incoming webhooks", "Give a form or a tool one private address. What it posts becomes a contact and can start an automation."), trial(), el("section", { class: "panel" }, form, el("p", { class: "muted" }, "Treat the address like a password. ", el("a", { href: "incoming-webhooks.html" }, "How incoming webhooks work"))), hooks.length ? el("ul", { class: "hooks" }, hooks.map(one)) : null];
   }
@@ -329,7 +390,7 @@
       if (hook?.signed && !d.signing_secret && !await sure({ title: "Connect without a signing secret?", text: "Calls stop carrying a signature that your server can check, so it may refuse them.", yes: "Connect without one" })) return;
       await call("POST", "/integrations/connections", { kind: "automation_webhook", provider: d.provider, from: "LydiaCRM Developers", config: { url: d.url, signing_secret: d.signing_secret || "" } }); say("Connected."); await route();
     });
-    const body = hook ? [el("div", { class: "state-line" }, el("div", {}, el("h2", {}, pill("Connected", "live dot"), " " + (TOOLS[hook.provider] || "Your endpoint")), el("p", {}, hook.signed ? "Calls are signed with your secret." : "No signing secret is set, so you can't check who sent a call. Connect again with one to change that.")), doing("Disconnect", async () => { if (!await sure({ title: "Disconnect the endpoint?", text: "“Connected-app request” steps stop delivering. “Send a webhook” calls are no longer signed with your secret, so a server that checks them may refuse them.", yes: "Disconnect" })) return; await call("DELETE", "/integrations/connections/automation_webhook"); say("Disconnected."); await route(); }, "btn quiet small stop")), el("details", {}, el("summary", {}, "Change the address or the secret"), form)] : [el("h2", {}, "Connect your endpoint"), form];
+    const body = hook ? [el("div", { class: "state-line keep" }, el("div", {}, el("h2", {}, pill("Connected", "live dot"), " " + (TOOLS[hook.provider] || "Your endpoint")), el("p", {}, hook.signed ? "Calls are signed with your secret." : "No signing secret is set, so you can't check who sent a call. Connect again with one to change that.")), more("Options for the endpoint", doing("Disconnect", async () => { if (!await sure({ title: "Disconnect the endpoint?", text: "“Connected-app request” steps stop delivering. “Send a webhook” calls are no longer signed with your secret, so a server that checks them may refuse them.", yes: "Disconnect" })) return; await call("DELETE", "/integrations/connections/automation_webhook"); say("Disconnected."); await route(); }, "stop"))), el("details", {}, el("summary", {}, "Change the address or the secret"), form)] : [el("h2", {}, "Connect your endpoint"), form];
     return [head("Outgoing webhooks", "An automation can tell n8n, Make or your own server when something happens."), trial(), el("section", { class: "panel" }, body), el("p", { class: "muted" }, "Then add the step to an automation in LydiaCRM. ", el("a", { href: "outgoing-webhooks.html" }, "How outgoing webhooks work")),
       el("div", { class: "state-line" }, el("h2", {}, "Delivery history"), doing("Refresh", async () => { await route(); say("The history is up to date."); }, "btn quiet small")),
       sent.length ? table("Newest deliveries", ["When", "Result", "Automation", "Detail"], sent.map((d) => [when(d.occurred_at), pill(d.status === "succeeded" ? "Delivered" : d.status[0].toUpperCase() + d.status.slice(1), d.status === "succeeded" ? "live" : "stop"), d.automation_name || "", d.detail || ""])) : el("p", {}, "No deliveries yet.")];
@@ -365,18 +426,22 @@
     const mine = ++turn; let name = location.hash.slice(1); sub = "";
     if (name === "new-key-beta") { name = "new-key"; sub = "beta"; }
     name = OLD[name] || name; if (!VIEWS[name]) name = "overview";
-    $$("[data-view]").forEach((a) => { const on = a.dataset.view === (name === "new-key" ? "keys" : name === "security" ? "account" : name); if (on) { a.setAttribute("aria-current", "page"); if (a.closest(".strip")) a.scrollIntoView?.({ block: "nearest", inline: "center" }); } else a.removeAttribute("aria-current"); });
+    $$("[data-view]").forEach((a) => { const on = a.dataset.view === (name === "new-key" ? "keys" : name === "security" ? "account" : name); if (on) { a.setAttribute("aria-current", "page"); } else a.removeAttribute("aria-current"); });
+    $(".strip .dots")?.classList.toggle("on", Boolean($(".strip .dot-list [aria-current]")));
     const fresh = shown !== location.hash || !view.childNodes.length; if (!fresh) known.clear(); else { view.setAttribute("aria-busy", "true"); toast.hidden = true; }
+    // Quick answers go straight in. Anything slower shows its shape first.
+    let wait = null; const alive = () => mine === turn, shape = () => { if (!alive() || wait) return; wait = bones(SHAPE[name]); view.replaceChildren(el("h1", { class: "sr" }, "Loading"), wait); }, soon = fresh ? setTimeout(shape, 80) : 0;
     let parts;
     try {
       if (!manager() && !OPEN.includes(name)) parts = [head({ keys: "API keys", "new-key": "API keys", beta: "Beta", activity: "Activity" }[name] || "Webhooks"), notManager()];
       else if (!A.state.two_step && !OPEN.includes(name)) parts = security(true);
-      else parts = await VIEWS[name]();
+      else parts = await steady(() => VIEWS[name](), (...line) => { shape(); if (wait) waiting(wait)(...line); }, alive);
     } catch (err) {
-      if (mine !== turn) return;
+      clearTimeout(soon); if (mine !== turn) return;
       if (err instanceof A.Ended) { leave(); return; }
-      parts = [head("This didn't load"), el("p", {}, err.message), doing("Try again", route)];
+      parts = [head("This part isn't available"), el("p", {}, err.message), doing("Try again", route)];
     }
+    clearTimeout(soon);
     if (mine !== turn) return;
     view.replaceChildren(...parts.flat().filter(Boolean)); view.removeAttribute("aria-busy");
     document.title = ($("h1", view)?.textContent || "Dashboard") + " · LydiaCRM Developers";
@@ -394,7 +459,9 @@
     if (changed && !hold) route();
   });
   function begin() {
-    A.ask().then((s) => { if (s?.signed_in) route(); }, (err) => { view.replaceChildren(head("LydiaCRM can't be reached"), el("p", {}, err.message), doing("Try again", async () => begin())); view.removeAttribute("aria-busy"); });
+    const wait = $(".bones", view) || view;
+    steady(() => A.ask(), waiting(wait)).then((s) => { if (s?.signed_in) route(); }, (err) => { view.replaceChildren(head("This part isn't available"), el("p", {}, err.message), doing("Try again", async () => begin())); view.removeAttribute("aria-busy"); });
   }
+  const tabs = $(".strip .dots"); if (tabs) dots(tabs, $(".strip .dot-list"));
   begin();
 })();
