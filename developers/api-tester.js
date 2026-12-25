@@ -27,7 +27,7 @@
   }
   function checkKey(contract, key) {
     if (!key) return "Enter a sandbox key.";
-    if (contract.stage === "beta" && !key.startsWith("lydb_")) return "This call needs a Beta sandbox key, which starts with lydb_.";
+    if (contract.stage === "beta" && !key.startsWith("lydb_")) return "This call needs a Beta key, which starts with lydb_.";
     if (contract.stage !== "beta" && !/^lyd_/.test(key)) return "This call needs a Quick Start key, which starts with lyd_.";
     return /^lydb?_[A-Za-z0-9_-]{10,200}$/.test(key) ? "" : "This key is not complete. Copy it again.";
   }
@@ -157,7 +157,7 @@
     function open(id) {
       c = contracts.get(id); if (!c) return; turn++; busy = false; clearErrors();
       $("#t-title").textContent = c.title; $("#t-route").textContent = c.method + " " + c.path;
-      $("#t-key-label").textContent = c.stage === "beta" ? "Beta sandbox key (lydb_…)" : "Quick Start sandbox key (lyd_…)";
+      $("#t-key-label").textContent = c.stage === "beta" ? "Beta key from the sandbox (lydb_…)" : "Quick Start sandbox key (lyd_…)";
       $("#t-scope").textContent = c.scope;
       const fill = (box, kind, fields) => { box.replaceChildren(...fields.map((f) => fieldRow(kind, f))); };
       $("#t-path-box").hidden = !c.pathParams.length; fill($("#t-path"), "path", c.pathParams);

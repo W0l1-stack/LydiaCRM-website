@@ -3,7 +3,7 @@
   "info": {
     "title": "LydiaCRM API",
     "version": "1.0.0",
-    "description": "Four Quick Start operations for live workspaces and 64 Beta operations that work only in a Beta sandbox. Built from the same contracts as the reference pages."
+    "description": "Four Quick Start operations and 64 Beta operations. Beta works in a workspace whose owner or admin has opted in, with a Beta key. Built from the same contracts as the reference pages."
   },
   "servers": [
     {
@@ -739,17 +739,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -1031,17 +1020,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -1172,17 +1150,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -1318,17 +1285,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "requestBody": {
@@ -1554,17 +1510,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -1785,17 +1730,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "Success",
@@ -1887,17 +1821,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "responses": {
@@ -1993,17 +1916,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "requestBody": {
@@ -2196,17 +2108,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -2329,17 +2230,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -2561,17 +2451,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "search",
@@ -2712,17 +2591,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "requestBody": {
@@ -2901,17 +2769,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -3029,17 +2886,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -3239,17 +3085,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -3465,17 +3300,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -3689,17 +3513,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -3825,17 +3638,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -4056,17 +3858,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -4246,17 +4037,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -4417,17 +4197,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -4540,17 +4309,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -4708,17 +4466,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "responses": {
@@ -4955,17 +4702,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "limit",
@@ -5052,17 +4788,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -5212,17 +4937,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "status",
@@ -5343,17 +5057,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -5463,17 +5166,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -5636,17 +5328,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -5878,17 +5559,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -6079,17 +5749,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -6231,17 +5890,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -6434,17 +6082,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -6600,17 +6237,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "Success",
@@ -6708,17 +6334,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -6847,17 +6462,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -7028,17 +6632,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "Success",
@@ -7148,17 +6741,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "Success",
@@ -7252,17 +6834,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -7610,17 +7181,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -7953,17 +7513,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -8125,17 +7674,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -8384,17 +7922,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -8531,17 +8058,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -8804,17 +8320,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "days",
@@ -8926,17 +8431,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "days",
@@ -9043,17 +8537,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -9273,17 +8756,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -9399,17 +8871,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -9510,17 +8971,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -9759,17 +9209,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "requestBody": {
@@ -10072,17 +9511,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -10259,17 +9687,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -10594,17 +10011,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -10696,17 +10102,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -10966,17 +10361,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "requestBody": {
@@ -11265,17 +10649,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "id",
@@ -11447,17 +10820,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -11769,17 +11131,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "parameters": [
           {
             "name": "contact_id",
@@ -11940,17 +11291,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "requestBody": {
@@ -12148,17 +11488,6 @@
             "BetaKey": []
           }
         ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "Success",
@@ -12275,17 +11604,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -12433,17 +11751,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [
@@ -12641,17 +11948,6 @@
         "security": [
           {
             "BetaKey": []
-          }
-        ],
-        "servers": [
-          {
-            "url": "https://{sandbox}",
-            "description": "A Beta sandbox. These calls are not available in live workspaces.",
-            "variables": {
-              "sandbox": {
-                "default": "sandbox.example.test"
-              }
-            }
           }
         ],
         "parameters": [

@@ -415,7 +415,7 @@ const COMMON_ERRORS = {
     e(403, "forbidden", "API key is not authorized for this operation", "Create a key that has the scope shown above."),
   ],
   beta: [
-    e(401, "unauthorized", "invalid or expired credentials", "Beta keys last 7 days at most and stop when the workspace opts out. Create a new one."),
+    e(401, "unauthorized", "invalid or expired credentials", "Beta keys last 90 days at most and stop when they are revoked. Create a new one."),
     e(403, "forbidden", "API key is not authorized for this operation", "Add this operation to the key. A Quick Start key never works here."),
   ],
   write: [e(402, "trial_expired", "the workspace's trial has ended", "Choose a plan in LydiaCRM. Reads keep working.")],

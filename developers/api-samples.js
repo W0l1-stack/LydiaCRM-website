@@ -41,7 +41,7 @@
     return open + "\n" + entries.map(([k, v]) => pad + key(k) + literal(v, lang, depth + 1)).join(",\n") + (lang === "ruby" ? "" : ",") + "\n" + end + close;
   }
 
-  const note = (c, mark) => (c.refusal ? `${mark} An API key always gets 403 here. A team member does this in LydiaCRM.\n` : c.stage === "beta" ? `${mark} Beta: works in the sandbox only.\n` : "");
+  const note = (c, mark) => (c.refusal ? `${mark} An API key always gets 403 here. A team member does this in LydiaCRM.\n` : c.stage === "beta" ? `${mark} Beta: your workspace opts in first, and the key is a Beta key.\n` : "");
 
   const make = {
     curl(c, p, query, body) {
