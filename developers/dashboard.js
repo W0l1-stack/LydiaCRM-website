@@ -68,7 +68,7 @@
     stats: () => [el("div", { class: "cards stats" }, many(4, () => el("div", { class: "card stat" }, bone("w50"), bone("num"), bone("w70")))), el("div", { class: "cards three" }, many(3, () => el("div", { class: "card" }, bone("w40"), bone("w70"))))],
   };
   const SHAPE = { overview: "stats", keys: "keys", beta: "keys", "new-key": "form", incoming: "form", outgoing: "form", security: "form", activity: "rows", account: "rows" };
-  const bones = (shape) => el("div", { class: "bones" }, el("div", { "aria-hidden": "true" }, SHAPES[shape]()));
+  const bones = (shape, title = true) => el("div", { class: "bones" }, el("div", { "aria-hidden": "true" }, title ? [bone("title"), bone("w70")] : null, SHAPES[shape]()));
   const passing = (err) => err.code === "offline" || err.status >= 500;
   // Asks until there is an answer. `tell` gets a line for the person, and the
   // way to try at once. A refusal, such as a wrong value, is still an error.
@@ -139,7 +139,7 @@
   const picture = (view, kind = "") => { const p = el("span", { class: "pic " + kind }), i = $(`.side [data-view=${view}] svg`); if (i) p.append(i.cloneNode(true)); return p; };
   function keyCard(k, act = true) {
     const areas = k.beta ? parts(k) : [], fact = (name, value, kind) => el("div", { class: kind || null }, el("dt", {}, name), el("dd", {}, value));
-    return el("li", { class: "key" + (k.on ? "" : " ended") }, el("div", { class: "key-top" }, picture(k.beta ? "beta" : "keys", k.beta ? "beta" : ""), el("div", {}, el("b", {}, k.name), el("code", {}, k.key_prefix + "…")), standing(k), act && k.on ? more(`Options for ${k.name}`, doing("Rotate", () => rotate(k), ""), doing("Revoke", () => revoke(k), "stop")) : null),
+    return el("li", { class: "key" + (k.on ? "" : " ended") }, el("div", { class: "key-top" }, picture(k.beta ? "beta" : "keys", k.beta ? "beta" : ""), el("div", {}, el("b", {}, k.name), el("p", {}, el("code", {}, k.key_prefix + "…"), standing(k))), act && k.on ? more(`Options for ${k.name}`, doing("Rotate", () => rotate(k), ""), doing("Revoke", () => revoke(k), "stop")) : null),
       el("dl", {}, fact(k.on ? "Can do" : "Could do", k.beta ? `${reach(k)}${areas.length ? ` in ${plural(areas.length, "area")}` : ""}` : reach(k) || "Nothing", "all"), fact("Last used", ago(k.last_used_at)), k.beta ? fact(k.on ? "Works until" : "Ended", day(k.revoked_at || k.expires_at)) : fact("Type", "Quick Start")),
       areas.length ? el("details", {}, el("summary", {}, "What it can reach"), el("ul", {}, areas.map(([family, level]) => el("li", {}, family, el("span", {}, level))))) : null);
   }
@@ -172,9 +172,9 @@
       const card = (hash, title, big, text) => el("li", {}, el("a", { class: "card stat", href: "#" + hash }, el("span", {}, title), el("b", {}, big), el("small", {}, text)));
       parts.push(el("h2", {}, "Your workspace at a glance"), el("ul", { class: "cards stats" },
         card("keys", "API keys", String(live.length), live.length ? (latest ? "Last used " + ago(latest).toLowerCase() : "Not used yet") : "None yet"),
-        card("incoming", "Incoming webhooks", String(hooks.length), hooks.length ? plural(hooks.reduce((n, h) => n + h.received_count, 0), "event") + " received" : "None yet"),
-        card("outgoing", "Outgoing webhooks", out ? "Connected" : "Off", out ? (out.signed ? "Signed with your secret" : "No signing secret") : "No endpoint yet"),
-        beta && card("beta", "Beta calls", beta.enrollment.paused ? "Paused" : beta.enrollment.enabled ? "On" : "Off", beta.enrollment.enabled ? plural(beta.keys.filter((k) => k.active).length, "active key") : "Deals, jobs, quotes and more")));
+        card("incoming", "Incoming", String(hooks.length), hooks.length ? plural(hooks.reduce((n, h) => n + h.received_count, 0), "event") + " received" : "None yet"),
+        card("outgoing", "Outgoing", out ? "Connected" : "Off", out ? (out.signed ? "Signed with your secret" : "No signing secret") : "No endpoint yet"),
+        beta && card("beta", "Beta", beta.enrollment.paused ? "Paused" : beta.enrollment.enabled ? "On" : "Off", beta.enrollment.enabled ? plural(beta.keys.filter((k) => k.active).length, "active key") : "Deals, jobs, quotes and more")));
     }
     parts.push(el("h2", {}, "Learn"), el("ul", { class: "cards three" }, [["quickstart.html", "Quick Start", "Your first answer in three steps."], ["api-reference.html", "API Reference", "Every call, with code in seven languages."], ["incoming-webhooks.html", "Webhooks", "Bring leads in and send updates out."]].map(([href, t, p]) => el("li", {}, el("a", { class: "card", href }, el("h3", {}, t), el("p", {}, p))))));
     return parts;
@@ -240,7 +240,7 @@
     const choice = (value, title, text, tag, checked) => el("label", { class: "pick-card" }, el("input", { type: "radio", name: "kind", value, checked }), el("span", {}, el("b", {}, title, " ", tag), el("small", {}, text)));
     const access = el("div", { id: "access" });
     form.append(
-      el("div", { class: "field" }, el("label", { for: "key-name" }, "Name"), el("input", { id: "key-name", name: "name", maxlength: "80", required: true, autocomplete: "off", placeholder: "For example: n8n, new leads", "data-need": "Give the key a name, so that you know later what uses it." }), el("small", {}, "Name it after the tool that will use it.")),
+      el("div", { class: "field" }, el("label", { for: "key-name" }, "Name"), el("input", { id: "key-name", name: "name", maxlength: "80", required: true, autocomplete: "off", placeholder: "n8n, new leads", "data-need": "Give the key a name, so that you know later what uses it." }), el("small", {}, "Name it after the tool that will use it.")),
       ...(beta ? [el("fieldset", {}, el("legend", {}, "What should it work with?"), el("div", { class: "pick-cards" },
         choice("standard", "Contacts", "Read and create contacts, and read open AI Work. These calls won't change under you.", pill("Quick Start"), !wantBeta),
         choice("beta", "More of LydiaCRM", "Deals, tasks, jobs, quotes, invoices and more. These calls are new and can still change.", pill("Beta", "beta"), wantBeta)))] : []),
@@ -274,7 +274,7 @@
       const preset = (label, value) => el("button", { type: "button", class: "btn quiet small", onclick: () => { $$("select[data-family]", form).forEach((s) => { s.value = value === "all" && ![...s.options].some((o) => o.value === "all") ? "read" : value === "read" && ![...s.options].some((o) => o.value === "read") ? "none" : value; s.dispatchEvent(new Event("change")); }); } }, label);
       const allowed = beta.branches.filter((b) => (beta.enrollment.branch_ids || []).includes(b.id));
       return [
-        el("fieldset", {}, el("legend", { tabindex: "-1" }, "What may it do?"), el("p", { class: "hint" }, "Give it only what the tool needs. Everything here is your real data."), el("div", { class: "actions presets" }, preset("Read everything", "read"), preset("Read and change everything", "all"), preset("Clear", "none")), grouped().map(([group, parts]) => el("div", { class: "area-group" }, el("h3", {}, group), el("ul", { class: "areas" }, parts.map(row)))), el("p", { class: "hint" }, "Finishing a visit and editing its notes aren't listed. Those prove that work was done, so only a signed-in team member can do them.")),
+        el("fieldset", {}, el("legend", { tabindex: "-1" }, "What may it do?"), el("p", { class: "hint" }, "Give it only what the tool needs. Everything here is your real data."), el("div", { class: "actions presets" }, preset("Read all", "read"), preset("Change all", "all"), preset("Clear", "none")), grouped().map(([group, parts]) => el("div", { class: "area-group" }, el("h3", {}, group), el("ul", { class: "areas" }, parts.map(row)))), el("p", { class: "hint" }, "Finishing a visit and editing its notes aren't listed. Those prove that work was done, so only a signed-in team member can do them.")),
         allowed.length > 1 ? el("fieldset", {}, el("legend", {}, "Which branches?"), allowed.map((b) => el("label", { class: "tick" }, el("input", { type: "checkbox", name: "branch", value: b.id, checked: true }), el("span", {}, b.name)))) : allowed.map((b) => el("input", { type: "hidden", name: "branch", value: b.id })),
         el("div", { class: "field" }, el("label", { for: "key-hours" }, "Stops working after"), el("select", { id: "key-hours", name: "hours" }, [["24", "1 day"], ["168", "7 days"], ["720", "30 days"], ["2160", "90 days"]].map(([v, t]) => el("option", { value: v, selected: v === "720" }, t))), el("small", {}, "Beta keys always end, 90 days at most. You can rotate one before then.")),
       ].flat();
@@ -336,16 +336,17 @@
     if (!en.enabled) return [top, en.paused ? pausedNote() : null, trial(), el("section", { class: "panel state off" }, turnOn(async () => { location.hash = "new-key-beta"; say("Beta is on. Make your first Beta key."); })), inside];
     const names = beta.branches.filter((b) => (en.branch_ids || []).includes(b.id)).map((b) => b.name), stale = beta.branches.length && !names.length;
     const events = await call("GET", "/developer/beta/events").catch(() => []), calls = events.filter((e) => e.operation_id).slice(0, 25);
-    return [top, en.paused ? pausedNote() : null,
-      el("section", { class: "panel state on" }, el("div", { class: "state-line" }, el("div", {}, el("h2", {}, pill(en.paused ? "Paused" : "On", en.paused ? "stop dot" : "live dot"), ` Beta is on in ${A.state.workspace.name}`), el("p", {}, "Since " + when(en.changed_at) + ".")), en.paused ? null : go("Make a Beta key", "new-key-beta")),
-        beta.branches.length ? el("p", {}, stale ? el("b", {}, "You've added branches since Beta was turned on, so choose which ones Beta keys may reach. ") : `Beta keys may reach ${names.length === beta.branches.length && names.length > 1 ? "every branch" : names.join(", ")}. `, beta.branches.length > 1 || stale ? doing(stale ? "Choose branches" : "Change branches", () => changeBranches(names), "btn quiet small") : "") : null),
-      el("h2", {}, "Beta keys"), on.length ? keyCards("Active Beta keys", on.map((k) => ({ ...k, beta: true, on: true }))) : el("p", {}, "None yet. A Beta key does only what you choose for it."),
-      calls.length ? el("details", { class: "older" }, el("summary", {}, "Recent Beta calls"), table("Recent Beta calls", ["When", "Call", "Result", "Request ID"], calls.map((e) => [when(e.occurred_at), nameOf(e.operation_id), e.outcome === "permitted" ? pill("Allowed", "live") : [pill("Refused", "stop"), " " + e.reason.replace(/_/g, " ")], el("code", {}, e.request_id || "")]))) : null,
-      inside,
-      el("section", { class: "panel quiet-end" }, el("div", {}, el("h2", {}, "Turn Beta off"), el("p", {}, "Every Beta key of this workspace stops at once. Quick Start keys and webhooks carry on.")), doing("Turn off Beta", async () => {
-        if (!await sure({ title: "Turn Beta off?", text: on.length ? `${on.length === 1 ? "Your Beta key stops" : `All ${on.length} Beta keys stop`} on the next call, for good. If you turn Beta on again later, you make new ones.` : "You have no active Beta key, so nothing stops working.", yes: "Turn off Beta" })) return;
+    const off = doing("Turn off Beta", async () => {
+        if (!await sure({ title: "Turn Beta off?", text: on.length ? `${on.length === 1 ? "Your Beta key stops" : `All ${on.length} Beta keys stop`} on the next call, for good. If you turn Beta on again later, you make new ones. Quick Start keys and webhooks carry on.` : "You have no active Beta key, so nothing stops working. Quick Start keys and webhooks carry on.", yes: "Turn off Beta" })) return;
         await call("PUT", "/developer/beta/enrollment", { enabled: false, branch_ids: [] }); say("Beta is off."); await route();
-      }, "btn quiet stop"))];
+      }, "stop"), pick = () => changeBranches(names);
+    return [top, en.paused ? pausedNote() : null,
+      el("section", { class: "panel state on" }, el("div", { class: "state-line keep" }, el("div", {}, el("h2", {}, pill(en.paused ? "Paused" : "On", en.paused ? "stop dot" : "live dot"), ` Beta is on in ${A.state.workspace.name}`), el("p", {}, "Since " + when(en.changed_at) + ".")), more("Options for Beta", beta.branches.length > 1 && !stale ? doing("Change branches", pick, "") : null, off)),
+        beta.branches.length ? el("p", {}, stale ? el("b", {}, "You've added branches since Beta was turned on, so choose which ones Beta keys may reach. ") : `Beta keys may reach ${names.length === beta.branches.length && names.length > 1 ? "every branch" : names.join(", ")}.`) : null,
+        en.paused ? null : el("div", { class: "actions" }, stale ? doing("Choose branches", pick) : go("Make a Beta key", "new-key-beta"))),
+      el("h2", {}, "Beta keys"), on.length ? keyCards("Active Beta keys", on.map((k) => ({ ...k, beta: true, on: true }))) : el("p", { class: "none-yet" }, "None yet. A Beta key does only what you choose for it."),
+      calls.length ? el("details", { class: "older" }, el("summary", {}, "Recent Beta calls"), table("Recent Beta calls", ["When", "Call", "Result", "Request ID"], calls.map((e) => [when(e.occurred_at), nameOf(e.operation_id), e.outcome === "permitted" ? pill("Allowed", "live") : [pill("Refused", "stop"), " " + e.reason.replace(/_/g, " ")], el("code", {}, e.request_id || "")]))) : null,
+      inside];
   }
   async function changeBranches(now) {
     const box = el("dialog", { class: "ask", "aria-labelledby": "br-title" }), out = el("p", { class: "form-error", role: "alert" }), active = beta.keys.filter((k) => k.active).length;
@@ -364,12 +365,12 @@
   // ---------------------------------------------------------------- incoming
   async function incoming() {
     const hooks = await read("/webhooks/inbound");
-    const form = el("form", { method: "post", novalidate: true, class: "one-line" }, el("div", { class: "field" }, el("label", { for: "hook-name" }, "Name of the tool or form"), el("input", { id: "hook-name", name: "name", maxlength: "80", required: true, autocomplete: "off", placeholder: "For example: website contact form", "data-need": "Name it after the tool that will post to it." })), el("button", { type: "submit", class: "btn", "data-busy": "Creating…" }, "Create an address"), el("p", { class: "form-error", role: "alert" }));
+    const form = el("form", { method: "post", novalidate: true, class: "one-line" }, el("div", { class: "field" }, el("label", { for: "hook-name" }, "Name of the tool or form"), el("input", { id: "hook-name", name: "name", maxlength: "80", required: true, autocomplete: "off", placeholder: "Website contact form", "data-need": "Name it after the tool that will post to it." })), el("button", { type: "submit", class: "btn", "data-busy": "Creating…" }, "Create an address"), el("p", { class: "form-error", role: "alert" }));
     F.work(form, async ({ name }) => { await call("POST", "/webhooks/inbound", { name: name.trim() }); say(`“${name.trim()}” is ready. Copy its address into your tool.`); await route(); });
     const one = (h) => {
       const log = el("div", { class: "log" }), url = new URL(h.url, A.CRM).href;
       return el("li", { class: "panel hook" }, el("div", { class: "state-line keep" }, el("div", {}, el("h2", {}, h.name), el("p", {}, h.received_count ? `${plural(h.received_count, "event")} received, the last one ${ago(h.last_received_at).toLowerCase()}.` : "Nothing received yet.")), more(`Options for ${h.name}`,
-        doing("History", async () => { if (log.childNodes.length) { log.replaceChildren(); return; } const wait = bones("rows"); log.replaceChildren(wait); let d; try { d = await steady(() => call("GET", `/webhooks/inbound/${h.id}/deliveries`), waiting(wait), () => wait.isConnected); } catch (err) { log.replaceChildren(); throw err; } if (!wait.isConnected) return; log.replaceChildren(d.length ? table(`Newest events for ${h.name}`, ["Received", "Size", "Retry key", "Matched a contact"], d.map((x) => [when(x.received_at), plural(x.payload_bytes, "byte"), x.has_idempotency_key ? "Yes" : "No", x.contact_id ? "Yes" : "No"])) : el("p", {}, "Nothing received yet.")); }, ""),
+        doing("History", async () => { if (log.childNodes.length) { log.replaceChildren(); return; } const wait = bones("rows", false); log.replaceChildren(wait); let d; try { d = await steady(() => call("GET", `/webhooks/inbound/${h.id}/deliveries`), waiting(wait), () => wait.isConnected); } catch (err) { log.replaceChildren(); throw err; } if (!wait.isConnected) return; log.replaceChildren(d.length ? table(`Newest events for ${h.name}`, ["Received", "Size", "Retry key", "Matched a contact"], d.map((x) => [when(x.received_at), plural(x.payload_bytes, "byte"), x.has_idempotency_key ? "Yes" : "No", x.contact_id ? "Yes" : "No"])) : el("p", {}, "Nothing received yet.")); }, ""),
         doing("Delete", async () => { if (!await sure({ title: `Delete “${h.name}”?`, text: "Anything that posts to this address stops working at once.", yes: "Delete the address" })) return; await call("DELETE", "/webhooks/inbound/" + h.id); say(`“${h.name}” is deleted.`); await route(); }, "stop"))), covered(url, "Copy the address"), log);
     };
     return [head("Incoming webhooks", "Give a form or a tool one private address. What it posts becomes a contact and can start an automation."), trial(), el("section", { class: "panel" }, form, el("p", { class: "muted" }, "Treat the address like a password. ", el("a", { href: "incoming-webhooks.html" }, "How incoming webhooks work"))), hooks.length ? el("ul", { class: "hooks" }, hooks.map(one)) : null];
@@ -391,16 +392,16 @@
       await call("POST", "/integrations/connections", { kind: "automation_webhook", provider: d.provider, from: "LydiaCRM Developers", config: { url: d.url, signing_secret: d.signing_secret || "" } }); say("Connected."); await route();
     });
     const body = hook ? [el("div", { class: "state-line keep" }, el("div", {}, el("h2", {}, pill("Connected", "live dot"), " " + (TOOLS[hook.provider] || "Your endpoint")), el("p", {}, hook.signed ? "Calls are signed with your secret." : "No signing secret is set, so you can't check who sent a call. Connect again with one to change that.")), more("Options for the endpoint", doing("Disconnect", async () => { if (!await sure({ title: "Disconnect the endpoint?", text: "“Connected-app request” steps stop delivering. “Send a webhook” calls are no longer signed with your secret, so a server that checks them may refuse them.", yes: "Disconnect" })) return; await call("DELETE", "/integrations/connections/automation_webhook"); say("Disconnected."); await route(); }, "stop"))), el("details", {}, el("summary", {}, "Change the address or the secret"), form)] : [el("h2", {}, "Connect your endpoint"), form];
-    return [head("Outgoing webhooks", "An automation can tell n8n, Make or your own server when something happens."), trial(), el("section", { class: "panel" }, body), el("p", { class: "muted" }, "Then add the step to an automation in LydiaCRM. ", el("a", { href: "outgoing-webhooks.html" }, "How outgoing webhooks work")),
-      el("div", { class: "state-line" }, el("h2", {}, "Delivery history"), doing("Refresh", async () => { await route(); say("The history is up to date."); }, "btn quiet small")),
-      sent.length ? table("Newest deliveries", ["When", "Result", "Automation", "Detail"], sent.map((d) => [when(d.occurred_at), pill(d.status === "succeeded" ? "Delivered" : d.status[0].toUpperCase() + d.status.slice(1), d.status === "succeeded" ? "live" : "stop"), d.automation_name || "", d.detail || ""])) : el("p", {}, "No deliveries yet.")];
+    return [head("Outgoing webhooks", "An automation can tell n8n, Make or your own server when something happens."), trial(), el("section", { class: "panel" }, body, el("p", { class: "muted" }, "Then add the step to an automation in LydiaCRM. ", el("a", { href: "outgoing-webhooks.html" }, "How outgoing webhooks work"))),
+      el("div", { class: "state-line apart" }, el("h2", {}, "Delivery history"), doing("Refresh", async () => { await route(); say("The history is up to date."); }, "btn quiet small")),
+      sent.length ? table("Newest deliveries", ["When", "Result", "Automation", "Detail"], sent.map((d) => [when(d.occurred_at), pill(d.status === "succeeded" ? "Delivered" : d.status[0].toUpperCase() + d.status.slice(1), d.status === "succeeded" ? "live" : "stop"), d.automation_name || "", d.detail || ""])) : el("p", { class: "none-yet" }, "No deliveries yet.")];
   }
 
   // ---------------------------------------------------------------- activity
   const CHANGES = { key_created: "Created a key", key_rotated: "Rotated a key", key_revoked: "Revoked a key", incoming_created: "Created an incoming webhook", incoming_deleted: "Deleted an incoming webhook", endpoint_connected: "Connected the outgoing endpoint", endpoint_disconnected: "Disconnected the outgoing endpoint", beta_on: "Turned Beta on", beta_off: "Turned Beta off", beta_key_created: "Created a Beta key", beta_key_rotated: "Rotated a Beta key", beta_key_revoked: "Revoked a Beta key" };
   async function activity() {
     const list = await call("GET", "/developer/activity");
-    return [head("Activity", "Who changed a key, a webhook or Beta, and when. Keys and secrets never show here."), list.length ? table("Changes", ["When", "Who", "Change", "Item"], list.map((d) => [when(d.occurred_at), d.actor || "Unknown", CHANGES[d.action] || d.action, d.subject])) : empty("Nothing yet", "Changes that you and your team make show here.")];
+    return [head("Activity", "Who changed a key, a webhook or Beta, and when. Keys and secrets never show here."), list.length ? el("ul", { class: "events", "aria-label": "Changes" }, list.map((d) => el("li", {}, el("div", {}, el("b", {}, CHANGES[d.action] || d.action), el("span", {}, d.subject)), el("small", {}, el("span", {}, d.actor || "Unknown"), el("time", { datetime: d.occurred_at }, when(d.occurred_at)))))) : empty("Nothing yet", "Changes that you and your team make show here.")];
   }
 
   // ----------------------------------------------------------------- account
@@ -459,6 +460,9 @@
     if (changed && !hold) route();
   });
   function begin() {
+    // The page brings the overview's shape. Another part starts with its own.
+    let name = location.hash.slice(1).replace("-beta", ""); name = OLD[name] || name;
+    if (SHAPE[name] && SHAPE[name] !== "stats") view.replaceChildren(el("h1", { class: "sr" }, "Loading"), bones(SHAPE[name]));
     const wait = $(".bones", view) || view;
     steady(() => A.ask(), waiting(wait)).then((s) => { if (s?.signed_in) route(); }, (err) => { view.replaceChildren(head("This part isn't available"), el("p", {}, err.message), doing("Try again", async () => begin())); view.removeAttribute("aria-busy"); });
   }
