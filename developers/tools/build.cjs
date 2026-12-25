@@ -7,7 +7,7 @@
 "use strict";
 const fs = require("node:fs"), path = require("node:path");
 const root = path.resolve(__dirname, "..");
-const { IDS, ops, COMMON_ERRORS, families, about } = require("./contracts.cjs");
+const { IDS, ops, COMMON_ERRORS, families, groups, about } = require("./contracts.cjs");
 const evidence = require("./evidence/contract-check.json"), answers = require("./evidence/responses.json");
 const Samples = require("../api-samples.js");
 
@@ -133,10 +133,12 @@ function page(file, { title, description, body, scripts = [], after = [], csp = 
   const policy = { "default-src": "'self'", "script-src": "'self'", "style-src": "'self'", "img-src": "'self' data:", "connect-src": more ? `${API} ${more}` : API, "form-action": "'none'", "object-src": "'none'", "base-uri": "'none'", ...rest };
   const link = ([f, label]) => `<a href="${f}"${f === file ? ' aria-current="page"' : ""}>${label}</a>`;
   const docs = `<nav aria-label="Developer documentation">${GROUPS.map(([name, list]) => `<h2>${name}</h2>${list.map(link).join("")}`).join("")}</nav>`;
+  // Beside the dashboard's own parts, the guides say that they are guides.
+  const guides = `<nav aria-label="Developer documentation"><h2>Guides</h2>${GROUPS.flatMap(([, list]) => list).map(([f, label]) => `<a href="${f}">${/webhooks|^Beta/i.test(label) ? label.replace("Webhooks", "webhooks") + " guide" : label}</a>`).join("")}</nav>`;
   const views = VIEWS.map(([id, label]) => `<a href="#${id}" data-view="${id}">${label}</a>`).join("");
-  const side = frame === "dashboard" ? `<nav aria-label="Dashboard"><h2>Your workspace</h2>${views}</nav>${docs}` : `<a class="to-dash" href="dashboard.html" data-account>Dashboard</a>${docs}${sideExtra}`;
+  const side = frame === "dashboard" ? `<nav aria-label="Dashboard"><h2>Your workspace</h2>${views}</nav>${guides}` : `<a class="to-dash" href="dashboard.html" data-account>Dashboard</a>${docs}${sideExtra}`;
   const main = `<main class="content${wide || frame !== "docs" ? "" : " prose-page"}" id="main" tabindex="-1">\n${body}\n</main>`;
-  const middle = frame === "door" ? `<div class="door">${main}</div>` : `<div class="shell"><div class="side" id="side">${side}</div>\n${frame === "dashboard" ? `<div class="dash-main"><nav class="strip" aria-label="Dashboard sections">${views.replace(/ webhooks</g, "<").replace("API keys", "Keys")}</nav>${main}</div>` : main}</div>`;
+  const middle = frame === "door" ? `<div class="door">${main}</div>` : `<div class="shell"><div class="side" id="side"><div class="side-head"><b>Menu</b><button type="button" class="btn quiet small" data-close-menu>Close</button></div>${side}</div>\n${frame === "dashboard" ? `<div class="dash-main"><nav class="strip" aria-label="Dashboard sections">${views.replace(/ webhooks</g, "<").replace("API keys", "Keys")}</nav>${main}</div>` : main}</div>`;
   const menu = frame === "door" ? "" : '<button type="button" class="btn quiet icon-btn menu" aria-expanded="false" aria-controls="side" hidden>Menu</button>';
   return `<!doctype html>
 <!-- Built by tools/build.cjs. Edit tools/pages.cjs or tools/contracts.cjs, then build again. -->
@@ -150,7 +152,7 @@ ${["portal-index.js", ...scripts, "portal.js", "account.js", ...after].map((s) =
 `;
 }
 
-const ctx = { esc, code, codebox, sample, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, fieldTable, errorTable, aboutBox, article, ops, families, about, contracts, byId, answers, evidence, Samples, IDS };
+const ctx = { esc, code, codebox, sample, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, fieldTable, errorTable, aboutBox, article, ops, families, groups, about, contracts, byId, answers, evidence, Samples, IDS };
 const defs = require("./pages.cjs")(ctx);
 
 // ---------------------------------------------------------------- search
@@ -204,7 +206,7 @@ function openapi() {
 // ---------------------------------------------------------------- write
 const js = (name, value) => `// Built by tools/build.cjs from tools/contracts.cjs. Do not edit.\nwindow.${name} = ${JSON.stringify(value)};\n`;
 const files = {
-  "api-contracts.js": js("LydiaContracts", contracts), "api-answers.js": js("LydiaAnswers", Object.fromEntries(ops.filter((o) => answers[o.id]).map((o) => [o.id, answers[o.id]]))), "portal-index.js": js("LydiaIndex", index), "lydiacrm-openapi.json": pretty(openapi()) + "\n",
+  "api-contracts.js": js("LydiaContracts", contracts), "api-answers.js": js("LydiaAnswers", Object.fromEntries(ops.filter((o) => answers[o.id]).map((o) => [o.id, answers[o.id]]))), "portal-index.js": js("LydiaIndex", index) + `window.LydiaGroups = ${JSON.stringify(groups)};\n`, "lydiacrm-openapi.json": pretty(openapi()) + "\n",
   ...Object.fromEntries([...PAGES.map(([f]) => f), ...ACCOUNT_PAGES].map((f) => [f, page(f, defs[f]).replace(/\n{2,}/g, "\n")])),
 };
 let stale = 0;

@@ -144,12 +144,7 @@
 
   // ----------------------------------------------------------------- new key
   // The parts of LydiaCRM that Beta reaches, in the order people think of them.
-  const GROUPS = [
-    ["Customers", ["Contacts, tags and sites", "Requests and support", "Forms and bookings"]],
-    ["Sales and money", ["Pipeline and deals", "Quotes and invoices"]],
-    ["Work", ["Jobs and visits", "Tasks", "Work and AI Work"]],
-    ["Automations", ["Automation visibility"]],
-  ];
+  const GROUPS = window.LydiaGroups || [];
   // [group, [[part, calls], …]], with anything that has no group yet at the end.
   function grouped(everything) {
     const by = new Map();
@@ -247,7 +242,7 @@
   function whatItAdds() {
     const groups = grouped(true), count = (parts) => parts.reduce((n, [, ops]) => n + ops.length, 0);
     const line = (op) => el("li", {}, el("a", { href: "api-reference.html#" + op.id }, nameOf(op.id)), refuses(op.id) ? pill("Team members only", "off") : pill(reads(op) ? "Read" : "Change", reads(op) ? "live" : ""));
-    return el("details", { class: "adds" }, el("summary", {}, el("span", {}, el("b", {}, "What Beta adds"), el("small", {}, `${beta.operations.length} calls in ${plural(groups.length, "group")}`))),
+    return el("details", { class: "folds adds" }, el("summary", {}, el("span", {}, el("b", {}, "What Beta adds"), el("small", {}, `${beta.operations.length} calls in ${plural(groups.length, "group")}`))),
       el("div", { class: "adds-groups" }, groups.map(([group, parts]) => el("details", { name: "adds" }, el("summary", {}, el("span", {}, el("b", {}, group), el("small", {}, parts.length > 1 ? parts.map(([f]) => f).join(" · ") : parts[0][0])), el("span", { class: "count" }, count(parts), el("span", { class: "sr" }, " calls"))),
         parts.map(([f, ops]) => el("section", {}, el("h3", {}, f), el("ul", {}, ops.map(line))))))));
   }

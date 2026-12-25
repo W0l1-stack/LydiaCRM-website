@@ -7,12 +7,18 @@
 
   // ------------------------------------------------------------ phone menu
   const menu = $(".menu"), side = $(".side");
-  const setMenu = (open) => { side.classList.toggle("open", open); menu.setAttribute("aria-expanded", String(open)); };
+  // It slides over the page, which waits behind it.
+  const behind = $$(".top,.shell>:not(.side),.foot"), shade = document.createElement("div"); shade.className = "shade"; shade.hidden = true; document.body.append(shade);
+  const setMenu = (open) => { side.classList.toggle("open", open); shade.hidden = !open; document.documentElement.classList.toggle("menu-open", open); behind.forEach((n) => { n.inert = open; }); menu.setAttribute("aria-expanded", String(open)); };
+  const close = () => { setMenu(false); menu.focus(); };
   if (menu && side) {
     menu.hidden = false;
-    menu.addEventListener("click", () => { const open = menu.getAttribute("aria-expanded") !== "true"; setMenu(open); if (open) $("a", side).focus(); });
+    menu.addEventListener("click", () => { const open = menu.getAttribute("aria-expanded") !== "true"; setMenu(open); if (open) $("[data-close-menu]", side).focus(); });
+    $("[data-close-menu]", side).addEventListener("click", close); shade.addEventListener("click", close);
+    // A wider window shows the list beside the page again.
+    matchMedia?.("(min-width:1000px)").addEventListener?.("change", () => setMenu(false));
     side.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.classList.contains("open")) { setMenu(false); menu.focus(); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.classList.contains("open")) close(); });
   }
 
   // ---------------------------------------------------------------- copy

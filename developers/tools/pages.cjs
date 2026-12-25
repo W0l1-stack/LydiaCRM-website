@@ -4,7 +4,7 @@
 const fs = require("node:fs"), path = require("node:path");
 
 module.exports = (ctx) => {
-  const { esc, code, codebox, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, article, aboutBox, ops, families, about, byId, answers, evidence } = ctx;
+  const { esc, code, codebox, looseSample, languages, crumbs, note, table, verb, stagePill, pretty, article, aboutBox, ops, families, groups, about, byId, answers, evidence } = ctx;
   const home = (label) => crumbs(["Developers", "index.html"], [label]);
   const beta = ops.filter((o) => o.stage === "beta"), quick = ops.filter((o) => o.stage !== "beta"), refused = ops.filter((o) => o.refusal);
   const count = (f) => ops.filter((o) => o.family === f).length;
@@ -30,7 +30,8 @@ module.exports = (ctx) => {
   // Three fields of the recorded answer, set tight so that it fits a phone.
   const { name, email, tags } = answers["get-contacts"].data[0];
   const shown = `{\n  "data": [{\n    "name": ${JSON.stringify(name)},\n    "email": ${JSON.stringify(email)},\n    "tags": ${JSON.stringify(tags)}\n  }],\n  "error": null\n}`;
-  const way = (pic, title, text, links) => `<li class="card way"><span class="pic">${icons[pic]}</span><h3>${title}</h3><p>${text}</p><ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul></li>`;
+  // One job: what it is for, the way the data goes, the first step, and the guide.
+  const job = (pic, title, small, text, flow, [href, label], links, open = false) => `<details name="job"${open ? " open" : ""}><summary><span class="pic">${icons[pic]}</span><span><b>${title}</b><small>${small}</small></span></summary><div class="job"><div><p>${text}</p><p class="path">${flow.map((f) => `<span>${f}</span>`).join('<i aria-hidden="true">→</i>')}</p><p class="actions"><a class="btn" href="${href}" data-account>${label}</a></p></div><div><h3>In the guide</h3><ul>${links.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul></div></div></details>`;
   const more = (pic, href, title, text, extra = "") => `<li><a class="card more" href="${href}"${extra}>${icons[pic]}<span><b>${title}</b>${text}</span></a></li>`;
   defs["index.html"] = {
     title: "Home", description: "Connect your website, tools and automations to LydiaCRM.", scripts: ["api-samples.js"],
@@ -44,15 +45,16 @@ ${codebox("Answer · 200", shown, { label: "Shortened example answer" })}
 <h2 id="start">Your first answer in three steps</h2>
 <ol class="trio"><li><a href="quickstart.html#key"><b>Create a key</b><span>Sign in, or create an account, and make one in your dashboard.</span></a></li><li><a href="quickstart.html#request"><b>Send the request</b><span>Copy the code in one of seven languages. It only reads.</span></a></li><li><a href="quickstart.html#answer"><b>Check the answer</b><span>Status 200 means that it worked. Your contacts are in <code>data</code>.</span></a></li></ol>
 <h2 id="tasks">What do you want to do?</h2>
-<ul class="cards three">
-${way("contact", "Read and add contacts", "Use the API from your own code, or from n8n and Make.", [["quickstart.html#request", "Read your contacts"], ["quickstart.html#create", "Add a contact"], ["quickstart.html#tools", "Use n8n or Make"]])}
-${way("into", "Bring leads in", "Give a form one private address. What it posts becomes a contact.", [["incoming-webhooks.html#create", "Create the address"], ["incoming-webhooks.html#send", "Send a test event"], ["incoming-webhooks.html#duplicates", "Stop duplicates"]])}
-${way("out", "Send updates out", "Add a step to an automation, and it posts to your system.", [["outgoing-webhooks.html#choose", "Choose the step"], ["outgoing-webhooks.html#example", "See what arrives"], ["outgoing-webhooks.html#history", "Check a delivery"]])}
-</ul>
+<div class="folds">
+${job("contact", "Read and add contacts", "The API, with your own code, n8n or Make", "Look people up, add new ones and see open AI Work. These calls are stable.", ["Your tool", "API key", "Contacts"], ["dashboard.html#new-key", "Create a key"], [["quickstart.html#request", "Read your contacts"], ["quickstart.html#create", "Add a contact"], ["quickstart.html#tools", "Use n8n or Make"]], true)}
+${job("into", "Bring leads in", "Incoming webhooks, with no code", "Give a form or an ad one private address. What it posts becomes a contact and can start an automation.", ["Your form", "Private address", "New contact"], ["dashboard.html#incoming", "Create an incoming address"], [["incoming-webhooks.html#send", "Send a test event"], ["incoming-webhooks.html#duplicates", "Stop duplicates"], ["incoming-webhooks.html#tools", "Use n8n, Make or a website form"]])}
+${job("out", "Send updates out", "Outgoing webhooks, from your automations", "Add a step to an automation, and it posts to your own system, signed so that you can check it.", ["Automation", "Signed call", "Your system"], ["dashboard.html#outgoing", "Connect an endpoint"], [["outgoing-webhooks.html#choose", "Choose the step"], ["outgoing-webhooks.html#example", "See what arrives"], ["outgoing-webhooks.html#history", "Check a delivery"]])}
+${job("flask", "Work with deals, jobs and invoices", `${beta.length} Beta calls`, "Reach the rest of LydiaCRM. An owner or admin turns Beta on, and each key gets only what you choose.", ["Your tool", "Beta key", "Deals, jobs, invoices"], ["dashboard.html#beta", "Choose Beta"], [["beta.html", "What Beta means"], ["beta.html#try", "Try a call with nothing sent"], ["api-reference.html#beta", "See every Beta call"]])}
+</div>
 <h2 id="status">What works today</h2>
 <ul class="states"><li><span class="pill live">Live workspaces</span><span><a href="api-reference.html#quickstart">${quick.length} Quick Start calls</a>: list, read and create contacts, and list open AI Work.</span></li><li><span class="pill live">Live workspaces</span><span><a href="incoming-webhooks.html">Incoming</a> and <a href="outgoing-webhooks.html">outgoing webhooks</a>. Outgoing ones are sent by automation steps.</span></li><li><span class="pill beta">Beta</span><span><a href="beta.html">${beta.length} Beta calls</a> for deals, tasks, jobs, quotes, invoices and more. An owner or admin turns Beta on first.</span></li></ul>
 <h2 id="resources">Browse the API by resource</h2>
-<ul class="groups">${families.map((f, i) => `<li><a href="api-reference.html#module-${i + 1}">${esc(f)}<small>${esc(about[f].purpose)}</small><span>${count(f)} calls</span></a></li>`).join("")}</ul>
+<div class="folds">${groups.map(([name, parts]) => `<details name="resource"><summary><span><b>${name}</b><small>${parts.map(esc).join(" · ")}</small></span><span class="count">${parts.reduce((n, f) => n + count(f), 0)}<span class="sr"> calls</span></span></summary><ul class="groups">${parts.map((f) => `<li><a href="api-reference.html#module-${families.indexOf(f) + 1}">${esc(f)}<small>${esc(about[f].purpose)}</small><span>${count(f)} calls</span></a></li>`).join("")}</ul></details>`).join("")}</div>
 <h2 id="more">Keys, files and help</h2>
 <ul class="cards two">
 ${more("key", "dashboard.html", "Your dashboard", "Create, rotate or revoke a key, and see webhook deliveries.", " data-account")}
@@ -169,6 +171,7 @@ ${codebox("Feedback notes", "Call (method and address):\nWhat I tried to do:\nWh
   defs["incoming-webhooks.html"] = {
     title: "Incoming Webhooks", description: "Post JSON to a private address to create contacts and start automations.", scripts: ["api-samples.js"],
     body: `${home("Incoming Webhooks")}<h1>Incoming webhooks</h1><p class="lead">Give a form, a website or another tool one private address. Whatever it posts becomes a contact and can start an automation.</p>
+<p class="actions"><a class="btn" href="dashboard.html#incoming" data-account>Create an incoming address</a><a class="btn quiet" href="#send">Send a test event</a></p>
 ${aboutBox([["Purpose", 'To bring leads and events into LydiaCRM the moment that they happen.'], ["Use it when", 'Another tool can post JSON to an address, but you do not want to write API code.'], ["How it works", 'The tool posts to your address. LydiaCRM checks for a repeat, finds or creates the contact, and starts your automation.']])}
 <ol class="flow"><li><b>Your tool</b><span>Posts JSON to the address</span></li><li><b>LydiaCRM</b><span>Checks for a repeat, then finds or creates the contact</span></li><li><b>Your automation</b><span>Starts on Webhook received</span></li></ol>
 <ol class="steps">
@@ -200,6 +203,7 @@ ${codebox("Same key again · 200", pretty({ data: { duplicate: true, received: t
   defs["outgoing-webhooks.html"] = {
     title: "Outgoing Webhooks", description: "Have an automation post to your system, check the signature and handle retries.", scripts: ["api-samples.js"],
     body: `${home("Outgoing Webhooks")}<h1>Outgoing webhooks</h1><p class="lead">Add a step to an automation, and LydiaCRM posts JSON to n8n, Make or your own server when the automation reaches it.</p>
+<p class="actions"><a class="btn" href="dashboard.html#outgoing" data-account>Connect an endpoint</a><a class="btn quiet" href="#example">See what arrives</a></p>
 ${aboutBox([["Purpose", 'To tell another system when something happens in LydiaCRM.'], ["Use it when", 'Your own system must act on a change, such as a won deal, without asking the API again and again.'], ["How it works", 'An automation reaches the step and posts JSON to your address. Your server checks the signature, saves the event and answers.']])}
 ${note("<p>You decide in the automation what sets it off, such as a new tag, a form or a deal that moves. There is no separate list of events to subscribe to.</p>")}
 <h2 id="choose">Choose the step</h2>${table("The two steps that post to your system", ["", "Connected-app request", "Send a webhook"], [

@@ -425,5 +425,7 @@ const COMMON_ERRORS = {
 // Adds a purpose and an explanation to every call, and fails if one is missing.
 const about = require("./explain.cjs")(ops);
 
-module.exports = { IDS, ops, COMMON_ERRORS, families: [F1, F2, F3, F4, F5, F6, F7, F8, F9], about };
+// The parts in the order people think of them, for the home page and the dashboard.
+const groups = [["Customers", [F1, F5, F6]], ["Sales and money", [F2, F8]], ["Work", [F7, F3, F4]], ["Automations", [F9]]];
+module.exports = { IDS, ops, COMMON_ERRORS, families: [F1, F2, F3, F4, F5, F6, F7, F8, F9], groups, about };
 if (require.main === module) console.log(ops.length, new Set(ops.map((o) => o.id)).size, ops.filter((o) => o.stage === "quickstart").length);

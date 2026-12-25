@@ -76,8 +76,9 @@ const results = [], test = async (name, fn) => { await fn(); results.push(name);
     set("#finder-input", "create contact"); assert.equal($("#finder li a").getAttribute("href"), "api-reference.html#post-contacts");
     set("#finder-input", "signature"); assert.ok($$("#finder li a").some((a) => a.getAttribute("href") === "outgoing-webhooks.html#signature"));
     set("#finder-input", "zzzz"); assert.match($("#finder [role=status]").textContent, /Nothing matches/);
-    const menu = $(".menu"); assert.equal(menu.hidden, false); menu.click(); assert.equal(menu.getAttribute("aria-expanded"), "true"); assert.equal(w.document.activeElement.getAttribute("href"), "dashboard.html");
-    w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); assert.equal(menu.getAttribute("aria-expanded"), "false"); assert.equal(w.document.activeElement, menu);
+    const menu = $(".menu"); assert.equal(menu.hidden, false); menu.click(); assert.equal(menu.getAttribute("aria-expanded"), "true"); assert.equal(w.document.activeElement.textContent, "Close"); assert.ok($("main").inert); assert.equal($(".shade").hidden, false);
+    w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); assert.equal(menu.getAttribute("aria-expanded"), "false"); assert.equal(w.document.activeElement, menu); assert.ok(!$("main").inert);
+    assert.equal($$("#tasks+.folds>details").length, 4); for (const h of ["dashboard.html#new-key", "dashboard.html#incoming", "dashboard.html#outgoing", "dashboard.html#beta"]) assert.ok($(`#tasks+.folds a.btn[href="${h}"]`), h); assert.equal($$("#resources+.folds .groups a").length, 9);
   });
   await test("API reference: 68 cards, search, both filters, links and old addresses", async () => {
     const { w, $, $$, set } = open("api-reference.html"); const shown = () => $$("[data-op]").filter((n) => !n.hidden).length;
