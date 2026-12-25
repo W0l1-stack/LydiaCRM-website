@@ -181,7 +181,7 @@ textarea{min-height:15rem;font:.85rem/1.5 var(--mono);width:100%;resize:vertical
 .hero a:not(.btn){color:#bcd0ff}
 .demo{min-width:0;margin-top:1.8rem;border:1px solid rgba(150,180,255,.22);border-radius:18px;background:rgba(10,18,40,.75);box-shadow:0 30px 70px -30px rgba(0,0,0,.9);overflow:hidden}.demo .codebox{margin:0;border:0;border-radius:0;background:none}.demo .codebox+.codebox{border-top:1px solid rgba(150,180,255,.16)}.demo .codebar{background:rgba(255,255,255,.045)}.demo .small{margin:0;padding:.7rem 1rem;border-top:1px solid rgba(150,180,255,.16);font-size:.86rem;color:#a9b8d8}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0}
-@media(max-width:619px){.hero .actions .btn{width:100%;min-height:50px}}
+@media(max-width:619px){.route{padding:.75rem}.route code{flex:1 1 8rem}.route .btn{flex:1 1 40%;min-height:44px}.hero .actions .btn{width:100%;min-height:50px}}
 .icon{display:block;flex:none}.find .icon{width:1.15rem;height:1.15rem;margin-right:.2rem;opacity:.8}
 .trio{counter-reset:trio;list-style:none;padding:0;margin:1.1rem 0;display:grid;grid-template-columns:minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--round);box-shadow:var(--shadow);overflow:hidden}
 .trio li{counter-increment:trio;margin:0;position:relative}
@@ -211,7 +211,7 @@ textarea{min-height:15rem;font:.85rem/1.5 var(--mono);width:100%;resize:vertical
 .op-title{font-size:clamp(1.55rem,5vw,2.05rem);letter-spacing:-.015em;margin:0}.op .lead{margin:.4rem 0}
 .route{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:.55rem .65rem;margin:1rem 0}
 .route code{flex:1 1 12rem;overflow-wrap:anywhere;font-size:.92rem}
-.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:.1rem 1rem;margin:1rem 0}
+.facts{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.1rem 1rem;align-items:baseline;margin:1.3rem 0}
 .facts dt{font-weight:500;color:var(--muted);font-size:.88rem}.facts dd{margin:0 0 .5rem}
 .op .codebox pre{max-height:26rem}.no-js .op{content-visibility:auto;contain-intrinsic-size:auto 1600px}
 .tree details{margin:0}.tree summary{color:#35415a;font-weight:500;font-size:.92rem;padding:.45rem .5rem;border-radius:6px;gap:.55rem}.tree summary:hover,.tree details[open]>summary{background:var(--wash)}.tree summary span{flex:1}.tree summary small{color:var(--muted);font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--line);border-radius:99px;padding:0 .45rem}
