@@ -35,7 +35,7 @@ const clean = (...pages) => { for (const p of pages) { assert.deepEqual(p.proble
   });
   await test("a file that the network drops is asked for again, and the page says that it is waiting", async () => {
     const s = server({ signed_in: false }); s.hold = { key: "POST /auth/console/session", until: new Promise(() => {}) };
-    const p = open("dashboard.html", { fetcher: s.fetch }), lost = p.$('script[src^="dashboard.js"]'), before = p.$$("script").length;
+    const p = open("dashboard.html", { fetcher: s.fetch }), lost = p.w.document.createElement("script"); lost.src = "dashboard.js"; p.w.document.body.append(lost); const before = p.$$("script").length;
     lost.dispatchEvent(new p.w.Event("error")); assert.match(p.$("#view .wait-line").textContent, /opens by itself/);
     await until("another try", () => p.$$("script").length > before); assert.equal(p.$$("script").at(-1).src, lost.src); p.w.close();
   });
