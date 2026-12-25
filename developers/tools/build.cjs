@@ -136,7 +136,7 @@ function page(file, { title, description, body, scripts = [], after = [], csp = 
   const views = VIEWS.map(([id, label]) => `<a href="#${id}" data-view="${id}">${label}</a>`).join("");
   const side = frame === "dashboard" ? `<nav aria-label="Dashboard"><h2>Your workspace</h2>${views}</nav>${docs}` : `<a class="to-dash" href="dashboard.html" data-account>Dashboard</a>${docs}${sideExtra}`;
   const main = `<main class="content${wide || frame !== "docs" ? "" : " prose-page"}" id="main" tabindex="-1">\n${body}\n</main>`;
-  const middle = frame === "door" ? `<div class="door">${main}</div>` : `<div class="shell"><div class="side" id="side">${side}</div>\n${frame === "dashboard" ? `<div class="dash-main"><nav class="strip" aria-label="Dashboard sections">${views}</nav>${main}</div>` : main}</div>`;
+  const middle = frame === "door" ? `<div class="door">${main}</div>` : `<div class="shell"><div class="side" id="side">${side}</div>\n${frame === "dashboard" ? `<div class="dash-main"><nav class="strip" aria-label="Dashboard sections">${views.replace(/ webhooks</g, "<").replace("API keys", "Keys")}</nav>${main}</div>` : main}</div>`;
   const menu = frame === "door" ? "" : '<button type="button" class="btn quiet icon-btn menu" aria-expanded="false" aria-controls="side" hidden>Menu</button>';
   return `<!doctype html>
 <!-- Built by tools/build.cjs. Edit tools/pages.cjs or tools/contracts.cjs, then build again. -->

@@ -220,7 +220,7 @@
     const many = beta.branches.length > 1, box = el("div", { class: "switch-box" });
     const list = el("div", { class: "branch-list", hidden: true }, beta.branches.map((b) => el("label", { class: "tick" }, el("input", { type: "checkbox", name: "enroll", value: b.id, checked: true }), el("span", {}, b.name))));
     const which = (value, text, checked) => el("label", { class: "tick" }, el("input", { type: "radio", name: "which", value, checked, onchange: () => { list.hidden = value !== "some"; } }), el("span", {}, text));
-    box.append(el("p", {}, el("b", {}, `Beta is off in ${A.state.workspace.name}.`), " Turning it on lets you make Beta keys. It changes nothing in LydiaCRM by itself, and you can turn it off at any time."),
+    box.append(el("h2", { class: "off-title" }, pill("Off", "off"), ` Beta is off in ${A.state.workspace.name}`), el("p", {}, "Turning it on lets you make Beta keys. It changes nothing in LydiaCRM by itself, and you can turn it off at any time."),
       el("ul", { class: "plain-list" }, el("li", {}, "A Beta key works on your real records, and only on what you choose for it."), el("li", {}, "Beta calls can still change, so check the reference before you rely on one.")),
       many ? el("fieldset", {}, el("legend", {}, "Which branches may Beta keys reach?"), which("all", "All of them", true), which("some", "Only some", false), list) : "",
       doing("Turn on Beta", async () => {

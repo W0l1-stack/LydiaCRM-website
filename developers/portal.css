@@ -73,6 +73,7 @@ html:not(.signed-in) .in-only,.signed-in .out-only{display:none}
 .note.warn{border-color:#b97900;background:var(--amber-wash)}
 .note>:first-child{margin-top:0}.note>:last-child{margin-bottom:0}
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;margin:1rem 0;padding:0;list-style:none}
+.cards>li{margin:0;display:grid}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;margin:0}
 .card h3{margin:0 0 .3rem}.card p{margin:.3rem 0;color:var(--muted)}
 a.card{text-decoration:none;color:inherit}a.card:hover{border-color:var(--blue)}a.card b{color:var(--blue)}
