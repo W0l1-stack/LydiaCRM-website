@@ -117,7 +117,7 @@ ${codebox("API address", API)}
       ["<b>Send with a real key</b>", "A real call on your real customers.", "A last check before you go live."],
     ])}
 <h2 id="ids">Where IDs come from</h2><p>Examples use made-up IDs, so a call on one record answers 404 until you use a real ID. List first, then copy the <code>id</code>: ${link("get-contacts", "List contacts")} gives a contact ID, and ${link("get-pipelines", "List pipelines")} gives pipeline and stage IDs.</p>
-<h2 id="limits">What a sandbox can and can't do</h2><ul><li>It is free for 14 days and needs no card. After that you can still read what is in it, but adding or changing anything needs a plan.</li><li>During those 14 days it holds up to 500 contacts, one pipeline and one automation.</li><li>It starts empty, with no phone number, mailbox or calendar connected. Leave those out unless you want to test them.</li></ul>
+<h2 id="limits">What a sandbox can and can't do</h2><ul><li>It is free for 14 days and needs no card. After that you can still read what is in it, but adding or changing anything needs a plan.</li><li>During those 14 days it holds up to 500 contacts, one pipeline and one automation.</li><li>It starts with no customers, and with no phone number, mailbox or calendar connected. Leave those out unless you want to test them.</li></ul>
 <h2 id="live">Go live</h2><ol><li>Sign in to your real workspace, and make a new key with only the permissions that you need.</li><li>Swap the key in your tool. The address stays the same.</li><li>Send a call that only reads first, then one that saves.</li><li>Revoke the sandbox key when you no longer need it.</li></ol>`,
   };
 
@@ -131,7 +131,7 @@ ${codebox("API address", API)}
 <fieldset class="box"><legend class="sr">What should happen</legend>
 <label class="choice"><input type="radio" name="t-mode" value="simulate" checked><span>Simulate<small>Nothing is sent. You see the example answer from the reference.</small></span></label>
 <label class="choice"><input type="radio" name="t-mode" value="send"><span>Send with my key<small>A real call. It reaches the workspace that the key belongs to, so use one from <a href="sandbox.html">your sandbox</a> to practise.</small></span></label></fieldset>
-<details class="box" id="t-connect" open hidden><summary>Authentication</summary>
+<details class="box" id="t-connect" open hidden><summary>Address and key</summary>
 <div class="field"><span class="lab">Address</span><div class="given"><code>${API}</code></div><small>Already set. It is the same for every workspace, and your key decides which one answers.</small></div>
 <div class="field"><label for="t-key" id="t-key-label">Your key</label><input id="t-key" type="password" autocomplete="off" aria-describedby="t-key-about t-key-err"><small id="t-key-about">Needs the permission <code id="t-scope"></code>. No key yet? <a id="t-make" href="dashboard.html#new-key" target="_blank" rel="noopener" data-account>Create one</a>. The key stays on this page until you close this window. It is not saved, and it never appears in the code.</small><span class="err" id="t-key-err"></span></div></details>
 <details class="box" id="t-path-box" open><summary>Path parameters</summary><p class="muted" id="t-ids" hidden>These are example IDs. For a real answer, use an ID from your own workspace. A call that lists records gives you one.</p><div id="t-path"></div></details>
