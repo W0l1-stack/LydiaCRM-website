@@ -22,6 +22,24 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.classList.contains("open")) close(); });
   }
 
+  // The dashboard is made by the files after this one. When a weak network
+  // drops one of them, the page says so, tries again, and opens by itself.
+  const view = $("#view[aria-busy=true]");
+  if (view) {
+    let line; const still = (text) => { if (!line) { line = document.createElement("div"); line.className = "wait-line"; line.setAttribute("role", "status"); line.append(document.createElement("span")); view.append(line); } line.firstChild.textContent = text; };
+    const slow = setTimeout(() => { if (document.readyState === "loading") still("Your connection is slow. This is still loading."); }, 8000);
+    document.addEventListener("DOMContentLoaded", () => clearTimeout(slow));
+    let lost = false;
+    addEventListener("error", (e) => {
+      const src = e.target?.tagName === "SCRIPT" && e.target.src; if (!src || lost) return; lost = true;
+      let wait = 2000; const again = () => {
+        still(navigator.onLine === false ? "You're offline. This opens by itself once you're connected." : "Waiting for a connection. This opens by itself.");
+        setTimeout(() => { const probe = document.createElement("script"); probe.src = src; probe.addEventListener("load", () => location.reload()); probe.addEventListener("error", () => { probe.remove(); again(); }); document.body.append(probe); }, wait); wait = Math.min(wait * 1.6, 15000);
+      };
+      again();
+    }, true);
+  }
+
   // The lists on the home page start closed, also when a browser brings the
   // page back the way it was left.
   addEventListener("pageshow", (e) => { if (e.persisted) $$(".folds>details[open]").forEach((d) => { d.open = false; }); });

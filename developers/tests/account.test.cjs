@@ -33,6 +33,12 @@ const clean = (...pages) => { for (const p of pages) { assert.deepEqual(p.proble
       const to = p.$("#session a").getAttribute("href"); assert.equal(to, f === "index.html" ? "signin.html" : "signin.html?next=" + f, f); clean(p);
     }
   });
+  await test("a file that the network drops is asked for again, and the page says that it is waiting", async () => {
+    const s = server({ signed_in: false }); s.hold = { key: "POST /auth/console/session", until: new Promise(() => {}) };
+    const p = open("dashboard.html", { fetcher: s.fetch }), lost = p.$('script[src^="dashboard.js"]'), before = p.$$("script").length;
+    lost.dispatchEvent(new p.w.Event("error")); assert.match(p.$("#view .wait-line").textContent, /opens by itself/);
+    await until("another try", () => p.$$("script").length > before); assert.equal(p.$$("script").at(-1).src, lost.src); p.w.close();
+  });
   await test("signing in leads back to the page it started from, and the next page knows who it is", async () => {
     const s = server({ signed_in: false }, { "POST /auth/login": ({ password }) => (password === "right" ? { data: person() } : { status: 401, error: { code: "invalid_credentials", message: "x" } }) });
     const p = open("signin.html?next=" + encodeURIComponent("api-reference.html#post-contacts"), { fetcher: s.fetch });

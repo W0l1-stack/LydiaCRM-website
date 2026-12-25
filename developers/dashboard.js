@@ -341,7 +341,7 @@
         await call("PUT", "/developer/beta/enrollment", { enabled: false, branch_ids: [] }); say("Beta is off."); await route();
       }, "stop"), pick = () => changeBranches(names);
     return [top, en.paused ? pausedNote() : null,
-      el("section", { class: "panel state on" }, el("div", { class: "state-line keep" }, el("div", {}, el("h2", {}, pill(en.paused ? "Paused" : "On", en.paused ? "stop dot" : "live dot"), ` Beta is on in ${A.state.workspace.name}`), el("p", {}, "Since " + when(en.changed_at) + ".")), more("Options for Beta", beta.branches.length > 1 && !stale ? doing("Change branches", pick, "") : null, off)),
+      el("section", { class: "panel state on" }, el("div", { class: "state-line keep" }, el("div", {}, el("h2", {}, `Beta is on in ${A.state.workspace.name}`), el("p", {}, pill(en.paused ? "Paused" : "On", en.paused ? "stop dot" : "live dot"), " Since " + when(en.changed_at))), more("Options for Beta", beta.branches.length > 1 && !stale ? doing("Change branches", pick, "") : null, off)),
         beta.branches.length ? el("p", {}, stale ? el("b", {}, "You've added branches since Beta was turned on, so choose which ones Beta keys may reach. ") : `Beta keys may reach ${names.length === beta.branches.length && names.length > 1 ? "every branch" : names.join(", ")}.`) : null,
         en.paused ? null : el("div", { class: "actions" }, stale ? doing("Choose branches", pick) : go("Make a Beta key", "new-key-beta"))),
       el("h2", {}, "Beta keys"), on.length ? keyCards("Active Beta keys", on.map((k) => ({ ...k, beta: true, on: true }))) : el("p", { class: "none-yet" }, "None yet. A Beta key does only what you choose for it."),
