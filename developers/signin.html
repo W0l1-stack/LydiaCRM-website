@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Built by tools/build.cjs. Edit tools/pages.cjs or tools/contracts.cjs, then build again. -->
+<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://lydiacrm.duckdns.org; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="description" content="Sign in to LydiaCRM Developers."><title>Sign in · LydiaCRM Developers</title><link rel="stylesheet" href="portal.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="112"><span>Developers</span></a><span class="grow"></span><button type="button" class="btn plain small find-btn" data-find hidden>Search</button><a class="help" href="../docs.html">Help Centre</a><span id="session" class="account" data-is="out"><a class="btn plain small" href="signin.html" data-account>Sign in</a><a class="btn small join" href="signup.html" data-account>Create account</a></span></header>
+<div class="door"><main class="content" id="main" tabindex="-1">
+<h1 tabindex="-1">Sign in</h1><noscript><div class="note warn"><p>Turn on JavaScript to sign in. Do not type a password before then.</p></div></noscript>
+<div id="first-step"><p class="lead">Use the same email and password as in LydiaCRM.</p>
+<form id="signin-form" method="post" novalidate>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" data-need="Enter your email address." required></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" data-need="Enter your password." required></div>
+<div class="between"><label class="tick"><input type="checkbox" name="stay" checked><span>Keep me signed in</span></label><a href="https://lydiacrm.duckdns.org/forgot-password">Forgot password?</a></div>
+<p class="form-error" role="alert"></p><button type="submit" class="btn wide" data-busy="Signing in…" disabled>Sign in</button></form>
+<p class="under">New here? <a href="signup.html" data-carry>Create a developer account</a></p></div>
+<form id="code-form" method="post" novalidate hidden><div class="field"><label for="code">The 6 digits from your authenticator app</label><input id="code" name="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="14" data-need="Type the code from your app." required><small>No phone at hand? Use one of your recovery codes.</small></div>
+<p class="form-error" role="alert"></p><button type="submit" class="btn wide" data-busy="Checking…" disabled>Continue</button><p class="under"><button type="button" class="link" id="code-back">Use another account</button></p></form>
+<div id="setup-step" hidden><div id="setup-box"></div></div>
+</main></div>
+<footer class="foot">© LydiaCRM <a href="../index.html">LydiaCRM home</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../docs.html">Help Centre</a></footer>
+<dialog id="finder" aria-label="Search the Developers pages"><div class="finder"><label for="finder-input">Search guides and API calls</label><input id="finder-input" type="search" autocomplete="off" placeholder="For example: create a contact"><p role="status" class="muted"></p><ul></ul><form method="dialog"><button class="btn quiet small">Close</button></form></div></dialog>
+<script src="portal-index.js"></script><script src="portal.js"></script><script src="account.js"></script><script src="account-forms.js"></script><script src="signin.js"></script></body></html>
