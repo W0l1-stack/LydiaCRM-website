@@ -4,7 +4,17 @@
 "use strict";
 (() => {
   const A = window.LydiaAccount, F = window.LydiaForms; if (!A) return;
-  const { el, call } = A, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { el } = A;
+  // What a view asked for in the last 20 seconds serves the next view too, so
+  // moving between the parts is quick. Any change, Refresh or a second look at
+  // the same part asks the server again.
+  const known = new Map(), KEEP = 20000;
+  const call = (method, ...rest) => { if (method === "GET") return A.call(method, ...rest); known.clear(); return A.call(method, ...rest).finally(() => known.clear()); };
+  function read(path) {
+    const k = known.get(path); if (k && Date.now() - k.at < KEEP) return k.answer;
+    const answer = A.call("GET", path); known.set(path, { at: Date.now(), answer }); answer.catch(() => known.delete(path)); return answer;
+  }
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const view = $("#view"), toast = $("#toast");
   const titles = new Map((window.LydiaContracts || []).map((c) => [c.id, c]));
 
@@ -46,14 +56,15 @@
   const manager = () => ["owner", "admin"].includes(A.state.user.role);
   let beta = null; // null until asked, false where the server has no Beta
   async function loadBeta() {
-    try { beta = await call("GET", "/developer/beta"); } catch (err) { if (err.status !== 404) throw err; beta = false; }
-    if (beta) beta.branches = (await call("GET", "/branches")).filter((b) => !b.archived);
+    const both = [read("/developer/beta"), read("/branches")]; both[1].catch(() => {}); // without Beta, nobody needs the branches
+    try { beta = { ...await both[0] }; } catch (err) { if (err.status !== 404) throw err; beta = false; }
+    if (beta) beta.branches = (await both[1]).filter((b) => !b.archived);
     return beta;
   }
   const nameOf = (id) => titles.get(id)?.title || id;
   const refuses = (id) => Boolean(titles.get(id)?.refusal);
   async function loadKeys() {
-    const [plain] = await Promise.all([call("GET", "/api-keys"), loadBeta()]);
+    const [plain] = await Promise.all([read("/api-keys"), loadBeta()]);
     const keys = plain.map((k) => ({ ...k, beta: false, on: !k.revoked_at && (!k.expires_at || new Date(k.expires_at) > new Date()) }));
     for (const k of beta?.keys || []) keys.push({ ...k, beta: true, on: k.active });
     return keys.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
@@ -83,7 +94,7 @@
     const next = steps.findIndex((s) => !s[2]);
     if (next > 0) parts.push(el("section", { class: "panel", "aria-labelledby": "begin" }, el("h2", { id: "begin" }, "Get started"), el("ol", { class: "todo" }, steps.map(([title, text, done, action], i) => el("li", { class: done ? "done" : i === next ? "now" : "" }, el("div", {}, el("b", {}, title, el("span", { class: "sr" }, done ? " (done)" : "")), el("p", {}, text)), i === next ? action : null)))));
     if (two_step) {
-      const [hooks, connections] = await Promise.all([call("GET", "/webhooks/inbound"), call("GET", "/integrations/connections")]);
+      const [hooks, connections] = await Promise.all([read("/webhooks/inbound"), read("/integrations/connections")]);
       const out = connections.find((c) => c.kind === "automation_webhook"), latest = keys.map((k) => k.last_used_at).filter(Boolean).sort().at(-1);
       const card = (hash, title, big, text) => el("li", {}, el("a", { class: "card stat", href: "#" + hash }, el("span", {}, title), el("b", {}, big), el("small", {}, text)));
       parts.push(el("h2", {}, "Your workspace at a glance"), el("ul", { class: "cards stats" },
@@ -282,7 +293,7 @@
 
   // ---------------------------------------------------------------- incoming
   async function incoming() {
-    const hooks = await call("GET", "/webhooks/inbound");
+    const hooks = await read("/webhooks/inbound");
     const form = el("form", { method: "post", novalidate: true, class: "one-line" }, el("div", { class: "field" }, el("label", { for: "hook-name" }, "Name of the tool or form"), el("input", { id: "hook-name", name: "name", maxlength: "80", required: true, autocomplete: "off", placeholder: "For example: website contact form", "data-need": "Name it after the tool that will post to it." })), el("button", { type: "submit", class: "btn", "data-busy": "Creating…" }, "Create an address"), el("p", { class: "form-error", role: "alert" }));
     F.work(form, async ({ name }) => { await call("POST", "/webhooks/inbound", { name: name.trim() }); say(`“${name.trim()}” is ready. Copy its address into your tool.`); await route(); });
     const one = (h) => {
@@ -297,7 +308,7 @@
   // ---------------------------------------------------------------- outgoing
   const TOOLS = { n8n_webhook: "n8n", make_webhook: "Make", custom_webhook: "Another tool or your own server" };
   async function outgoing() {
-    const [connections, sent] = await Promise.all([call("GET", "/integrations/connections"), call("GET", "/webhooks/outbound/deliveries")]), hook = connections.find((c) => c.kind === "automation_webhook");
+    const [connections, sent] = await Promise.all([read("/integrations/connections"), call("GET", "/webhooks/outbound/deliveries")]), hook = connections.find((c) => c.kind === "automation_webhook");
     const signing = el("input", { id: "out-secret", name: "signing_secret", type: "password", autocomplete: "off" });
     const make = el("button", { type: "button", class: "btn quiet small", onclick: () => { signing.type = "text"; signing.value = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, "0")).join(""); F.copy(signing.value, make); } }, "Make one and copy it");
     const form = el("form", { method: "post", novalidate: true },
@@ -346,7 +357,7 @@
     if (name === "new-key-beta") { name = "new-key"; sub = "beta"; }
     name = OLD[name] || name; if (!VIEWS[name]) name = "overview";
     $$("[data-view]").forEach((a) => { const on = a.dataset.view === (name === "new-key" ? "keys" : name === "security" ? "account" : name); if (on) { a.setAttribute("aria-current", "page"); if (a.closest(".strip")) a.scrollIntoView?.({ block: "nearest", inline: "center" }); } else a.removeAttribute("aria-current"); });
-    const fresh = shown !== location.hash || !view.childNodes.length; if (fresh) { view.setAttribute("aria-busy", "true"); toast.hidden = true; }
+    const fresh = shown !== location.hash || !view.childNodes.length; if (!fresh) known.clear(); else { view.setAttribute("aria-busy", "true"); toast.hidden = true; }
     let parts;
     try {
       if (!manager() && !OPEN.includes(name)) parts = [head({ keys: "API keys", "new-key": "API keys", beta: "Beta", activity: "Activity" }[name] || "Webhooks"), notManager()];
@@ -368,8 +379,9 @@
   let who = "";
   document.addEventListener("lydia-account", ({ detail: s }) => {
     // Whoever signed out here is taken to the home page once the server knows.
-    if (!s.signed_in) { turn++; view.replaceChildren(); view.removeAttribute("aria-busy"); if (!s.mine) leave(); return; }
+    if (!s.signed_in) { known.clear(); turn++; view.replaceChildren(); view.removeAttribute("aria-busy"); if (!s.mine) leave(); return; }
     const now = s.user.email + s.workspace.name + s.user.role + s.two_step, changed = who && who !== now; who = now;
+    if (changed) known.clear();
     if (changed && !hold) route();
   });
   function begin() {

@@ -145,9 +145,9 @@ function page(file, { title, description, body, scripts = [], after = [], csp = 
   const menu = frame === "door" ? "" : '<button type="button" class="btn plain icon-btn menu" aria-expanded="false" aria-controls="side" aria-label="Menu" hidden>' + BARS + "</button>";
   return `<!doctype html>
 <!-- Built by tools/build.cjs. Edit tools/pages.cjs or tools/contracts.cjs, then build again. -->
-<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">${noindex ? '<meta name="robots" content="noindex">' : ""}<meta http-equiv="Content-Security-Policy" content="${Object.entries(policy).map(([k, v]) => k + " " + v).join("; ")}"><meta name="description" content="${esc(description)}"><title>${esc(title)} · LydiaCRM Developers</title><link rel="stylesheet" href="portal.css"></head>
+<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">${noindex ? '<meta name="robots" content="noindex">' : ""}<meta http-equiv="Content-Security-Policy" content="${Object.entries(policy).map(([k, v]) => k + " " + v).join("; ")}"><meta name="description" content="${esc(description)}"><title>${esc(title)} · LydiaCRM Developers</title><link rel="preconnect" href="${API}"><link rel="stylesheet" href="portal.css"></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="top">${menu}<a class="brand" href="index.html"><img src="../brand/lydia-wordmark-blue.png" alt="LydiaCRM" width="112"><span>Developers</span></a><span class="grow"></span><button type="button" class="btn plain small find-btn" data-find hidden>Search</button><a class="help" href="../docs.html">Help Centre</a><span id="session" class="account" data-is="out"><a class="btn plain small" href="signin.html" data-account>Sign in</a><a class="btn small join" href="signup.html" data-account>Create account</a></span></header>
+<header class="top">${menu}<a class="brand" href="index.html"><img src="logo.webp" alt="LydiaCRM" width="112" height="34"><span>Developers</span></a><span class="grow"></span><button type="button" class="btn plain small find-btn" data-find hidden>Search</button><a class="help" href="../docs.html">Help Centre</a><span id="session" class="account" data-is="out"><a class="btn plain small" href="signin.html" data-account>Sign in</a><a class="btn small join" href="signup.html" data-account>Create account</a></span></header>
 ${middle}
 <footer class="foot">© LydiaCRM <a href="../index.html">LydiaCRM home</a><a href="../security.html">Security</a><a href="../privacy.html">Privacy</a><a href="../docs.html">Help Centre</a></footer>
 <dialog id="finder" aria-label="Search the Developers pages"><div class="finder"><label for="finder-input">Search guides and API calls</label><input id="finder-input" type="search" autocomplete="off" placeholder="For example: create a contact"><p role="status" class="muted"></p><ul></ul><form method="dialog"><button class="btn quiet small">Close</button></form></div></dialog>
@@ -212,6 +212,11 @@ const files = {
   "api-contracts.js": js("LydiaContracts", contracts), "api-answers.js": js("LydiaAnswers", Object.fromEntries(ops.filter((o) => answers[o.id]).map((o) => [o.id, answers[o.id]]))), "portal-index.js": js("LydiaIndex", index) + `window.LydiaGroups = ${JSON.stringify(groups)};\n`, "lydiacrm-openapi.json": pretty(openapi()) + "\n",
   ...Object.fromEntries([...PAGES.map(([f]) => f), ...ACCOUNT_PAGES].map((f) => [f, page(f, defs[f]).replace(/\n{2,}/g, "\n")])),
 };
+// Scripts, the stylesheet and the logo carry a version made from their content,
+// so a browser can keep them for good and still gets a changed one at once.
+// manage.js stays plain: the server's own checks look for that exact line.
+const version = (f) => require("node:crypto").createHash("sha256").update(files[f] ?? fs.readFileSync(path.join(root, f))).digest("hex").slice(0, 10);
+for (const f of Object.keys(files)) if (f.endsWith(".html")) files[f] = files[f].replace(/(src|href)="([\w-]+\.(?:js|css|webp))"/g, (all, attr, name) => (name === "manage.js" ? all : `${attr}="${name}?v=${version(name)}"`));
 let stale = 0;
 for (const [f, text] of Object.entries(files)) {
   const target = path.join(root, f);

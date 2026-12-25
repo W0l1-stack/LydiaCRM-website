@@ -24,7 +24,7 @@ function open(file, hash = "", { fetcher } = {}) {
       w.fetch = fetcher || ((url) => { if (!/\/auth\/console\/session$/.test(url)) problems.push(file + ": unexpected request " + url); return Promise.reject(new TypeError("Failed to fetch")); }); w.AbortController = AbortController;
     },
   });
-  for (const m of text(file).matchAll(/<script src="([^"]+)">/g)) dom.window.eval(text(m[1]));
+  for (const m of text(file).matchAll(/<script src="([^"?]+)[^"]*">/g)) dom.window.eval(text(m[1]));
   const $ = (s) => dom.window.document.querySelector(s), $$ = (s) => [...dom.window.document.querySelectorAll(s)];
   const set = (s, v) => { const n = typeof s === "string" ? $(s) : s; n.value = v; n.dispatchEvent(new dom.window.Event("input", { bubbles: true })); n.dispatchEvent(new dom.window.Event("change", { bubbles: true })); };
   const pick = (s) => { $(s).checked = true; $(s).dispatchEvent(new dom.window.Event("input", { bubbles: true })); };
@@ -37,7 +37,7 @@ const results = [], test = async (name, fn) => { await fn(); results.push(name);
     const ids = new Map(ALL.map((p) => [p, new Set([...text(p).matchAll(/ id="([^"]+)"/g)].map((m) => m[1]))])); let n = 0;
     const special = { "api-reference.html": ["beta", "quickstart"], "dashboard.html": ["overview", "keys", "new-key", "new-key-beta", "incoming", "outgoing", "beta", "activity", "account", "security"] };
     for (const p of ALL) {
-      for (const [, href] of [...text(p).matchAll(/(?:href|src)="([^"]+)"/g)].concat(p === "index.html" ? [...text("portal-index.js").matchAll(/"((?:[\w-]+)\.html(?:#[\w-]+)?)"/g)] : [])) {
+      for (const [, href] of [...text(p).replace(/\?v=\w{10}"/g, '"').matchAll(/(?:href|src)="([^"]+)"/g)].concat(p === "index.html" ? [...text("portal-index.js").matchAll(/"((?:[\w-]+)\.html(?:#[\w-]+)?)"/g)] : [])) {
         n++; if (/^https:/.test(href)) { assert.match(href, /^https:\/\/lydiacrm\.duckdns\.org(\/(forgot-password|settings\?section=account|billing))?$/, p + ": unexpected outside link " + href); continue; }
         const [f, query] = (/\?next=/.test(href) ? href : href + "?").split("?"); if (query) { const back = decodeURIComponent(query.slice(5)).split(/[?#]/); assert.ok(fs.existsSync(path.join(root, back[0])), `${p}: ${href}`); if (back[0] === "dashboard.html" && back[1]) assert.ok(special[back[0]].includes(back[1]), href); }
         const [file, hash] = f.split("#"), target = file || p;
@@ -66,6 +66,20 @@ const results = [], test = async (name, fn) => { await fn(); results.push(name);
   });
   await test("no key, private address or live write in any file", () => {
     for (const f of fs.readdirSync(root).filter((x) => /\.(html|js|json|css)$/.test(x))) assert.doesNotMatch(text(f), /lydb?_[A-Za-z0-9_-]{12,}|eyJ[A-Za-z0-9_-]{20,}|[a-z0-9-]{12,}-8080\.app\.github\.dev|@gmail\.com/, f);
+  });
+  await test("all pages: every file has the version of its content, the first visit stays small, and a touched link loads ahead", () => {
+    const { createHash } = require("node:crypto"), { gzipSync } = require("node:zlib"), sizes = {};
+    for (const p of ALL) {
+      let bytes = gzipSync(text(p)).length;
+      for (const [, name, v] of text(p).matchAll(/(?:src|href)="([\w-]+\.(?:js|css|webp))(?:\?v=(\w+))?"/g)) {
+        const raw = fs.readFileSync(path.join(root, name)); bytes += name.endsWith(".webp") ? raw.length : gzipSync(raw).length;
+        if (name === "manage.js") assert.equal(v, undefined, "the server's checks look for the plain name"); else assert.equal(v, createHash("sha256").update(raw).digest("hex").slice(0, 10), `${p}: ${name}`);
+      }
+      sizes[p] = Math.round(bytes / 1024); assert.ok(bytes < (p === "api-reference.html" ? 130 : 80) * 1024, `${p} is ${sizes[p]} KB`);
+    }
+    console.log("     first visit, compressed: " + Object.entries(sizes).map(([k, v]) => `${k} ${v} KB`).join(", "));
+    const { w, $, $$ } = open("index.html"), a = $('.side a[href="quickstart.html"]'); for (let i = 0; i < 2; i++) a.dispatchEvent(new w.Event("touchstart", { bubbles: true }));
+    assert.deepEqual($$("link[rel=prefetch]").map((l) => new URL(l.href).pathname), ["/developers/quickstart.html"]);
   });
   await test("home and guides: search finds guides and calls, Escape and phone menu work", () => {
     const { w, $, $$, set } = open("index.html");

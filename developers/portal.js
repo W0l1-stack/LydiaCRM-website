@@ -1,5 +1,6 @@
 // Shared behaviour for every Developers page: the phone menu, search, copy
-// buttons and the language picker on code samples. No network requests.
+// buttons and the language picker on code samples. It asks for one thing over
+// the network: the next page of this site, as soon as its link is touched.
 "use strict";
 (() => {
   document.documentElement.classList.remove("no-js");
@@ -20,6 +21,14 @@
     side.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.classList.contains("open")) close(); });
   }
+
+  // ------------------------------------------------------------ next page
+  const ahead = new Set([location.pathname]);
+  const soon = (e) => {
+    const a = e.target.closest?.("a[href]"); if (!a || a.origin !== location.origin || !a.pathname.endsWith(".html") || ahead.has(a.pathname) || navigator.connection?.saveData) return;
+    ahead.add(a.pathname); const l = document.createElement("link"); l.rel = "prefetch"; l.href = a.pathname; document.head.append(l);
+  };
+  for (const kind of ["pointerover", "touchstart", "focusin"]) document.addEventListener(kind, soon, { passive: true });
 
   // ---------------------------------------------------------------- copy
   const clearing = new WeakMap();

@@ -101,7 +101,7 @@
 
   // ------------------------------------------------------------- the header
   // Where to come back to after signing in: a page of this site, or nothing.
-  const LOCAL = /^(index|quickstart|api-reference|beta|incoming-webhooks|outgoing-webhooks|dashboard)\.html(#[\w-]{1,60})?$/;
+  const LOCAL = /^(index|quickstart|sandbox|api-reference|beta|incoming-webhooks|outgoing-webhooks|dashboard)\.html(#[\w-]{1,60})?$/;
   const here = () => { const h = page + location.hash; return LOCAL.test(h) && h !== "index.html" ? "?next=" + encodeURIComponent(h) : ""; };
   const next = () => { const n = new URLSearchParams(location.search).get("next") || ""; return LOCAL.test(n) ? n : "dashboard.html"; };
   const initials = (name, email) => ((name || email || "?").trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join("") || "?").toUpperCase();

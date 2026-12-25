@@ -1,7 +1,7 @@
 /* LydiaCRM Developers: one stylesheet for every page. Mobile first. */
-:root{--navy:#152b4f;--ink:#1e2735;--muted:#4c5d78;--blue:#1746a6;--blue-dark:#123a8a;--wash:#eef4ff;--line:#dbe3ef;--page:#f5f7fb;--card:#fff;--code:#102647;--code-ink:#eef4ff;--green:#0b6b4b;--green-wash:#e4f6ee;--amber:#7a4b00;--amber-wash:#fff3dc;--red:#a32020;--red-wash:#fdeaea;--purple:#5b3a9e;--purple-wash:#f1ebfc;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--head:60px;--shadow:0 1px 2px rgba(16,38,71,.05),0 6px 20px rgba(16,38,71,.05)}
+:root{--navy:#0f2342;--ink:#17202e;--muted:#42526b;--blue:#1746a6;--blue-dark:#123a8a;--wash:#eef4ff;--line:#cbd6e6;--page:#f7f9fc;--card:#fff;--code:#102647;--code-ink:#eef4ff;--green:#0b6b4b;--green-wash:#e4f6ee;--amber:#7a4b00;--amber-wash:#fff3dc;--red:#a32020;--red-wash:#fdeaea;--purple:#5b3a9e;--purple-wash:#f1ebfc;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--head:60px;--shadow:0 1px 2px rgba(16,38,71,.1)}
 *,*::before,*::after{box-sizing:border-box}
-html{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--page);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 16px)}
+html{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--page);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:rgba(23,70,166,.12);scroll-padding-top:calc(var(--head) + 16px)}
 body{margin:0;overflow-wrap:break-word}
 a{color:var(--blue)}a:hover{color:var(--blue-dark)}
 :focus-visible{outline:3px solid #194cba;outline-offset:2px;border-radius:4px}
@@ -10,7 +10,7 @@ a{color:var(--blue)}a:hover{color:var(--blue-dark)}
 .skip{position:absolute;left:1rem;top:-6rem;background:#fff;padding:.6rem 1rem;z-index:30}.skip:focus{top:.6rem}
 h1,h2,h3,h4{color:var(--navy);line-height:1.25;margin:0}
 h1,h2{text-wrap:balance}
-h1{font-size:clamp(1.7rem,6vw,2.5rem);letter-spacing:-.02em}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);letter-spacing:-.022em}a,button,summary,label{touch-action:manipulation}
 h2{font-size:1.35rem;margin-top:2.4rem}h3{font-size:1.08rem;margin-top:1.6rem}h4{font-size:.95rem;margin-top:1.2rem}
 p{margin:.7rem 0}ul,ol{padding-left:1.3rem;margin:.7rem 0}li{margin:.3rem 0}
 .lead{font-size:1.1rem;color:var(--muted);max-width:44rem}
@@ -200,7 +200,7 @@ textarea{min-height:15rem;font:.85rem/1.5 var(--mono);width:100%;resize:vertical
 .route code{flex:1 1 12rem;overflow-wrap:anywhere;font-size:.92rem}
 .facts{display:grid;grid-template-columns:minmax(0,1fr);gap:.1rem 1rem;margin:1rem 0}
 .facts dt{font-weight:650;color:var(--muted);font-size:.88rem}.facts dd{margin:0 0 .5rem}
-.op .codebox pre{max-height:26rem}
+.op .codebox pre{max-height:26rem}.no-js .op{content-visibility:auto;contain-intrinsic-size:auto 1600px}
 .tree details{margin:0}.tree summary{color:var(--navy);font-size:.92rem;padding:.45rem .5rem;border-radius:6px;gap:.55rem}.tree summary:hover,.tree details[open]>summary{background:var(--wash)}.tree summary span{flex:1}.tree summary small{color:var(--muted);font-weight:600;font-size:.78rem;background:#fff;border:1px solid var(--line);border-radius:99px;padding:0 .45rem}
 .tree details[open]{margin-bottom:.5rem}
 .tree a{display:grid!important;grid-template-columns:2.9rem minmax(0,1fr);gap:.45rem;align-items:baseline;font-weight:500!important;font-size:.88rem!important;padding:.35rem .5rem!important}
