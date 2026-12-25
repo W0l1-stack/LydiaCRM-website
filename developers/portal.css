@@ -302,7 +302,7 @@ h1:focus,h2:focus,h3:focus,legend:focus{outline:none}
 .areas{list-style:none;padding:0;margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--round);box-shadow:var(--shadow)}.areas>li{margin:0;padding:.7rem 1rem .3rem}.areas>li+li{border-top:1px solid var(--line)}
 .areas>li>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem 1rem}.areas>li>div b{flex:1 1 9rem;color:var(--navy)}.areas select{flex:0 0 11.5rem}
 .areas details{margin:0}.areas summary{font-size:.9rem;font-weight:600}.areas .chosen{color:var(--green)}
-.state-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}.state-line>div:first-child{flex:1 1 15rem}.state-line h2{margin:0}.state-line p{margin:.2rem 0;color:var(--muted)}.state-line .actions{margin:0;gap:.4rem}
+.state-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}.state-line>div:first-child{flex:1 1 15rem}p+.state-line{margin:2.2rem 0 .8rem}.state-line h2{margin:0}.state-line p{margin:.2rem 0;color:var(--muted)}.state-line .actions{margin:0;gap:.4rem}
 .state.on{background:linear-gradient(120deg,#effaf5,#fff 45%)}
 .switch-box fieldset{margin:1rem 0}.key-form .switch-box{margin:1.4rem 0;padding:1.1rem;background:#fff;border:1px solid var(--line);border-radius:var(--round)}.off-title{margin-top:0;font-size:1.15rem}.state-line .pill,.off-title .pill{vertical-align:.12em}
 .branch-list{margin-left:1.75rem}
