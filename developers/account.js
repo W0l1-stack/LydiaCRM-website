@@ -43,8 +43,13 @@
     const headers = { "Content-Type": "application/json" };
     if (bearer) headers.Authorization = "Bearer " + bearer;
     let res;
-    try { res = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), credentials: cookie ? "include" : "omit", keepalive, cache: "no-store", referrerPolicy: "no-referrer" }); }
-    catch { throw Object.assign(new Error("LydiaCRM can't be reached right now. Check your connection and try again. Nothing was changed."), { code: "offline" }); }
+    // A question waits 25 seconds at most, so that a dead connection is noticed.
+    const asks = method === "GET" || path === "/auth/console/session"; let timer = 0;
+    try {
+      const going = fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), credentials: cookie ? "include" : "omit", keepalive, cache: "no-store", referrerPolicy: "no-referrer" });
+      res = await (asks ? Promise.race([going, new Promise((_, no) => { timer = setTimeout(no, 25000); })]) : going);
+    }
+    catch { throw Object.assign(new Error("LydiaCRM can't be reached right now. Check your connection and try again. Nothing was changed."), { code: "offline" }); } finally { clearTimeout(timer); }
     const json = res.status === 204 ? null : await res.json().catch(() => null);
     if (!res.ok) throw Object.assign(new Error(says(json?.error, res.status)), { code: json?.error?.code, status: res.status });
     return json?.data;
@@ -58,7 +63,7 @@
     mfa_locked: "Too many wrong codes. Wait 15 minutes, then try again.",
     mfa_challenge: "That took too long, so please sign in again.",
     account_suspended: "This workspace is suspended. Contact LydiaCRM support.",
-  })[error?.code] || (error?.message ? error.message[0].toUpperCase() + error.message.slice(1) + (/[.!?]$/.test(error.message) ? "" : ".") : `LydiaCRM could not do that (${status}). Try again.`);
+  })[error?.code] || ((status >= 500 && status !== 502) || !error?.message ? "LydiaCRM is busy right now. Give it a moment, check whether this went through, then try again." : "") || (error?.message ? error.message[0].toUpperCase() + error.message.slice(1) + (/[.!?]$/.test(error.message) ? "" : ".") : "");
 
   // -------------------------------------------------------------- the state
   const read = () => { try { return JSON.parse(localStorage.getItem(NOTE)); } catch { return null; } };

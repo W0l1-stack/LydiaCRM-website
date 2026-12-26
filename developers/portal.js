@@ -22,6 +22,24 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.classList.contains("open")) close(); });
   }
 
+  // The dashboard is made by the files after this one. When a weak network
+  // drops one of them, the page says so, tries again, and opens by itself.
+  const view = $("#view[aria-busy=true]");
+  if (view) {
+    let line; const still = (text) => { if (!line) { line = document.createElement("div"); line.className = "wait-line"; line.setAttribute("role", "status"); line.append(document.createElement("span")); view.append(line); } line.firstChild.textContent = text; };
+    const slow = setTimeout(() => { if (document.readyState === "loading") still("Your connection is slow. This is still loading."); }, 8000);
+    document.addEventListener("DOMContentLoaded", () => clearTimeout(slow));
+    let lost = false;
+    addEventListener("error", (e) => {
+      const src = e.target?.tagName === "SCRIPT" && e.target.src; if (!src || lost) return; lost = true;
+      let wait = 2000; const again = () => {
+        still(navigator.onLine === false ? "You're offline. This opens by itself once you're connected." : "Waiting for a connection. This opens by itself.");
+        setTimeout(() => { const probe = document.createElement("script"); probe.src = src; probe.addEventListener("load", () => location.reload()); probe.addEventListener("error", () => { probe.remove(); again(); }); document.body.append(probe); }, wait); wait = Math.min(wait * 1.6, 15000);
+      };
+      again();
+    }, true);
+  }
+
   // The lists on the home page start closed, also when a browser brings the
   // page back the way it was left.
   addEventListener("pageshow", (e) => { if (e.persisted) $$(".folds>details[open]").forEach((d) => { d.open = false; }); });
@@ -33,6 +51,24 @@
     ahead.add(a.pathname); const l = document.createElement("link"); l.rel = "prefetch"; l.href = a.pathname; document.head.append(l);
   };
   for (const kind of ["pointerover", "touchstart", "focusin"]) document.addEventListener(kind, soon, { passive: true });
+
+  // ------------------------------------------------- on the way to a page
+  // On a slow network the next page takes a while. Its grey shape shows at once,
+  // and without a connection it waits here instead of on an error page.
+  const main = $("main"); let going = 0;
+  const arrive = () => { clearTimeout(going); document.documentElement.classList.remove("leaving"); $$(".going").forEach((n) => n.remove()); };
+  const shapes = (offline, stay) => {
+    arrive(); const box = document.createElement("div"); box.className = "going bones"; box.innerHTML = '<div aria-hidden="true"><span class="bone title"></span><span class="bone w70"></span><span class="bone w50"></span><span class="bone tall"></span><span class="bone w40"></span><span class="bone w70"></span><span class="bone w50"></span></div><div class="wait-line" role="status"><span></span></div>';
+    $(".wait-line span", box).textContent = offline ? "You're offline. The page opens by itself once you're connected." : "Opening the page…";
+    if (offline) { const b = document.createElement("button"); b.type = "button"; b.className = "btn quiet small"; b.textContent = "Stay here"; b.addEventListener("click", stay); $(".wait-line", box).append(b); }
+    main.append(box); document.documentElement.classList.add("leaving"); scrollTo(0, 0);
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]"); if (!main || !a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download") || a.origin !== location.origin || !a.pathname.endsWith(".html") || a.pathname === location.pathname) return;
+    if (navigator.onLine !== false) { clearTimeout(going); going = setTimeout(shapes, 250); return; }
+    e.preventDefault(); const on = () => { removeEventListener("online", on); location.assign(a.href); }; addEventListener("online", on); shapes(true, () => { removeEventListener("online", on); arrive(); });
+  });
+  addEventListener("pageshow", (e) => { if (e.persisted) arrive(); }); addEventListener("pagehide", () => clearTimeout(going));
 
   // ---------------------------------------------------------------- copy
   const clearing = new WeakMap();

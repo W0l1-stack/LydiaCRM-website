@@ -33,6 +33,12 @@ const clean = (...pages) => { for (const p of pages) { assert.deepEqual(p.proble
       const to = p.$("#session a").getAttribute("href"); assert.equal(to, f === "index.html" ? "signin.html" : "signin.html?next=" + f, f); clean(p);
     }
   });
+  await test("a file that the network drops is asked for again, and the page says that it is waiting", async () => {
+    const s = server({ signed_in: false }); s.hold = { key: "POST /auth/console/session", until: new Promise(() => {}) };
+    const p = open("dashboard.html", { fetcher: s.fetch }), lost = p.w.document.createElement("script"); lost.src = "dashboard.js"; p.w.document.body.append(lost); const before = p.$$("script").length;
+    lost.dispatchEvent(new p.w.Event("error")); assert.match(p.$("#view .wait-line").textContent, /opens by itself/);
+    await until("another try", () => p.$$("script").length > before); assert.equal(p.$$("script").at(-1).src, lost.src); p.w.close();
+  });
   await test("signing in leads back to the page it started from, and the next page knows who it is", async () => {
     const s = server({ signed_in: false }, { "POST /auth/login": ({ password }) => (password === "right" ? { data: person() } : { status: 401, error: { code: "invalid_credentials", message: "x" } }) });
     const p = open("signin.html?next=" + encodeURIComponent("api-reference.html#post-contacts"), { fetcher: s.fetch });
@@ -76,6 +82,27 @@ const clean = (...pages) => { for (const p of pages) { assert.deepEqual(p.proble
     assert.equal(p.$("#view").textContent, ""); assert.equal(p.w.localStorage.length, 0); const out = s.calls.find((c) => c.key === "POST /auth/console/logout"); assert.equal(out.credentials, "include"); assert.equal(out.headers.Authorization, "Bearer " + TOKEN); clean(p);
     const t = server(person()), other = open("dashboard.html#account", { fetcher: t.fetch }); await until("other tab in", () => /ada@example\.test/.test(other.$("#view").textContent)); other.w.localStorage.clear(); other.w.dispatchEvent(new other.w.StorageEvent("storage", { key: "lydia-developers", newValue: null })); await until("other tab out", () => other.went.length); assert.equal(other.$("#view").textContent, "");
   });
+  await test("while a part loads its grey shape shows, and a lost connection or a busy server never shows as an error", async () => {
+    let mode = "slow", give; const s = server(person(), { "GET /developer/activity": () => {
+      if (mode === "slow") return new Promise((r) => { give = () => r({ data: [] }); });
+      if (mode === "off") throw new TypeError("Failed to fetch");
+      if (mode === "busy") return { status: 503, error: { code: "x", message: "upstream exploded" } };
+      return { data: [{ occurred_at: new Date().toISOString(), actor: "Ada", action: "key_created", subject: "First key" }] };
+    } }), p = open("dashboard.html#activity", { fetcher: s.fetch }), text = () => p.$("#view").textContent, again = () => p.w.dispatchEvent(new p.w.HashChangeEvent("hashchange"));
+    assert.ok(p.$("#view .bone"), "the page itself brings a shape"); await until("asked", () => give); await until("shape", () => p.$("#view .bones .bone-row")); give(); await until("nothing yet", () => /Nothing yet/.test(text())); assert.ok(!p.$(".bone"));
+    for (const m of ["off", "busy"]) {
+      mode = m; again(); await until("a line about it", () => /fills in by itself/.test(p.$(".wait-line")?.textContent || "")); assert.ok(p.$("#view .bone")); assert.ok(!/error|exploded|503|can't be reached/i.test(text()), text());
+      mode = "on"; if (m === "off") p.w.dispatchEvent(new p.w.Event("online")); else p.press("Try now"); await until("filled in", () => /First key/.test(text())); assert.ok(!p.$(".wait-line,.bone"));
+    }
+    clean(p);
+  });
+  await test("Beta, both webhook parts and the account wait behind three dots on a phone", async () => {
+    const s = server(person()), p = open("dashboard.html#account", { fetcher: s.fetch }), dots = p.$(".strip .dots"), list = p.$(".strip .dot-list"); await until("in", () => /ada@example/.test(p.$("#view").textContent));
+    assert.deepEqual(p.$$(".strip>a").map((a) => a.textContent), ["Overview", "API keys", "Activity"]); assert.deepEqual(p.$$("a", list).map((a) => a.textContent), ["Incoming webhooks", "Outgoing webhooks", "Beta", "Account"]);
+    assert.ok(list.hidden && dots.classList.contains("on")); dots.click(); assert.ok(!list.hidden); assert.equal(dots.getAttribute("aria-expanded"), "true"); assert.equal(p.w.document.activeElement, p.$("a", list));
+    const key = (k) => p.w.document.activeElement.dispatchEvent(new p.w.KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true })); key("ArrowDown"); assert.equal(p.w.document.activeElement.textContent, "Outgoing webhooks"); key("Escape"); assert.ok(list.hidden); assert.equal(p.w.document.activeElement, dots);
+    dots.click(); p.$("main").click(); assert.ok(list.hidden, "a tap elsewhere closes it"); clean(p);
+  });
   await test("signing out while offline says so and offers to try again", async () => {
     const s = server(person()), p = open("index.html", { fetcher: s.fetch, store: { "lydia-developers": JSON.stringify({ name: "Ada", email: "ada@example.test", workspace: "Bloom", at: 0 }) } }); await until("checked", () => s.calls.length === 1);
     p.w.fetch = async () => { throw new TypeError("Failed to fetch"); }; p.$(".me").click(); p.press("Sign out"); await until("told", () => p.$("#left")); assert.match(p.$("#left").textContent, /may still be signed in/); assert.equal(p.went.length, 0); p.w.fetch = s.fetch; p.press("Try again", p.$("#left")); await until("out", () => p.went.length);
@@ -94,7 +121,7 @@ const clean = (...pages) => { for (const p of pages) { assert.deepEqual(p.proble
     const p = open("dashboard.html#beta", { fetcher: s.fetch }); await until("off", () => /Beta is off in Bloom & Co\./.test(p.$("#view").textContent)); const adds = p.$(".adds"); assert.equal(adds.open, false);
     assert.deepEqual(p.$$(".adds-groups>details>summary b").map((b) => b.textContent), ["Customers", "Sales and money", "Work", "Automations"]); const links = p.$$(".adds li a"); assert.equal(links.length, 64); assert.equal(new Set(links.map((a) => a.hash)).size, 64); assert.equal(p.$$(".adds .count").reduce((n, c) => n + parseInt(c.textContent, 10), 0), 64); assert.equal(p.$$(".adds li").filter((l) => /Team members only/.test(l.textContent)).length, 2);
     p.press("Turn on Beta"); await until("on", () => p.w.location.hash === "#new-key-beta"); assert.deepEqual(sent, [{ enabled: true, branch_ids: ["b1", "b2"] }]); await until("chooser", () => p.$$(".area-group").length === 4); assert.equal(p.$$("input[name=op]").length, 62); assert.equal(p.$$("input[name=op]:checked").length, 0);
-    p.press("Read everything"); assert.ok(p.$$("input[name=op]:checked").every((i) => ops.find((o) => o.id === i.value).method === "GET")); assert.match(p.$("[type=submit]").textContent, /Create a key for \d+ calls/); p.press("Clear"); assert.equal(p.$$("input[name=op]:checked").length, 0); clean(p);
+    p.press("Read all"); assert.ok(p.$$("input[name=op]:checked").every((i) => ops.find((o) => o.id === i.value).method === "GET")); assert.match(p.$("[type=submit]").textContent, /Create a key for \d+ calls/); p.press("Clear"); assert.equal(p.$$("input[name=op]:checked").length, 0); clean(p);
   });
   await test("the copy on GitHub Pages signs nobody in and leads to the official address", () => {
     const old = { site: "https://w0l1-stack.github.io/LydiaCRM-website" };

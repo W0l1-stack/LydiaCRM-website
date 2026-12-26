@@ -24,7 +24,8 @@ function open(address, { site = "https://site.example.test", fetcher, store = {}
   for (const [, src] of html.matchAll(/<script src="([^"?]+)[^"]*">/g)) w.eval(/^(account|account-forms|signin|dashboard|manage|api-tester)\.js$/.test(src) ? `(function(location){${text(src).replaceAll(API, api)}\n})(window.__at)` : text(src));
   const $ = (s, r = w.document) => r.querySelector(s), $$ = (s, r = w.document) => [...r.querySelectorAll(s)];
   const submit = (s) => { const f = typeof s === "string" ? $(s) : s; f.dispatchEvent(new w.Event("submit", { cancelable: true, bubbles: true })); };
-  const press = (label, r) => { const b = $$("button,a", r).find((n) => n.textContent.trim() === label && !n.closest("[hidden]")); if (!b) throw new Error(`No “${label}” in: ${(r || $("main")).textContent.slice(0, 300)}`); b.click(); return b; };
+  // What waits behind three dots is pressed the way a person would: dots first.
+  const press = (label, r) => { const held = $$(".dot-list button,.dot-list a", r).find((n) => n.textContent.trim() === label); if (held?.closest("[hidden]")) held.closest(".dot-box").querySelector(".dots").click(); const b = $$("button,a", r).find((n) => n.textContent.trim() === label && !n.closest("[hidden]")); if (!b) throw new Error(`No “${label}” in: ${(r || $("main")).textContent.slice(0, 300)}`); b.click(); return b; };
   const change = (n, v) => { if (typeof v === "boolean") n.checked = v; else n.value = v; n.dispatchEvent(new w.Event("change", { bubbles: true })); };
   return { w, $, $$, submit, press, change, went, problems, copied, store, keep, close: () => w.close() };
 }
